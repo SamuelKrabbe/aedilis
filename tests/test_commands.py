@@ -75,6 +75,8 @@ class ReadingTest(CommandCase):
         self.assertNotIn("backup", self.store.load_reports(), "that check used the old setting")
         self.assertEqual(self.data("settings", "run_all.repos", "false"), (0, {"run_all.repos": False}))
         self.assertIn("run_all.repos = false", self.call("settings")[1])
+        for name, value in (("theme", "dark"), ("window", "fullscreen"), ("window", ""), ("sound", "glass"), ("sound", ""), ("language", "")):
+            self.assertEqual(self.data("settings", name, value), (0, {name: value}))
 
     def test_name_of_a_page(self):
         self.assertEqual(self.data("settings", "names.server", "  My   attic "), (0, {"names.server": "My attic"}))
@@ -89,7 +91,7 @@ class ReadingTest(CommandCase):
 
     def test_settings_that_are_refused(self):
         before = self.store.load_settings()
-        for name, value in (("nothing", "1"), ("backup", "1"), ("run_all.repos", "maybe"), ("backup.keep_versions", "-1"), ("backup.keep_versions", "²"), ("language", "tlh"), ("disk.name", " "), ("disk.tell", "true"),
+        for name, value in (("nothing", "1"), ("backup", "1"), ("run_all.repos", "maybe"), ("backup.keep_versions", "-1"), ("backup.keep_versions", "²"), ("language", "tlh"), ("theme", "pink"), ("window", "huge"), ("sound", "loud"), ("tell_when_done", "maybe"), ("disk.name", " "), ("disk.tell", "true"),
                             ("backup.key_saved", "true"), ("backup.encrypt", "[]"), ("backup.skip", "x"), ("disk.uuid", "x"), ("backup.folders", "x")):
             with self.subTest(name):
                 code, data = self.data("settings", name, value)

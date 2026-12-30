@@ -12,7 +12,7 @@ from ..core.model import Item
 from ..core.purpose import purposes
 from ..core.seen import age
 from . import dialogs
-from .widgets import Wheel, box, button, chip, clamp, esc, label, mark
+from .widgets import Wheel, box, button, chip, clamp, esc, label, mark, say
 
 FEW = 5  # Rows of a long list that show at first.
 URGENT = ("fail", "warn", "todo", "info", "ok")
@@ -38,7 +38,7 @@ def usage_bar(used, period, split):
         return Gtk.Label(label=_("Not known"), css_classes=["dim-label", "caption"], tooltip_text=_("The system does not write down when this app is opened."))
     text = ngettext("{n} day", "{n} days", used["days"]).format(n=used["days"])
     bar = Gtk.ProgressBar(fraction=min(1, used["days"] / period), valign=Gtk.Align.CENTER, width_request=120, css_classes=["usage"])
-    bar.update_property([Gtk.AccessibleProperty.LABEL], [text])
+    say(bar, text)
     # In a narrow window the number alone has to do, or the name of the app does not fit.
     split.bind_property("collapsed", bar, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
     number = Gtk.Label(label=text, xalign=1, width_chars=7, css_classes=["caption", "numeric"])
@@ -436,7 +436,7 @@ class TaskPage(Page):
         row = Adw.ActionRow(title=text, subtitle=note)
         row.add_prefix(mark("warn" if short else "ok"))
         bar = Gtk.ProgressBar(fraction=min(1, max(0, used / space["total"])), valign=Gtk.Align.CENTER, width_request=120, css_classes=["usage"])
-        bar.update_property([Gtk.AccessibleProperty.LABEL], [text])
+        say(bar, text)
         # What is on its way, in a lighter colour behind what is there now.
         after = Gtk.ProgressBar(fraction=min(1, max(0, (used + space["need"]) / space["total"])), valign=Gtk.Align.CENTER, width_request=120,
                                 css_classes=["usage", "coming", *(["short"] if short else [])], accessible_role=Gtk.AccessibleRole.PRESENTATION)

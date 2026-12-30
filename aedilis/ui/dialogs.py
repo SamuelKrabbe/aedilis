@@ -8,7 +8,7 @@ from ..core.backup import inside, size_text
 from ..core.hop import proof
 from ..core.i18n import _, ngettext
 from ..core.model import TaskError
-from .widgets import arrow, box, button, esc, label
+from .widgets import arrow, box, button, esc, label, say, sign
 
 SHOWN = 200
 
@@ -172,11 +172,11 @@ def space_rows(files, folder, go):
     total = sum(size for _path, size, _deeper in found)
     for path, size, deeper in found[:SHOWN]:
         row = Adw.ActionRow(title=esc(path.name), title_lines=2, activatable=deeper)
-        row.add_prefix(Gtk.Image(icon_name="folder-symbolic" if deeper else "text-x-generic-symbolic"))
+        row.add_prefix(sign("folder-symbolic" if deeper else "text-x-generic-symbolic"))
         bar = Gtk.ProgressBar(fraction=size / total if total else 0, valign=Gtk.Align.CENTER, width_request=90, css_classes=["usage"])
-        bar.update_property([Gtk.AccessibleProperty.LABEL], [size_text(size)])
+        say(bar, size_text(size))
         row.add_suffix(box(False, 10, bar, Gtk.Label(label=size_text(size), xalign=1, width_chars=7, css_classes=["caption", "numeric"]), valign=Gtk.Align.CENTER))
-        row.add_suffix(Gtk.Image(icon_name="go-next-symbolic", opacity=1 if deeper else 0))
+        row.add_suffix(sign("go-next-symbolic", opacity=1 if deeper else 0))
         row.connect("activated", lambda _row, path=path: go(path))
         rows.append(row)
     if len(found) > SHOWN:
@@ -253,7 +253,7 @@ def versions(window, found, delete, after):
 
 
 def warning(text):
-    return box(False, 10, Gtk.Image(icon_name="dialog-warning-symbolic", css_classes=["mark-warn"], valign=Gtk.Align.START), label(text, hexpand=True, wrap_mode=2))
+    return box(False, 10, sign("dialog-warning-symbolic", css_classes=["mark-warn"], valign=Gtk.Align.START), label(text, hexpand=True, wrap_mode=2))
 
 
 def names_box(lines):
@@ -498,7 +498,7 @@ def agents(window, rows, chosen):
         group.add(row(agent.name, _("Already installed") if here else _("Not installed. Comes from {site}").format(site=agent.site), arrow(), agent))
     content.append(group)
     other = Adw.PreferencesGroup()
-    other.add(row(_("Another one"), _("Copies the message. Paste it into any agent that can run commands on this PC."), Gtk.Image(icon_name="edit-copy-symbolic")))
+    other.add(row(_("Another one"), _("Copies the message. Paste it into any agent that can run commands on this PC."), sign("edit-copy-symbolic")))
     content.append(other)
     dialog.present(window)
     return dialog

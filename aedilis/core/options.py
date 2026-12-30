@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import reminder
+from . import reminder, sound
 from .backup import BackupTask, drive_path, valid_place
 from .disk import connected_disks
 from .i18n import LANGUAGES, _
@@ -15,11 +15,12 @@ BACKUPS = ("backup", "disk", "server")
 # The settings a command may change, and the task whose last check then says nothing any more.
 # The others decide what gets locked, or belong to a command of their own.
 OPEN = {
-    "language": (), "system_accent": (), "weekly_reminder": (), "run_all": (), "updates": ("updates",),
+    "language": (), "system_accent": (), "theme": (), "window": (), "tell_when_done": (), "sound": (), "weekly_reminder": (), "run_all": (), "updates": ("updates",),
     "backup.keep_versions": ("backup", "disk", "server"), "disk.name": (), "disk.tell": (),
     "backup.place": ("backup",), "backup.sync": BACKUPS, "disk.place": ("disk",),
     "server.host": ("server", "homelab"), "server.backup": ("server",), "server.place": ("server",), "names": (), "show": (),
 }
+CHOICES = {"language": ("", *LANGUAGES), "theme": ("", "light", "dark"), "window": ("", "maximized", "fullscreen"), "sound": ("", *sound.NAMES)}
 NAME = 30
 NAMED_LIKE = {"homelab": "server"}  # Its page and the backup on it have one name.
 
@@ -86,10 +87,10 @@ def flat(settings, before=""):
 
 def _understood(name, text, now):
     """The value in the text of a command line. Its kind has to fit what is there now."""
-    if name == "language":
-        if text in ("", *LANGUAGES):
+    if name in CHOICES:
+        if text in CHOICES[name]:
             return text
-        raise TaskError(_("Choose from: {names}").format(names=", ".join(LANGUAGES)))
+        raise TaskError(_("Choose from: {names}").format(names=", ".join(CHOICES[name][1:])))
     if name == "server.host":
         return understood_host(text)
     if name.startswith("names."):

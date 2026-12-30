@@ -3181,25 +3181,49 @@ msgstr ""
 msgid "General"
 msgstr ""
 
+msgid "Notifications"
+msgstr ""
+
 msgid "Pages"
 msgstr ""
 
-msgid "Language"
+msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
 msgstr ""
 
 msgid "Same as the system"
 msgstr ""
 
-msgid "Use system accent colour"
+msgid "Theme"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "System accent colour"
 msgstr ""
 
 msgid "Otherwise the app stays blue and green"
 msgstr ""
 
-msgid "Weekly reminder"
+msgid "Language"
 msgstr ""
 
-msgid "Checks once a week and tells you if something needs doing. It never changes anything."
+msgid "Window at the start"
+msgstr ""
+
+msgid "Usual size"
+msgstr ""
+
+msgid "Maximized"
+msgstr ""
+
+msgid "Full screen"
+msgstr ""
+
+msgid "F11 turns full screen on and off"
 msgstr ""
 
 msgid "Welcome"
@@ -3211,14 +3235,64 @@ msgstr ""
 msgid "Show again"
 msgstr ""
 
-msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
+msgid "About Aedilis"
+msgstr ""
+
+#, python-brace-format
+msgid "Version {number}"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "When work is done"
+msgstr ""
+
+msgid "Only while you use another window"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Soft"
+msgstr ""
+
+msgid "Wood"
+msgstr ""
+
+msgid "Glass"
+msgstr ""
+
+msgid "Drops"
+msgstr ""
+
+msgid "Chord"
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "When something that took a while is done or failed"
+msgstr ""
+
+msgid "Weekly reminder"
+msgstr ""
+
+msgid "Checks once a week and tells you if something needs doing. It never changes anything."
+msgstr ""
+
+msgid "Show this page"
+msgstr ""
+
+#, python-brace-format
+msgid "Show {name}"
 msgstr ""
 
 #, python-brace-format
 msgid "Name. Empty: {name}"
-msgstr ""
-
-msgid "Show this page"
 msgstr ""
 
 msgid "Include in Fix all"
@@ -3231,6 +3305,9 @@ msgstr ""
 msgid "They hold for every place. A * stands for any text."
 msgstr ""
 
+msgid "Left out of the backup"
+msgstr ""
+
 msgid "Locked before they are copied"
 msgstr ""
 
@@ -3241,9 +3318,6 @@ msgid "Do not keep"
 msgstr ""
 
 msgid "Replaced files"
-msgstr ""
-
-msgid "Keep replaced files"
 msgstr ""
 
 msgid "They wait in a folder of their own, never beside the current files."
@@ -3335,6 +3409,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Back to {name} (Esc)"
+msgstr ""
+
+msgid "Working"
 msgstr ""
 
 msgid "Make this PC like your last one"

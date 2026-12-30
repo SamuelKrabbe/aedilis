@@ -21,6 +21,11 @@ USUAL_FOLDERS = {"DOCUMENTS": "Documents", "PICTURES": "Pictures", "VIDEOS": "Vi
 DEFAULTS = {
     "language": "",
     "system_accent": False,
+    # "" is the look of the system, the usual size, and no sound.
+    "theme": "",
+    "window": "",
+    "tell_when_done": True,
+    "sound": "soft",
     "weekly_reminder": False,
     "run_all": {"updates": True, "backup": True, "disk": True, "server": True, "repos": True, "cleanup": True},
     # What the person calls the pages. "" is the usual name. A page that is not shown is not checked either.

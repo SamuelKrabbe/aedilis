@@ -3185,26 +3185,50 @@ msgstr "Configurações"
 msgid "General"
 msgstr "Geral"
 
+msgid "Notifications"
+msgstr "Notificações"
+
 msgid "Pages"
 msgstr "Páginas"
 
-msgid "Language"
-msgstr "Idioma"
+msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
+msgstr "Chame-as como quiser e esconda o que não precisa. Uma página escondida também não é verificada."
 
 msgid "Same as the system"
 msgstr "Igual ao sistema"
 
-msgid "Use system accent colour"
-msgstr "Usar a cor de destaque do sistema"
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "System accent colour"
+msgstr "Cor de destaque do sistema"
 
 msgid "Otherwise the app stays blue and green"
 msgstr "Senão, o app fica azul e verde"
 
-msgid "Weekly reminder"
-msgstr "Lembrete semanal"
+msgid "Language"
+msgstr "Idioma"
 
-msgid "Checks once a week and tells you if something needs doing. It never changes anything."
-msgstr "Verifica uma vez por semana e avisa se há algo a fazer. Nunca muda nada."
+msgid "Window at the start"
+msgstr "Janela ao iniciar"
+
+msgid "Usual size"
+msgstr "Tamanho normal"
+
+msgid "Maximized"
+msgstr "Maximizada"
+
+msgid "Full screen"
+msgstr "Tela cheia"
+
+msgid "F11 turns full screen on and off"
+msgstr "F11 liga e desliga a tela cheia"
 
 msgid "Welcome"
 msgstr "Boas-vindas"
@@ -3215,15 +3239,65 @@ msgstr "Como o app funciona e quais páginas você quer"
 msgid "Show again"
 msgstr "Mostrar de novo"
 
-msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
-msgstr "Chame-as como quiser e esconda o que não precisa. Uma página escondida também não é verificada."
+msgid "About Aedilis"
+msgstr "Sobre o Aedilis"
+
+#, python-brace-format
+msgid "Version {number}"
+msgstr "Versão {number}"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "When work is done"
+msgstr "Quando o trabalho termina"
+
+msgid "Only while you use another window"
+msgstr "Só enquanto você usa outra janela"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Soft"
+msgstr "Suave"
+
+msgid "Wood"
+msgstr "Madeira"
+
+msgid "Glass"
+msgstr "Vidro"
+
+msgid "Drops"
+msgstr "Gotas"
+
+msgid "Chord"
+msgstr "Acorde"
+
+msgid "Sound"
+msgstr "Som"
+
+msgid "When something that took a while is done or failed"
+msgstr "Quando algo demorado termina ou falha"
+
+msgid "Weekly reminder"
+msgstr "Lembrete semanal"
+
+msgid "Checks once a week and tells you if something needs doing. It never changes anything."
+msgstr "Verifica uma vez por semana e avisa se há algo a fazer. Nunca muda nada."
+
+msgid "Show this page"
+msgstr "Mostrar esta página"
+
+#, python-brace-format
+msgid "Show {name}"
+msgstr "Mostrar {name}"
 
 #, python-brace-format
 msgid "Name. Empty: {name}"
 msgstr "Nome. Vazio: {name}"
-
-msgid "Show this page"
-msgstr "Mostrar esta página"
 
 msgid "Include in Fix all"
 msgstr "Incluir em Resolver tudo"
@@ -3234,6 +3308,9 @@ msgstr "Incluir em Resolver tudo: {name}"
 
 msgid "They hold for every place. A * stands for any text."
 msgstr "Valem para todos os lugares. Um * representa qualquer texto."
+
+msgid "Left out of the backup"
+msgstr "Fora do backup"
 
 msgid "Locked before they are copied"
 msgstr "Trancados antes de serem copiados"
@@ -3246,9 +3323,6 @@ msgstr "Não guardar"
 
 msgid "Replaced files"
 msgstr "Arquivos substituídos"
-
-msgid "Keep replaced files"
-msgstr "Guardar arquivos substituídos"
 
 msgid "They wait in a folder of their own, never beside the current files."
 msgstr "Ficam em uma pasta própria, nunca ao lado dos arquivos atuais."
@@ -3340,6 +3414,9 @@ msgstr "Desinstalar"
 #, python-brace-format
 msgid "Back to {name} (Esc)"
 msgstr "Voltar para {name} (Esc)"
+
+msgid "Working"
+msgstr "Trabalhando"
 
 msgid "Make this PC like your last one"
 msgstr "Deixe este PC como o seu último"
@@ -3613,6 +3690,21 @@ msgstr "Vieram com outros pacotes que já saíram."
 
 msgid "Remove old system logs?"
 msgstr "Remover registros antigos do sistema?"
+
+#~ msgid "Use system accent colour"
+#~ msgstr "Usar a cor de destaque do sistema"
+
+#~ msgid "Tell me when work is done"
+#~ msgstr "Avisar quando o trabalho terminar"
+
+#~ msgid "Sounds"
+#~ msgstr "Sons"
+
+#~ msgid "When something that took a while is done, and another one when it failed"
+#~ msgstr "Quando algo demorado termina, e outro quando falha"
+
+#~ msgid "Keep replaced files"
+#~ msgstr "Guardar arquivos substituídos"
 
 #~ msgid "Installing Claude Code"
 #~ msgstr "Instalando o Claude Code"

@@ -9,7 +9,7 @@ from ..core.places import away
 from ..core.purpose import purposes
 from . import dialogs
 from .pages import Page
-from .widgets import StateMark, Wheel, arrow, box, button, esc, label, mark
+from .widgets import StateMark, Wheel, arrow, box, button, esc, label, mark, sign
 
 
 class BackupPage(Page):
@@ -30,7 +30,7 @@ class BackupPage(Page):
         row.connect("activated", lambda _row: self.window.go(task.id))
         state, wheel = StateMark(), Wheel(18, visible=False)
         eject = button(_("Eject"), lambda: self.window.eject_backup(self.window.settings["disk"]["uuid"]), visible=False, tooltip_text=_("Get it ready to unplug"))
-        row.add_prefix(Gtk.Image(icon_name=task.icon))
+        row.add_prefix(sign(task.icon))
         for part in (wheel, state, eject, arrow()):
             row.add_suffix(part)
         self.places[task.id] = row, state, wheel, eject
@@ -117,7 +117,7 @@ class BackupPage(Page):
             group = Adw.PreferencesGroup(title=_("Other USB drives"))
             for drive in others:
                 row = Adw.ActionRow(title=esc(drive.name), subtitle=esc(" · ".join((size_text(drive.size), *drive.holds()))))
-                row.add_prefix(Gtk.Image(icon_name="media-removable-symbolic"))
+                row.add_prefix(sign("media-removable-symbolic"))
                 row.add_suffix(button(_("Eject"), lambda d=drive: window.eject(d), tooltip_text=_("Get it ready to unplug")))
                 group.add(row)
             self.sticks.append(group)

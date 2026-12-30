@@ -44,6 +44,7 @@ A real Google login worked with the own client. A real USB stick was written, an
 ## Open
 
 - [x] Distro hop: the page with distros and checked downloads
+- [x] Settings in four short pages, with a search, and names for screen readers
 - [ ] Two PCs in sync through Google Drive: built and tested with a local folder in place of the Drive (`docs/superpowers/plans/2026-12-29-sync-core.md`). Not tried with a real Google Drive yet.
 - [ ] Clouds: Dropbox and OneDrive were not tried with a real account. The sync ran between two PCs (Debian and Arch, in containers) through a real Nextcloud 35, but not yet through a real Google Drive.
 - [ ] Sync with clouds that tell neither MD5 nor SHA-1: Dropbox and OneDrive have checksums of their own kind.
@@ -51,3 +52,4 @@ A real Google login worked with the own client. A real USB stick was written, an
 - [ ] The look of other desktops than GNOME in "Set up this PC"
 - [ ] Rewind without Btrfs and Snapper, such as Timeshift
 - [ ] Distro hop: leaving and coming back
+- [ ] Accessibility was measured, but nobody who uses a screen reader every day has tried it

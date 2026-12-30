@@ -36,7 +36,7 @@ def label(text, *css, **properties):
 
 
 def chip(icon, colour):
-    return Gtk.Image(icon_name=icon, css_classes=["chip", colour], pixel_size=22, valign=Gtk.Align.CENTER, halign=Gtk.Align.START)
+    return sign(icon, css_classes=["chip", colour], pixel_size=22, valign=Gtk.Align.CENTER, halign=Gtk.Align.START)
 
 
 def button(text, action, *css, **properties):
@@ -50,13 +50,31 @@ def clamp(child):
     return Adw.Clamp(child=child, maximum_size=1200, tightening_threshold=900)
 
 
+def say(widget, text):
+    """What a screen reader calls it. Only a plain text arrives: GTK drops the kind that _() makes, without a word."""
+    widget.update_property([Gtk.AccessibleProperty.LABEL], ["".join(text)])
+
+
+def sign(icon, **properties):
+    """A picture beside a text that says the same, so a screen reader leaves it out."""
+    return Gtk.Image(icon_name=icon, accessible_role=Gtk.AccessibleRole.PRESENTATION, **properties)
+
+
 def arrow():
-    return Gtk.Image(icon_name="go-next-symbolic", css_classes=["dim-label"], accessible_role=Gtk.AccessibleRole.PRESENTATION)
+    return sign("go-next-symbolic", css_classes=["dim-label"])
+
+
+def meaning(state):
+    return {"ok": _("Good"), "todo": _("To do"), "warn": _("Needs you"), "fail": _("Problem")}.get(state, "")
 
 
 def mark(state):
     icon, css = MARKS[state]
-    return Gtk.Image(icon_name=icon, css_classes=[css])
+    if not (text := meaning(state)):
+        return sign(icon, css_classes=[css])
+    image = Gtk.Image(icon_name=icon, css_classes=[css])
+    say(image, text)
+    return image
 
 
 class StateMark(Gtk.Image):
@@ -70,14 +88,14 @@ class StateMark(Gtk.Image):
 
     def show_status(self, status):
         state, text = {
-            Status.GOOD: ("ok", _("Good")), Status.TODO: ("todo", _("To do")), Status.NEEDS_YOU: ("warn", _("Needs you")), Status.FAILED: ("fail", _("Problem")),
+            **{one: (state, meaning(state)) for one, state in ((Status.GOOD, "ok"), (Status.TODO, "todo"), (Status.NEEDS_YOU, "warn"), (Status.FAILED, "fail"))},
             Status.SETUP: ("info", _("Set up")),
         }.get(status, ("info", _("Not checked")))
         icon, css = MARKS[state]
         self.set_from_icon_name(icon)
         self.set_css_classes([css])
         self.set_tooltip_text(text)
-        self.update_property([Gtk.AccessibleProperty.LABEL], [text])
+        say(self, text)
         self.wanted = not (self.quiet and state in ("ok", "info"))
         self.set_visible(self.wanted)
 
@@ -88,7 +106,8 @@ class Wheel(Gtk.Stack):
     def __init__(self, size=22, **properties):
         super().__init__(valign=Gtk.Align.CENTER, css_classes=["wheel"], **properties)
         self.value = None
-        self.spinner = Gtk.Spinner(width_request=size, height_request=size)
+        # Gtk.Spinner stands still for good after it left the screen once, such as when another page was open.
+        self.spinner = Adw.Spinner(width_request=size, height_request=size)
         self.dial = Gtk.DrawingArea(content_width=size, content_height=size, accessible_role=Gtk.AccessibleRole.PRESENTATION)
         self.dial.set_draw_func(self._draw)
         self.add_child(self.spinner)
@@ -98,7 +117,6 @@ class Wheel(Gtk.Stack):
         """work is (text, how far it is) or None."""
         self.value = work[1] if work else None
         self.set_visible(bool(work))
-        self.spinner.set_spinning(bool(work) and self.value is None)
         self.set_visible_child(self.spinner if self.value is None else self.dial)
         self.dial.queue_draw()
 

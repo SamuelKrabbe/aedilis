@@ -6,11 +6,13 @@
 .hero button.run:disabled { background: alpha(white, .25); color: white; opacity: 1; filter: none; }
 
 .wheel { color: @tone1; }
-.section { font-size: .85em; font-weight: 700; opacity: .65; margin: 14px 12px 4px; }
+.section { font-size: .85em; font-weight: 700; opacity: .75; margin: 14px 12px 4px; }
 
 .navigation-sidebar row { transition: background-color 180ms ease; }
 .navigation-sidebar row:selected { background-color: color-mix(in srgb, var(--accent-bg-color) 32%, transparent); font-weight: 700; }
 .navigation-sidebar row:selected image { color: @tone1; }
+
+.side-button { font-weight: 400; margin: 6px; padding: 8px; }
 
 .settle { animation: settle 260ms cubic-bezier(.2, 0, 0, 1); }
 .entering .hero { animation: rise 420ms cubic-bezier(.2, 0, 0, 1); }

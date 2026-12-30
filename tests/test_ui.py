@@ -14,7 +14,7 @@ from unittest import mock
 
 from tests.helpers import make_store
 from tests.test_stick import node, usb
-from aedilis.core import computers, i18n, isos, keys, proc, server, trial
+from aedilis.core import computers, i18n, isos, keys, proc, server, sound, trial
 from aedilis.core.backup import BackupTask, Changes, Version
 from aedilis.core.disk import Disk, DiskTask
 from aedilis.core.distro import Package
@@ -40,7 +40,7 @@ def setUpModule():
     os.close(into)
     with os.fdopen(out) as answer:
         number = answer.readline().strip()
-    os.environ.update(DISPLAY=f":{number}", GDK_BACKEND="x11", GSK_RENDERER="cairo", GTK_A11Y="none", GSETTINGS_BACKEND="memory",
+    os.environ.update(DISPLAY=f":{number}", GDK_BACKEND="x11", GSK_RENDERER="cairo", GTK_A11Y="test", GSETTINGS_BACKEND="memory",
                       ADW_DISABLE_PORTAL="1", GDK_DEBUG="no-portals", DBUS_SESSION_BUS_ADDRESS="disabled:")
     os.environ.pop("WAYLAND_DISPLAY", None)
     try:
@@ -933,17 +933,67 @@ class WindowTest(WindowCase):
             wheel, page, place = window.wheels["backups"], window.pages["backup"].wheel, window.hub.places["backup"][2]
             self.wait(lambda: window.running.get("backup") == ("Reading", None))
             for one in (wheel, page, place):
-                self.assertTrue(one.get_visible() and one.spinner.get_spinning(), "spins while nobody knows how long")
+                self.assertTrue(one.get_visible() and one.get_visible_child() is one.spinner, "spins while nobody knows how long")
             window.go("repos")
             told.set()
             self.wait(lambda: window.running["backup"][1] == .25)
             for one in (wheel, page, place, window.overview.rows["backups"][2]):
-                self.assertEqual((one.value, one.get_visible_child(), one.spinner.get_spinning()), (.25, one.dial, False))
+                self.assertEqual((one.value, one.get_visible_child()), (.25, one.dial))
             self.assertEqual(wheel.get_tooltip_text(), "Copying: 1 GB / 4 GB")
             self.assertEqual([name for name, one in window.wheels.items() if one.get_visible()], ["backups"])
             go_on.set()
             self.wait(lambda: not window.busy)
         self.assertFalse(wheel.get_visible() or page.get_visible() or place.get_visible())
+
+    def turns(self, wheel):
+        """Whether it looks different a moment later."""
+        def look():
+            snapshot, size = Gtk.Snapshot(), wheel.get_width()
+            Gtk.WidgetPaintable.new(wheel).snapshot(snapshot, size, size)
+            node = snapshot.to_node()  # Nothing when it is empty.
+            return node and self.window.get_native().get_renderer().render_texture(node, Graphene.Rect().init(0, 0, size, size)).save_to_png_bytes().get_data()
+        self.assertTrue(wheel.get_mapped())
+        looks = set()
+        for _time in range(5):
+            self.rest(.07)
+            looks.add(look())
+        return len(looks) > 1
+
+    def test_the_wheel_still_turns_after_it_was_off_the_screen(self):
+        window, steps = self.open(example()), [threading.Event() for _step in range(3)]
+        for step in steps:
+            self.addCleanup(step.set)
+
+        def slow(ctx):
+            ctx.progress("Reading")
+            steps[0].wait(10)
+            ctx.progress("Copying", .25)
+            steps[1].wait(10)
+            ctx.progress("Comparing")
+            steps[2].wait(10)
+            return Report(S.GOOD, "Done", checked_at=time.time())
+
+        def go(page):
+            window.go(page)
+            self.wait(lambda: window.stack.get_visible_child_name() == page)
+            self.rest(.5)
+        side, page = window.wheels["homelab"], window.pages["homelab"].wheel
+        with mock.patch.object(window.runner.tasks["homelab"], "check", side_effect=slow):
+            go("homelab")
+            window.start("check", ["homelab"])
+            self.wait(lambda: window.running.get("homelab") == ("Reading", None))
+            self.assertTrue(self.turns(side) and self.turns(page))
+            go("overview")
+            go("homelab")
+            self.assertTrue(self.turns(page), "after another page was open")
+            steps[0].set()
+            self.wait(lambda: page.get_visible_child() is page.dial)
+            self.rest(.1)
+            steps[1].set()
+            self.wait(lambda: page.get_visible_child() is page.spinner)
+            self.assertTrue(self.turns(side) and self.turns(page), "after the end was known for a while")
+            steps[2].set()
+            self.wait(lambda: not window.busy)
 
     def test_several_checks_at_the_same_time(self):
         window, go_on = self.open(example()), threading.Event()
@@ -1027,6 +1077,7 @@ class WindowTest(WindowCase):
             self.wait(lambda: sticks.called and not window.busy)
             self.assertTrue(test.called, "it may have changed since the download")
             self.press(rows["Debian"], "Download")
+            self.wait(lambda: not window.busy)  # Or it still writes while the folder is deleted.
 
     def test_showing_the_file_keeps_the_question(self):
         window, wrote = self.open(), []
@@ -1081,7 +1132,7 @@ class WindowTest(WindowCase):
     def test_keep_versions(self):
         self.settings(disk={"uuid": "U1", "name": "My SSD"}, backup={"keep_versions": 45})
         window = self.open(example())
-        row = next(r for r in self.widgets(window.show_settings("backup"), Adw.ComboRow) if r.get_title() == "Keep replaced files")
+        row = next(r for r in self.widgets(window.show_settings("backup"), Adw.ComboRow) if r.get_title() == "Replaced files")
         self.assertEqual([row.get_model().get_string(i) for i in range(5)], ["45 days", "7 days", "30 days", "Forever", "Do not keep"])
         for index, days in ((4, 0), (3, None), (1, 7)):
             row.set_selected(index)
@@ -1381,7 +1432,7 @@ class WindowTest(WindowCase):
         window.go("homelab")
         dialog = window.show_settings("pages")
         page = next(r for r in self.widgets(dialog, Adw.ExpanderRow) if r.get_title() == "Server")
-        next(r for r in self.widgets(page, Adw.SwitchRow) if r.get_title() == "Show this page").set_active(False)
+        next(s for s in self.widgets(page, Gtk.Switch) if s.get_tooltip_text() == "Show this page").set_active(False)
         self.assertEqual((self.store.load_settings()["show"]["server"], "homelab" in window.names, window.target, self.dialog()), (False, False, "overview", dialog))
         with mock.patch.object(window, "start") as start:
             window.check()
@@ -1467,6 +1518,144 @@ class WindowTest(WindowCase):
         self.assertIn("Verificar", self.texts(window))
         self.assertEqual((self.app.get_windows(), window.busy), ([window], False))
         self.assertEqual(heard, [])
+
+    def test_the_settings_are_as_tall_as_their_page(self):
+        window = self.open()
+        window.set_default_size(1080, 980)
+        self.wait(lambda: window.get_height() > 900)
+        dialog, tall = window.show_settings(), {}
+
+        def room():
+            """How much taller the page on show is than what is in it."""
+            self.rest(.5)
+            scroller = self.widgets(dialog.get_visible_page(), Gtk.ScrolledWindow)[0]
+            return scroller.get_height() - scroller.get_child().measure(Gtk.Orientation.VERTICAL, scroller.get_width())[1]
+        for name in ("app", "notifications", "pages", "backup", "app"):
+            dialog.set_visible_page_name(name)
+            self.assertTrue(room() == 0 or name == "pages", name)  # That one is taller than most windows.
+            tall[name] = dialog.get_child().get_height()
+            self.picture(f"settings-{name}")
+        self.assertLess(max(tall["app"], tall["backup"]), tall["pages"])
+        dialog.set_visible_page_name("backup")
+        next(row for row in self.widgets(dialog, Adw.ExpanderRow) if row.get_title() == "Locked before they are copied").set_expanded(True)
+        self.assertEqual(room(), 0, "grows with a row that opens")
+        self.assertGreater(dialog.get_child().get_height(), tall["backup"])
+        window.set_default_size(1080, 500)
+        dialog.set_visible_page_name("pages")
+        self.wait(lambda: window.get_height() <= 500)
+        self.assertLess(room(), 0, "a long page scrolls")
+        self.assertLess(dialog.get_child().get_height(), window.get_height())
+        self.assertEqual(heard, [])
+
+    def choose(self, dialog, title, number):
+        next(row for row in self.widgets(dialog, Adw.ComboRow) if row.get_title() == title).set_selected(number)
+
+    def test_the_window_at_the_start(self):
+        with mock.patch("aedilis.ui.window.Window.maximize") as maximize, mock.patch("aedilis.ui.window.Window.fullscreen") as fullscreen:
+            window = self.open()
+            self.assertFalse(maximize.called or fullscreen.called)
+            for number, saved, called, other in ((1, "maximized", maximize, fullscreen), (2, "fullscreen", fullscreen, maximize)):
+                self.choose(window.show_settings(), "Window at the start", number)
+                self.dialog().force_close()
+                self.assertEqual(self.store.load_settings()["window"], saved)
+                maximize.reset_mock(), fullscreen.reset_mock()
+                window = self.open()
+                self.assertTrue(called.called and not other.called, saved)
+
+    def test_a_sound_when_long_work_ends(self):
+        window = self.open(example())
+        task, good, bad = window.runner.tasks["health"], Report(S.GOOD, "Done"), Report(S.FAILED, "Broken")
+
+        def heard_after(report, long=0):
+            with mock.patch.object(sound, "play") as play, mock.patch.object(sound, "LONG", long), mock.patch.object(task, "check", return_value=report):
+                window.start("check", ["health"])
+                self.wait(lambda: not window.busy)
+            return [call.args for call in play.call_args_list]
+        self.assertEqual(heard_after(good), [("soft", False)])
+        self.assertEqual(heard_after(bad), [("soft", True)])
+        self.assertEqual(heard_after(good, 60), [], "short work is silent")
+        with mock.patch.object(sound, "available", return_value=True), mock.patch.object(sound, "play") as play:
+            dialog = window.show_settings()
+            self.choose(dialog, "Sound", 2)
+            play.assert_called_once_with("wood")
+            self.assertEqual(heard_after(bad), [("wood", True)])
+            self.choose(dialog, "Sound", 0)
+        self.assertEqual(self.store.load_settings()["sound"], "")
+        self.assertEqual(heard_after(good), [("", False)], "turned off")
+
+    def test_theme(self):
+        manager = Adw.StyleManager.get_default()
+        self.addCleanup(manager.set_color_scheme, Adw.ColorScheme.DEFAULT)
+        dialog = self.open().show_settings()
+        for number, dark in ((2, True), (1, False)):
+            self.choose(dialog, "Theme", number)
+            self.assertEqual(manager.get_dark(), dark)
+            self.rest(.05)
+            self.assertEqual(manager.get_dark(), dark, "and it stays")
+        self.assertEqual(self.store.load_settings()["theme"], "light")
+
+    def test_a_screen_reader_gets_names(self):
+        window = self.open(example())
+
+        def named(widget):
+            return Gtk.test_accessible_has_property(widget, Gtk.AccessibleProperty.LABEL)
+
+        def said():
+            return [call.args[1][0] for call in update.call_args_list]
+        self.assertTrue(all(named(window.nav.get_row_at_index(i)) for i in range(len(window.names))))
+        row = window.nav.get_row_at_index(window.names.index("updates"))
+        with mock.patch.object(window.nav, "get_row_at_index", return_value=mock.Mock()) as found:
+            update = found.return_value.update_property
+            window._turn("updates", None)
+            window._turn("updates", ("Reading", .5))
+        self.assertEqual(said(), ["Updates, To do", "Updates, Working"])
+        self.assertTrue(named(row))
+        for name in window.names:
+            window.go(name)
+            self.wait(lambda name=name: window.stack.get_visible_child_name() == name)
+            for image in self.widgets(window.stack.get_visible_child(), Gtk.Image):
+                if any(css.startswith("mark-") for css in image.get_css_classes()):
+                    self.assertTrue(named(image), f"{image.get_icon_name()} on {name}")
+        window.go("apps")
+        self.assertTrue(all(named(bar) for bar in self.widgets(window.pages["apps"], Gtk.ProgressBar) if bar.get_ancestor(Adw.ActionRow)))
+        self.assertTrue(named(window.nav) and named(window.look))
+        dialog = window.show_settings("pages")
+        self.assertTrue(all(named(one) for one in self.widgets(dialog, Gtk.Switch) if one.get_tooltip_text()))
+
+    def test_high_contrast(self):
+        self.open(example())
+        with mock.patch.object(Adw.StyleManager, "get_high_contrast", return_value=True):
+            self.app.load_style()
+        self.assertIn("rgb(22,59,102)", self.app.css.to_string())
+        self.app.load_style()
+        self.assertNotIn("rgb(22,59,102)", self.app.css.to_string())
+        self.assertEqual(heard, [])
+
+    def test_settings_open_where_they_were(self):
+        window = self.open()
+        dialog = window.show_settings()
+        self.assertEqual(dialog.get_visible_page_name(), "app")
+        dialog.set_visible_page_name("notifications")
+        dialog.force_close()
+        self.assertEqual(window.show_settings().get_visible_page_name(), "notifications")
+        self.dialog().force_close()
+        self.assertEqual(window.show_settings("backup").get_visible_page_name(), "backup")
+        self.dialog().force_close()
+        dialog = window.show_settings("app")
+        self.row(dialog, "About Aedilis").emit("activated")
+        self.assertIsInstance(self.dialog(), Adw.AboutDialog)
+
+    def test_settings_open_from_the_sidebar_and_the_keyboard(self):
+        window = self.open()
+        window.options.emit("clicked")
+        self.assertIsNotNone(self.dialog())
+        self.dialog().force_close()
+        self.wait(lambda: self.dialog() is None)
+        window._settings_key()
+        first = self.dialog()
+        window._settings_key()
+        self.assertIs(self.dialog(), first, "only one")
+        self.assertIsNotNone(first)
 
     def test_names_of_the_pages(self):
         window = self.open({"homelab": example()["homelab"]})

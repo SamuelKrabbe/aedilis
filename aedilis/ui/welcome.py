@@ -4,7 +4,7 @@ from pathlib import Path
 from gi.repository import Adw, Gtk
 
 from ..core.i18n import _
-from .widgets import arrow, box, button, esc, label
+from .widgets import arrow, box, button, esc, label, sign
 
 
 def likely(key, settings, home):
@@ -18,7 +18,7 @@ def likely(key, settings, home):
 
 def _row(title, note, icon, action=None):
     row = Adw.ActionRow(title=title, subtitle=note)
-    row.add_prefix(Gtk.Image(icon_name=icon))
+    row.add_prefix(sign(icon))
     if action:
         row.set_activatable(True)
         row.connect("activated", lambda _row: action())
@@ -52,7 +52,7 @@ def welcome(window, new=True):
     add("how", _("Welcome to Aedilis"), _("It looks after your Linux PC: updates, backups, cleanup and more, in one place. Nothing runs before you click."), how)
 
     pages = Adw.PreferencesGroup()
-    for key, usual, _tasks, purpose in window.choices():
+    for _heading, key, usual, _tasks, purpose in window.choices():
         shown = settings["show"][key] and (not new or likely(key, settings, Path.home()))
         row = Adw.SwitchRow(title=esc(settings["names"][key] or usual), subtitle=esc(purpose), active=shown)
         wanted[key] = row

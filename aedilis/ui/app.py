@@ -21,7 +21,7 @@ from ..core.store import Store  # noqa: E402
 from .widgets import TONES  # noqa: E402
 from .window import Window  # noqa: E402
 
-STYLE = Path(__file__).with_name("style.css")
+STYLE, CONTRAST = (Path(__file__).with_name(f"{name}.css") for name in ("style", "contrast"))
 ICONS = Path(__file__).parent.parent / "icons"
 
 
@@ -38,20 +38,32 @@ class App(Adw.Application):
         self.css.connect("parsing-error", lambda _css, section, error: self.problems.append(f"{section.to_string()}: {error.message}"))
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(str(ICONS))
-        Adw.StyleManager.get_default().connect("notify::dark", lambda *_args: self.load_style())
+        for change in ("dark", "high-contrast"):
+            Adw.StyleManager.get_default().connect(f"notify::{change}", lambda *_args: self.load_style())
+        self.load_theme()
         self.load_style()
+
+    def load_theme(self):
+        scheme = {"light": Adw.ColorScheme.FORCE_LIGHT, "dark": Adw.ColorScheme.FORCE_DARK}.get(self.store.load_settings()["theme"], Adw.ColorScheme.DEFAULT)
+        Adw.StyleManager.get_default().set_color_scheme(scheme)
 
     def load_style(self):
         dark = Adw.StyleManager.get_default().get_dark()
         accent = "" if self.store.load_settings()["system_accent"] else ":root { --accent-bg-color: #2a7f9e; --accent-fg-color: #ffffff; }\n"
         tones = "".join(f"@define-color {name} {pair[dark]};\n" for name, pair in TONES.items())
-        self.css.load_from_string(tones + accent + STYLE.read_text())
+        contrast = CONTRAST.read_text() if Adw.StyleManager.get_default().get_high_contrast() else ""
+        self.css.load_from_string(tones + accent + STYLE.read_text() + contrast)
 
     def do_activate(self):
         if window := self.get_active_window():
             window.present()
             return
         window = Window(self, self.store, self.make_tasks())
+        size = self.store.load_settings()["window"]
+        if size == "maximized":
+            window.maximize()
+        elif size == "fullscreen":
+            window.fullscreen()
         window.add_css_class("entering")
         GLib.timeout_add(900, lambda: window.remove_css_class("entering") or GLib.SOURCE_REMOVE)
         window.present()

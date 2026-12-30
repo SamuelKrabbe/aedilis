@@ -1,12 +1,13 @@
 """The window: navigation, and one worker thread that runs the tasks."""
 import copy
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
-from ..core import agents, cloud, computers, itself, keys, reminder, setup, snapshots, stick, trial
+from ..core import agents, cloud, computers, itself, keys, reminder, setup, snapshots, sound, stick, trial
 from ..core.backup import size_text, sizes
 from ..core.disk import choose
 from ..core.hop import is_here, proof
@@ -29,7 +30,7 @@ from .overview import Overview
 from .pages import TaskPage
 from .settings import settings
 from .welcome import welcome
-from .widgets import StateMark, Wheel
+from .widgets import StateMark, Wheel, say, sign
 
 OVERVIEW, HUB = "overview", "backups"
 SETTLE = 700  # A drive that was just plugged in needs a moment until the system knows what is on it.
@@ -66,6 +67,7 @@ class Window(Adw.ApplicationWindow):
         self.busy = self.stopping = self.closing = self.leaving = False
         self.running, self.after = {}, None  # {task id: (text, how far it is)}
         self.told = itself.STARTED
+        self.last_settings = ""
         self._shortcuts()
         self.look_again = self.gone = False
         self.used, self.usb, self.drive_listeners, self.settling = [], [], [self.look_for_drives], 0
@@ -92,11 +94,12 @@ class Window(Adw.ApplicationWindow):
         self.leaving, self.called = False, names_of(self.tasks)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.NONE, vexpand=True)
         self.nav = Gtk.ListBox(css_classes=["navigation-sidebar"])
+        say(self.nav, _("Pages"))
         self.names, self.titles, self.wheels, self.marks = [], {}, {}, {}
         tasks = self.runner.tasks
         self.overview, self.hub = Overview(self), BackupPage(self)
         self.pages = {task.id: TaskPage(self, task) for task in self.tasks}
-        self._add_page(OVERVIEW, "view-grid-symbolic", _("Overview"), self.overview)
+        self._add_page(OVERVIEW, "go-home-symbolic", _("Overview"), self.overview)
         first = {}
         for heading, pages in sections():
             for name in pages:
@@ -121,6 +124,10 @@ class Window(Adw.ApplicationWindow):
 
         side = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
         side.add_top_bar(Adw.HeaderBar())
+        # Last in the list of places and always in sight, where most apps have it. The top bar is for what a page does.
+        self.options = Gtk.Button(child=dialogs.box(False, 12, sign("emblem-system-symbolic"), Gtk.Label(label=_("Settings"))), css_classes=["flat", "side-button"], tooltip_text="Ctrl+,")
+        self.options.connect("clicked", lambda _button: self.show_settings())
+        side.add_bottom_bar(self.options)
         self.toasts = Adw.ToastOverlay(child=self.stack)
         main, bar = Adw.ToolbarView(content=self.toasts), Adw.HeaderBar()
         main.add_top_bar(bar)
@@ -128,15 +135,12 @@ class Window(Adw.ApplicationWindow):
         self.back = Gtk.Button(child=self.back_face, visible=False)
         self.back.connect("clicked", self.go_back)
         bar.pack_start(self.back)
-        self.options = Gtk.Button(icon_name="emblem-system-symbolic", tooltip_text=_("Settings"))
-        self.options.connect("clicked", lambda _button: self.show_settings())
-        bar.pack_end(self.options)
-        words, sign = Gtk.Label(label=_("Check")), Gtk.Image(icon_name="view-refresh-symbolic", visible=False)
+        words, short = Gtk.Label(label=_("Check")), Gtk.Image(icon_name="view-refresh-symbolic", visible=False)
         face = Gtk.Box()
         face.append(words)
-        face.append(sign)
+        face.append(short)
         self.look = Gtk.Button(child=face, tooltip_text=_("Only look, and change nothing"))
-        self.look.update_property([Gtk.AccessibleProperty.LABEL], [_("Check")])
+        say(self.look, _("Check"))
         self.look.connect("clicked", lambda _button: self.check())
         bar.pack_end(self.look)
         # In the place of Check while something runs, so it is in reach on every page.
@@ -160,7 +164,7 @@ class Window(Adw.ApplicationWindow):
         narrow.add_setter(self.overview.hero, "orientation", Gtk.Orientation.VERTICAL)
         # The word does not fit beside three window buttons on a 360 px screen in every language.
         narrow.add_setter(words, "visible", False)
-        narrow.add_setter(sign, "visible", True)
+        narrow.add_setter(short, "visible", True)
         narrow.add_setter(untick, "visible", False)
         for task_page in (self.hub, *self.pages.values()):
             narrow.add_setter(task_page.top, "orientation", Gtk.Orientation.VERTICAL)
@@ -180,15 +184,15 @@ class Window(Adw.ApplicationWindow):
 
     # ---- settings of the pages
     def show_settings(self, page=""):
-        return settings(self, page)
+        return settings(self, page or self.last_settings)
 
     def choices(self):
-        """(name in the settings, usual title, the tasks that Fix all may include, what it is for) of every page."""
+        """(heading in the sidebar, name in the settings, usual title, the tasks that Fix all may include, what it is for) of every page."""
         tasks, texts = self.runner.tasks, purposes()
-        for _heading, pages in sections():
+        for heading, pages in sections():
             for page in pages:
                 inside = [tasks[i] for i in self.used] if page == HUB else [tasks[page]] if tasks[page].in_run_all else []
-                yield key_of(page), _("Backup") if page == HUB else tasks[page].title(), inside, texts[page]
+                yield heading, key_of(page), _("Backup") if page == HUB else tasks[page].title(), inside, texts[page]
 
     def rename(self, key, text):
         self.settings["names"][key] = understood_name(text)
@@ -224,21 +228,33 @@ class Window(Adw.ApplicationWindow):
             child = Gtk.ScrolledWindow(child=Adw.Clamp(child=child, maximum_size=1600, tightening_threshold=1600), hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.stack.add_named(child, name)
         row = Gtk.Box(spacing=12, margin_top=9, margin_bottom=9)
-        row.append(Gtk.Image(icon_name=icon))
+        row.append(sign(icon))
         row.append(Gtk.Label(label=title, xalign=0, hexpand=True, ellipsize=3))
         self.wheels[name], self.marks[name] = Wheel(16, visible=False), StateMark(quiet=True)
         row.append(self.wheels[name])
         row.append(self.marks[name])
         self.nav.append(row)
+        say(self.nav.get_row_at_index(len(self.names) - 1), title)
 
     def _shortcuts(self):
         keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.MANAGED)
         for key in ("Escape", "<Alt>Left"):
             keys.add_shortcut(Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string(key), Gtk.CallbackAction.new(self.go_back)))
+        for key, action in (("<Control>comma", self._settings_key), ("F11", self._fullscreen_key)):
+            keys.add_shortcut(Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string(key), Gtk.CallbackAction.new(action)))
         self.add_controller(keys)
         mouse = Gtk.GestureClick(button=8, propagation_phase=Gtk.PropagationPhase.CAPTURE)
         mouse.connect("pressed", self.go_back)
         self.add_controller(mouse)
+
+    def _settings_key(self, *_args):
+        if not self.busy and not self.get_visible_dialog():
+            self.show_settings()
+        return True
+
+    def _fullscreen_key(self, *_args):
+        self.unfullscreen() if self.is_fullscreen() else self.fullscreen()
+        return True
 
     @staticmethod
     def page_of(task_id):
@@ -328,6 +344,9 @@ class Window(Adw.ApplicationWindow):
         return next((work for task_id, work in self.running.items() if self.page_of(task_id) == page), None)
 
     def _turn(self, page, work):
+        # A screen reader says one text for the whole row, and does not look at the signs in it.
+        state = _("Working") if work else self.marks[page].get_tooltip_text() if self.marks[page].wanted else ""
+        say(self.nav.get_row_at_index(self.names.index(page)), ", ".join(filter(None, (self.titles[page], state))))
         self.wheels[page].show_work(work)
         self.wheels[page].set_tooltip_text(work and work[0] or None)
 
@@ -480,6 +499,7 @@ class Window(Adw.ApplicationWindow):
         if self.busy or not self.get_application():  # Closed while something waited to start.
             return
         self.busy, self.stopping, self.running, self.after = True, False, {}, after
+        self.began, self.asked = time.monotonic(), ids
 
         def follow(event, task_id, payload):
             if event != "done":
@@ -546,16 +566,22 @@ class Window(Adw.ApplicationWindow):
         text = problem or (_("Stopped") if stopped else _("Finished") if kind == "run" else "")
         if text:
             self.toast(text)
-        if kind == "run" and not stopped and not self.is_active():
+        if kind == "run" and not stopped and not self.is_active() and self.settings["tell_when_done"]:
             note = Gio.Notification.new(_("Finished") if not problem else problem)
             note.set_body("\n".join(f"{self.titles[name]}: {self.report(name).headline}" for name in self.names[1:] if self._card(name)))
             self.get_application().send_notification("finished", note)
+        if not (stopped or skipped or kind == "plugged"):
+            self._sound(bool(problem) or any(self.reports[i].status == Status.FAILED for i in self.asked))
         self._updated()
         if after and not (problem or stopped or skipped):
             after()
         if self.look_again:
             self._plugged()
         return GLib.SOURCE_REMOVE
+
+    def _sound(self, failed):
+        if self.get_settings().get_property("gtk-enable-event-sounds") and time.monotonic() - self.began >= sound.LONG:
+            sound.play(self.settings["sound"], failed)
 
     def _updated(self):
         """The files of the app changed, but this window still runs the old ones."""
