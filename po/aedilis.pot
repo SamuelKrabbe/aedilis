@@ -1,0 +1,3551 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Your PC needs a look"
+msgstr ""
+
+msgid "Takes care of this PC. Without a command, it opens the window."
+msgstr ""
+
+msgid "command"
+msgstr ""
+
+msgid "answer for other programs"
+msgstr ""
+
+msgid "do what the same command showed before"
+msgstr ""
+
+msgid "how an AI agent should use these commands"
+msgstr ""
+
+msgid "the last results, without checking again"
+msgstr ""
+
+msgid "look, and change nothing"
+msgstr ""
+
+msgid "do everything that is safe"
+msgstr ""
+
+msgid "show a desktop notification if something needs doing"
+msgstr ""
+
+msgid "read or change a setting"
+msgstr ""
+
+msgid "folders to back up"
+msgstr ""
+
+msgid "the folders that hold your code instead"
+msgstr ""
+
+msgid "names of files and folders that no backup takes"
+msgstr ""
+
+msgid "a name, or a pattern such as *.part"
+msgstr ""
+
+msgid "list USB drives, or choose the one for backups"
+msgstr ""
+
+msgid "name or ID of the drive"
+msgstr ""
+
+msgid "list, uninstall or bring back apps"
+msgstr ""
+
+msgid "list repositories, or clone those from before"
+msgstr ""
+
+msgid "make this PC like the one before it, step by step"
+msgstr ""
+
+msgid "what protects this PC, and who can connect to it"
+msgstr ""
+
+msgid "SSH keys: list them, make one, or let one in here"
+msgstr ""
+
+msgid "name of the key; for allow, its public half; for refuse, its fingerprint or comment"
+msgstr ""
+
+msgid "the computer that gets the key"
+msgstr ""
+
+msgid "list distros, look one up, or download its ISO"
+msgstr ""
+
+msgid "computers to connect to: list, test, add, rename, change the address or take off the list"
+msgstr ""
+
+msgid "name of the computer"
+msgstr ""
+
+msgid "the new name, or user@address"
+msgstr ""
+
+msgid "list snapshots of the system, make one, or go back"
+msgstr ""
+
+msgid "list what can be deleted, or delete it"
+msgstr ""
+
+msgid "keep PCs in sync: look, start the first sync, or answer about deleted files"
+msgstr ""
+
+msgid "list or remove old versions in a backup"
+msgstr ""
+
+msgid "take files out of a backup that are gone from this PC"
+msgstr ""
+
+msgid "choose the cloud for the backup, and log in (for a person)"
+msgstr ""
+
+msgid "google, dropbox, onedrive, nextcloud, or a service from rclone, such as name:folder"
+msgstr ""
+
+msgid "choose or type the backup password (for a person)"
+msgstr ""
+
+msgid "Choose a command. aedilis --help lists them."
+msgstr ""
+
+#, python-brace-format
+msgid "There is no task {name}. Choose from: {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "The settings were damaged and start fresh. The old file is {path}"
+msgstr ""
+
+msgid "Aedilis is already working in another window."
+msgstr ""
+
+#, python-brace-format
+msgid "This needs a person. Open a terminal and run: {command}"
+msgstr ""
+
+msgid "Good"
+msgstr ""
+
+msgid "To do"
+msgstr ""
+
+msgid "Needs you"
+msgstr ""
+
+msgid "Problem"
+msgstr ""
+
+msgid "Set up"
+msgstr ""
+
+msgid "Not checked"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} was not found."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} fits more than one. Choose from: {names}"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+#, python-brace-format
+msgid "Not found for this system: {names}"
+msgstr ""
+
+msgid "There is nothing to do."
+msgstr ""
+
+msgid "Done."
+msgstr ""
+
+msgid "The list changed. Look at it again."
+msgstr ""
+
+#, python-brace-format
+msgid "Nothing was done. To do it, run: {command}"
+msgstr ""
+
+msgid "It asks for the administrator password, so run it in a terminal."
+msgstr ""
+
+msgid "Name the folder."
+msgstr ""
+
+msgid "No folder yet"
+msgstr ""
+
+msgid "Name the file or folder."
+msgstr ""
+
+msgid "not open"
+msgstr ""
+
+msgid "No USB drive found."
+msgstr ""
+
+msgid "More than one drive has this name. Use its ID."
+msgstr ""
+
+#, python-brace-format
+msgid "Backups now also go to {name}."
+msgstr ""
+
+msgid "No snapshot is made, because Rewind is not set up."
+msgstr ""
+
+msgid "The list of apps from before is empty now."
+msgstr ""
+
+msgid "This is uninstalled:"
+msgstr ""
+
+msgid "This is installed:"
+msgstr ""
+
+msgid "Name the apps."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "The days say on how many of the last {n} days you opened an app."
+msgid_plural "The days say on how many of the last {n} days you opened an app."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "From before"
+msgstr ""
+
+msgid "These repositories are cloned:"
+msgstr ""
+
+msgid "Taken off the list. Nothing was deleted."
+msgstr ""
+
+#, python-brace-format
+msgid "Only when you name it: {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Open {page} in your browser, and type this code: {code}"
+msgstr ""
+
+#, python-brace-format
+msgid "Others can connect with SSH: {address}"
+msgstr ""
+
+msgid "Nobody can connect with SSH."
+msgstr ""
+
+msgid "A password is enough to log in from outside."
+msgstr ""
+
+msgid "Only keys can log in from outside."
+msgstr ""
+
+msgid "Say on or off. The firewall can only be turned on here."
+msgstr ""
+
+msgid "Let others connect with SSH"
+msgstr ""
+
+msgid "Let nobody connect with SSH"
+msgstr ""
+
+msgid "Turn the firewall on"
+msgstr ""
+
+msgid "Let a password be enough to log in from outside"
+msgstr ""
+
+msgid "Let only keys log in from outside"
+msgstr ""
+
+msgid "No key yet"
+msgstr ""
+
+msgid "These may log in here:"
+msgstr ""
+
+msgid "Name the key."
+msgstr ""
+
+msgid "Password for the key. Leave it empty for none: "
+msgstr ""
+
+msgid "The same password again: "
+msgstr ""
+
+msgid "The two passwords are not the same."
+msgstr ""
+
+msgid "This key goes to the trash. What only knows this key does not let you in any more:"
+msgstr ""
+
+msgid "Whoever has this key can log in to this PC:"
+msgstr ""
+
+msgid "This key can no longer log in to this PC:"
+msgstr ""
+
+msgid "Name the computer, such as user@address."
+msgstr ""
+
+#, python-brace-format
+msgid "This PC does not know {name} yet. It says that it is:"
+msgstr ""
+
+msgid "Is that right? Type yes: "
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+#, python-brace-format
+msgid "Your password at {name}. It is used once and not kept: "
+msgstr ""
+
+#, python-brace-format
+msgid "This key now opens {name}."
+msgstr ""
+
+#, python-brace-format
+msgid "There is no computer called {name}."
+msgstr ""
+
+msgid "No computer yet"
+msgstr ""
+
+msgid "Name the computer, and then the new name or address."
+msgstr ""
+
+msgid "This computer goes off the list. Its key stays:"
+msgstr ""
+
+msgid "Name the distro. aedilis hop lists them."
+msgstr ""
+
+#, python-brace-format
+msgid "Downloaded and tested: {file}"
+msgstr ""
+
+msgid "These commands run as administrator:"
+msgstr ""
+
+msgid "Programs, updates and system settings return to that moment after a restart. This includes system data in /var, such as databases, containers and virtual machines. Your own files stay as they are now. The system of today is kept, and Btrfs Assistant can bring it back or delete it."
+msgstr ""
+
+msgid "Rewind to this?"
+msgstr ""
+
+msgid "Everything in these folders is deleted:"
+msgstr ""
+
+msgid "This cannot be undone. Apps build their caches again, which can take time or a download. Close these apps first."
+msgstr ""
+
+msgid "This distro is not supported yet."
+msgstr ""
+
+msgid "These packages came with other packages that are gone:"
+msgstr ""
+
+msgid "Old system logs"
+msgstr ""
+
+msgid "This is deleted:"
+msgstr ""
+
+msgid "Keep them if you still want to find out why this PC froze or went off."
+msgstr ""
+
+#, python-brace-format
+msgid "The sync is off on this PC. To turn it on, run: {command}"
+msgstr ""
+
+msgid "The first sync does this, and deletes nothing:"
+msgstr ""
+
+msgid "These files come back:"
+msgstr ""
+
+msgid "These files are removed on this PC and in the backup, and then on the other PCs after a question there:"
+msgstr ""
+
+#, python-brace-format
+msgid "To go on, run: {command}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "These old versions are removed:"
+msgstr ""
+
+msgid "Name the versions, as the list shows them."
+msgstr ""
+
+msgid "There are no old versions."
+msgstr ""
+
+msgid "These files are no longer on this PC, and move to old versions in the backup:"
+msgstr ""
+
+msgid "These files are no longer on this PC, and are removed from the backup:"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "User name"
+msgstr ""
+
+msgid "App password"
+msgstr ""
+
+#, python-brace-format
+msgid "Choose from: {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "{place} is connected."
+msgstr ""
+
+msgid "Looking for a password you chose before"
+msgstr ""
+
+msgid "Type the backup password you chose before, on this PC or another one."
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Use at least 12 characters, such as four random words. Keep it in a password manager and on paper. If you forget it and lose this PC, nobody can open those files."
+msgstr ""
+
+msgid "The same password again"
+msgstr ""
+
+msgid "Password saved. Secret files are now part of the backup."
+msgstr ""
+
+#, python-brace-format
+msgid "{program} is not installed."
+msgstr ""
+
+msgid "install"
+msgstr ""
+
+msgid "The package manager stopped with an error. The log has the details."
+msgstr ""
+
+#, python-brace-format
+msgid "The installer of {name} could not be downloaded: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Installing {name}"
+msgstr ""
+
+msgid "the answer is not an installer"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} was not installed. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "The file {path} in the backup is damaged."
+msgstr ""
+
+#, python-brace-format
+msgid "No terminal was found. Open one yourself, and type: {command}"
+msgstr ""
+
+msgid "Apps"
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Looking for apps"
+msgstr ""
+
+msgid "Looking at which apps you use"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} from before is not installed"
+msgid_plural "{n} from before are not installed"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "System packages"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Looking at what would be removed"
+msgstr ""
+
+#, python-brace-format
+msgid "This would also remove {names}, which this PC needs. Nothing was removed."
+msgstr ""
+
+#, python-brace-format
+msgid "These need what you ticked, and go too: {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "Part of your desktop: {names}. Make sure you have another app for the same job."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is the app that opens: {kinds}"
+msgstr ""
+
+#, python-brace-format
+msgid "Installed by hand, so these go to the trash: {names}"
+msgstr ""
+
+msgid "web links"
+msgstr ""
+
+msgid "folders"
+msgstr ""
+
+msgid "text files"
+msgstr ""
+
+msgid "PDF files"
+msgstr ""
+
+msgid "pictures"
+msgstr ""
+
+msgid "videos"
+msgstr ""
+
+msgid "music"
+msgstr ""
+
+msgid "uninstall"
+msgstr ""
+
+msgid "Looking for these apps"
+msgstr ""
+
+msgid "Trash"
+msgstr ""
+
+msgid "No backup on it yet"
+msgstr ""
+
+#, python-brace-format
+msgid "Last backup {n} day ago"
+msgid_plural "Last backup {n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Last backup today"
+msgstr ""
+
+#, python-brace-format
+msgid "and {n} more"
+msgstr ""
+
+msgid "Some files could not be read"
+msgstr ""
+
+msgid "This folder is missing or cannot be read"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+msgid "Back up"
+msgstr ""
+
+#, python-brace-format
+msgid "The answer of {program} was not understood."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} keeps neither the date nor a usual checksum of a file, so a backup there could not tell which files changed."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} cannot move files, and a backup there could not keep the ones it replaces."
+msgstr ""
+
+#, python-brace-format
+msgid "rclone on this PC does not know {name}."
+msgstr ""
+
+msgid "Google Drive, Dropbox, OneDrive, Nextcloud and others"
+msgstr ""
+
+msgid "Connect a cloud"
+msgstr ""
+
+#, python-brace-format
+msgid "{place} was not connected. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Reading {place}"
+msgstr ""
+
+msgid "This cannot be empty."
+msgstr ""
+
+#, python-brace-format
+msgid "The login to {place} has expired. Connect it again."
+msgstr ""
+
+msgid "Google asks for your own client ID. The window helps you with it: open Backup, choose Connect, then Google Drive."
+msgstr ""
+
+msgid "This is not a client ID and its secret. The ID ends in .apps.googleusercontent.com."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} is not connected."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} already has a folder {name} where the backup should go. Rename it there, or choose another place."
+msgstr ""
+
+#, python-brace-format
+msgid "Moving the backup: {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Was {path}"
+msgstr ""
+
+msgid "The backup moves to another folder"
+msgstr ""
+
+msgid "Nothing is sent again."
+msgstr ""
+
+msgid "Waits for the first sync"
+msgstr ""
+
+msgid "Sync this PC with your cloud first."
+msgstr ""
+
+msgid "Choose what to back up"
+msgstr ""
+
+msgid "Reading your files"
+msgstr ""
+
+msgid "This folder is empty, but its backup is not"
+msgstr ""
+
+msgid "Comparing"
+msgstr ""
+
+#, python-brace-format
+msgid "Another name differs only in capital letters, and {place} cannot hold both"
+msgstr ""
+
+#, python-brace-format
+msgid "They go to the trash of {place}."
+msgstr ""
+
+msgid "This cannot be undone."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file to back up"
+msgid_plural "{n} files to back up"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Up to date"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file to move"
+msgid_plural "{n} files to move"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not be read"
+msgstr ""
+
+msgid "Moved or renamed on this PC"
+msgstr ""
+
+msgid "They are the same files, so they only move in the backup too."
+msgstr ""
+
+msgid "Became empty"
+msgstr ""
+
+msgid "The backup still has the full file, so the empty one was not copied. If you emptied it on purpose, delete it here."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} cannot hold them"
+msgstr ""
+
+msgid "Name cannot be backed up"
+msgstr ""
+
+msgid "Rename these files to back them up."
+msgstr ""
+
+msgid "Waiting for your backup password"
+msgstr ""
+
+msgid "Secret files are locked before they are copied. Choose the password first."
+msgstr ""
+
+msgid "Never backed up"
+msgstr ""
+
+msgid "These are keys. Keep a copy yourself, outside this PC."
+msgstr ""
+
+msgid "Kept in the backup, but gone from this list"
+msgstr ""
+
+msgid "Deleted, or now locked or skipped on this PC."
+msgstr ""
+
+msgid "Links, not backed up"
+msgstr ""
+
+msgid "Only the link is here. The file it points to may be elsewhere."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file to move in the backup"
+msgid_plural "{n} files to move in the backup"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a backup password"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file needs you"
+msgid_plural "{n} files need you"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The new password is not in the backup yet"
+msgstr ""
+
+#, python-brace-format
+msgid "Old versions use {size}"
+msgstr ""
+
+msgid "Everything is backed up"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} key has no copy in the backup"
+msgid_plural "{n} keys have no copy in the backup"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} file in the backup is no longer on this PC"
+msgid_plural "{n} files in the backup are no longer on this PC"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{size}, oldest from {days} days ago"
+msgstr ""
+
+msgid "None yet"
+msgstr ""
+
+#, python-brace-format
+msgid "The next backup removes {size}"
+msgstr ""
+
+msgid "Old versions"
+msgstr ""
+
+msgid "Replaced files that were kept"
+msgstr ""
+
+#, python-brace-format
+msgid "The same file is also in {path}"
+msgstr ""
+
+#, python-brace-format
+msgid "{done} of {n} file"
+msgid_plural "{done} of {n} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{place} has {free} free, and {need} are needed."
+msgstr ""
+
+msgid "Copying"
+msgstr ""
+
+msgid "Moving files in the backup"
+msgstr ""
+
+msgid "Removing old versions"
+msgstr ""
+
+#, python-brace-format
+msgid "Locking {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} changed while it was being read. Try again."
+msgstr ""
+
+msgid "Copying locked files"
+msgstr ""
+
+msgid "The backup is moving to another folder. Finish that on the PC where it began."
+msgstr ""
+
+msgid "This PC"
+msgstr ""
+
+msgid "Bringing back"
+msgstr ""
+
+msgid "Cleanup"
+msgstr ""
+
+msgid "Clean"
+msgstr ""
+
+msgid "Measuring"
+msgstr ""
+
+msgid "Downloaded packages"
+msgstr ""
+
+msgid "Nothing to remove"
+msgstr ""
+
+msgid "Flatpak parts no app uses"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} package, {size}"
+msgid_plural "{n} packages, {size}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Packages nothing needs any more"
+msgstr ""
+
+#, python-brace-format
+msgid "System logs older than {n} day"
+msgid_plural "System logs older than {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Trash and app caches"
+msgstr ""
+
+#, python-brace-format
+msgid "{size} can be freed"
+msgstr ""
+
+msgid "Nothing worth cleaning"
+msgstr ""
+
+msgid "Always safe"
+msgstr ""
+
+msgid "You choose"
+msgstr ""
+
+msgid "These are never part of Fix all."
+msgstr ""
+
+msgid "Some of it could not be removed. The log has the details."
+msgstr ""
+
+#, python-brace-format
+msgid "Trash on {drive}"
+msgstr ""
+
+#, python-brace-format
+msgid "Cache of {app}"
+msgstr ""
+
+#, python-brace-format
+msgid "{folder} is not a folder that can be emptied."
+msgstr ""
+
+#, python-brace-format
+msgid "Emptying {folder}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file could not be removed. The log has the details."
+msgid_plural "{n} files could not be removed. The log has the details."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "remove unused packages"
+msgstr ""
+
+#, python-brace-format
+msgid "rclone does not know {name}. Choose from: {names}"
+msgstr ""
+
+msgid "This name cannot be used here"
+msgstr ""
+
+msgid "The address has to start with https, or others on the way could read your password."
+msgstr ""
+
+msgid "Type the address of your Nextcloud, such as cloud.example.org, and your user name there."
+msgstr ""
+
+msgid "Answers, and lets you in"
+msgstr ""
+
+msgid "Answers, but does not let this PC in. Send it a key."
+msgstr ""
+
+msgid "Answers, but this PC does not know it yet"
+msgstr ""
+
+msgid "Answers, but says that it is another computer"
+msgstr ""
+
+msgid "Does not answer. It is off, in another network, or its address changed."
+msgstr ""
+
+#, python-brace-format
+msgid "The settings of ssh could not be read. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} cannot be the name of a computer. Use letters, numbers, - and _."
+msgstr ""
+
+#, python-brace-format
+msgid "There is already a computer called {name}."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} shares its settings with other computers. Change it in ~/.ssh/config."
+msgstr ""
+
+#, python-brace-format
+msgid "The backup to your server uses {name}. Choose another server first."
+msgstr ""
+
+msgid "Press Enter to close."
+msgstr ""
+
+msgid "USB drive"
+msgstr ""
+
+msgid "External drive"
+msgstr ""
+
+msgid "Looking for the drive"
+msgstr ""
+
+msgid "One that is plugged in can be used."
+msgstr ""
+
+msgid "Plug it in, then check again."
+msgstr ""
+
+msgid "Choose a drive"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} cannot be written to. It is read-only, or it belongs to another user."
+msgstr ""
+
+#, python-brace-format
+msgid "{folder} is on the backup drive itself. Take it off the list of folders."
+msgstr ""
+
+msgid "The copy of this app on the drive is old"
+msgstr ""
+
+#, python-brace-format
+msgid "Open {name} in your file manager first"
+msgstr ""
+
+#, python-brace-format
+msgid "Plug in {name}"
+msgstr ""
+
+msgid "Not plugged in"
+msgstr ""
+
+msgid "Larger than 4 GB, which this drive's format cannot hold"
+msgstr ""
+
+#, python-brace-format
+msgid "Copy this app and its settings to {folder}"
+msgstr ""
+
+msgid "Copying this app"
+msgstr ""
+
+#, python-brace-format
+msgid "The app could not be copied to the drive: {reason}"
+msgstr ""
+
+msgid "Finishing. Do not unplug the drive yet"
+msgstr ""
+
+#, python-brace-format
+msgid "The copy of this app on the drive could not be read: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "{program} failed with code {code}."
+msgstr ""
+
+msgid "Not every source of packages could be checked."
+msgstr ""
+
+#, python-brace-format
+msgid "Held back by the distro for now: {names}"
+msgstr ""
+
+msgid "Install pacman-contrib and fakeroot, so updates can be checked safely."
+msgstr ""
+
+msgid "A new version every six months"
+msgstr ""
+
+msgid "Always new, without versions"
+msgstr ""
+
+msgid "Easy"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Hard"
+msgstr ""
+
+msgid "The driver comes from an extra source, which you turn on after the installation."
+msgstr ""
+
+msgid "Each version gets updates for about 13 months. Some video formats need an extra source."
+msgstr ""
+
+msgid "New programs that were tested first, and Btrfs from the start, so Rewind works."
+msgstr ""
+
+msgid "The same Fedora, with a desktop that looks more like Windows and has more settings."
+msgstr ""
+
+msgid "A new version about every two years"
+msgstr ""
+
+msgid "Very stable. It works the same for years, also on old PCs."
+msgstr ""
+
+msgid "Programs get old between two versions, and very new hardware may not work yet."
+msgstr ""
+
+msgid "The driver is in the package sources of Debian, after you allow non-free programs."
+msgstr ""
+
+msgid "A new version every two years"
+msgstr ""
+
+msgid "Most guides and programs for Linux are made for it first."
+msgstr ""
+
+msgid "It prefers its own Snap format, which not everybody likes."
+msgstr ""
+
+msgid "The installer offers the driver."
+msgstr ""
+
+msgid "A new version about every two years, with small ones in between"
+msgstr ""
+
+msgid "The easiest change from Windows. Calm and complete."
+msgstr ""
+
+msgid "Programs and drivers are older than elsewhere."
+msgstr ""
+
+msgid "The Driver Manager installs the driver with a few clicks."
+msgstr ""
+
+msgid "Tiles windows by itself, and is easy to use with the keyboard."
+msgstr ""
+
+msgid "Its desktop COSMIC is young, so small problems remain."
+msgstr ""
+
+msgid "It has its own ISO with the driver. Aedilis takes that one when this PC has an NVIDIA card."
+msgstr ""
+
+msgid "None. You choose one."
+msgstr ""
+
+msgid "The newest programs, only what you choose, and the best wiki."
+msgstr ""
+
+msgid "You build the system yourself, and read the news before updates."
+msgstr ""
+
+msgid "The driver is in the normal package sources. You set it up by hand."
+msgstr ""
+
+msgid "KDE Plasma, or others in the installer"
+msgstr ""
+
+msgid "Arch with a normal installer and little added."
+msgstr ""
+
+msgid "It needs the same care as Arch. Now and then an update needs work by hand."
+msgstr ""
+
+msgid "The start menu of the ISO has an entry for NVIDIA cards."
+msgstr ""
+
+msgid "Arch made for speed and games."
+msgstr ""
+
+msgid "New packages every day, so something breaks now and then."
+msgstr ""
+
+msgid "The installer finds the card and installs the driver."
+msgstr ""
+
+msgid "Hyprland, ready to work and good to look at, all from the keyboard."
+msgstr ""
+
+msgid "The taste of one person, which you take as a whole. The installer uses a whole disk."
+msgstr ""
+
+msgid "Always new, but tested as a whole before every update. Going back is part of the system."
+msgstr ""
+
+msgid "Large updates often, and fewer guides than for others."
+msgstr ""
+
+msgid "The driver comes from an extra source."
+msgstr ""
+
+msgid "GNOME, KDE Plasma, or others in the installer"
+msgstr ""
+
+msgid "One file describes the whole system, so it can be built again exactly the same. Going back is part of the system."
+msgstr ""
+
+msgid "It has its own language to learn, and programs from the web often do not start."
+msgstr ""
+
+msgid "A few lines in that file turn the driver on."
+msgstr ""
+
+msgid "Made for games. Steam, drivers and controllers work at once, and an update can be taken back."
+msgstr ""
+
+msgid "The system itself cannot be changed, so programs come as Flatpak or in containers."
+msgstr ""
+
+msgid "In favour"
+msgstr ""
+
+msgid "Against"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Changes"
+msgstr ""
+
+msgid "Installation"
+msgstr ""
+
+msgid "Your apps"
+msgstr ""
+
+msgid "Aedilis can bring them back there."
+msgstr ""
+
+msgid "Aedilis cannot bring them back there yet. Your files and settings come along."
+msgstr ""
+
+#, python-brace-format
+msgid "GitHub did not answer: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "GitHub was not connected. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "GitHub did not take the key: {reason}"
+msgstr ""
+
+msgid "Waiting for the login in your browser"
+msgstr ""
+
+msgid "Connecting to GitHub"
+msgstr ""
+
+msgid "The key was added, but GitHub does not accept it yet. Try again in a minute."
+msgstr ""
+
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is almost full"
+msgstr ""
+
+msgid "Health"
+msgstr ""
+
+msgid "Could not check everything"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} thing needs a look"
+msgid_plural "{n} things need a look"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This PC is healthy"
+msgstr ""
+
+msgid "System disk"
+msgstr ""
+
+msgid "Your files"
+msgstr ""
+
+msgid "The disk itself reports a problem. Back up now, then replace it."
+msgstr ""
+
+#, python-brace-format
+msgid "No problem reported, {n} hour in use"
+msgid_plural "No problem reported, {n} hours in use"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} service failed"
+msgid_plural "{n} services failed"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Services"
+msgstr ""
+
+msgid "All running"
+msgstr ""
+
+msgid "Restart needed"
+msgstr ""
+
+msgid "Updates start to count after a restart."
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Not needed"
+msgstr ""
+
+msgid "Last shutdown"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "The PC went off without shutting down"
+msgstr ""
+
+#, python-brace-format
+msgid "Last sign of life {when}. A power cut or a freeze."
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is not the name of a server."
+msgstr ""
+
+#, python-brace-format
+msgid "The login on {name} failed. Run ssh {name} in a terminal once, and read what it says. {reason}"
+msgstr ""
+
+msgid "Choose a server"
+msgstr ""
+
+msgid "Its name in your SSH settings, or user@address"
+msgstr ""
+
+msgid "Looking for the server"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} does not answer"
+msgstr ""
+
+msgid "Is it on, and is this PC in the same network?"
+msgstr ""
+
+#, python-brace-format
+msgid "Asking {name} how it is doing"
+msgstr ""
+
+#, python-brace-format
+msgid "Looking for updates on {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} installs updates right now"
+msgstr ""
+
+msgid "Check again in a few minutes."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is healthy"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} gets no more updates"
+msgstr ""
+
+#, python-brace-format
+msgid "They ended on {date}. Move to a newer version of the distro."
+msgstr ""
+
+#, python-brace-format
+msgid "Gets updates until {date}"
+msgstr ""
+
+msgid "Containers"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} is running"
+msgid_plural "{n} are running"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Containers that are off"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} container has a problem"
+msgid_plural "{n} containers have a problem"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Has not run yet"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} failed"
+msgstr ""
+
+#, python-brace-format
+msgid "Last run {when}"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Everything is up to date"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} update ready"
+msgid_plural "{n} updates ready"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} is a security fix"
+msgid_plural "{n} are security fixes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{name} did not accept the password, so nothing was changed."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} installs updates. This can take several minutes"
+msgstr ""
+
+#, python-brace-format
+msgid "The connection was lost. {name} continues with the update. Check again in a few minutes."
+msgstr ""
+
+#, python-brace-format
+msgid "The update on {name} failed: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Waiting until {name} is back"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is not back after {n} minute."
+msgid_plural "{name} is not back after {n} minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Asking the makers for their newest version"
+msgstr ""
+
+msgid "No maker answered"
+msgstr ""
+
+#, python-brace-format
+msgid "No answer for {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} distro can be downloaded"
+msgid_plural "{n} distros can be downloaded"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The checksum and the signature of the maker are tested."
+msgstr ""
+
+msgid "The program gpgv is not installed, so only the checksum is tested. That proves a complete download, but not who made it."
+msgstr ""
+
+msgid "This maker does not sign the file, so only the checksum is tested. That proves a complete download, but not who made it."
+msgstr ""
+
+#, python-brace-format
+msgid "{host} did not answer: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "{host} sent something unexpected."
+msgstr ""
+
+#, python-brace-format
+msgid "{host} changed its page, so Aedilis cannot find the ISO there. Use the website."
+msgstr ""
+
+#, python-brace-format
+msgid "{host} signs with a key that this Aedilis does not know, so nothing was downloaded. Update Aedilis, or use the website."
+msgstr ""
+
+#, python-brace-format
+msgid "The signature of {host} is wrong, so nothing was downloaded."
+msgstr ""
+
+#, python-brace-format
+msgid "Testing {name}: {percent} %"
+msgstr ""
+
+msgid "Its checksum is not the one of the maker."
+msgstr ""
+
+#, python-brace-format
+msgid "Testing the signature of {name}"
+msgstr ""
+
+msgid "Its signature is not the one of the maker."
+msgstr ""
+
+#, python-brace-format
+msgid "There is already another file named {name} in {folder}. Move it away first."
+msgstr ""
+
+#, python-brace-format
+msgid "There is not enough space in {folder}: {need} are needed, and {free} are free."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} was deleted. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "The file could not be saved: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "The download broke off. Start it again to continue. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Downloading {name}: {done} of {total}"
+msgstr ""
+
+#, python-brace-format
+msgid "Aedilis was updated, but the installer reported a problem: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} cannot be the name of a key. Use letters, numbers, - and _."
+msgstr ""
+
+#, python-brace-format
+msgid "There is no key called {name}."
+msgstr ""
+
+#, python-brace-format
+msgid "The public half of {name} could not be read."
+msgstr ""
+
+#, python-brace-format
+msgid "There is already a key called {name}. It was not touched."
+msgstr ""
+
+#, python-brace-format
+msgid "Use at least {n} characters."
+msgstr ""
+
+#, python-brace-format
+msgid "The key could not be made. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} does not answer. Is it on, and does it let others connect?"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} did not accept the password."
+msgstr ""
+
+#, python-brace-format
+msgid "The key was not sent. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "The key was sent, but {name} still does not accept it. Its settings may not allow keys."
+msgstr ""
+
+#, python-brace-format
+msgid "The list of allowed keys could not be read. {reason}"
+msgstr ""
+
+msgid "This is the private half of a key. Never give it to anyone. The other half is in the file that ends in .pub."
+msgstr ""
+
+msgid "This is not the public half of a key. It is one line that starts with ssh-ed25519 or ssh-rsa."
+msgstr ""
+
+msgid "This key is not on the list."
+msgstr ""
+
+msgid "Wallpaper"
+msgstr ""
+
+msgid "Dark style and accent colour"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Apps in the dock"
+msgstr ""
+
+msgid "Keyboard layout"
+msgstr ""
+
+#, python-brace-format
+msgid "Choose a name with at most {n} letters."
+msgstr ""
+
+#, python-brace-format
+msgid "The backup cannot lie in a folder called {name}. Choose another name."
+msgstr ""
+
+msgid "Give a number of days, or forever."
+msgstr ""
+
+#, python-brace-format
+msgid "There is no setting {name}. Choose from: {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} cannot be changed with this command."
+msgstr ""
+
+msgid "Plug in the drive and open it first."
+msgstr ""
+
+msgid "This folder is not on this PC."
+msgstr ""
+
+msgid "Choose a folder inside your home, not all of it."
+msgstr ""
+
+#, python-brace-format
+msgid "{folder} is not on the list."
+msgstr ""
+
+msgid "Give the name of a file or folder, without its place."
+msgstr ""
+
+msgid "Choose where your files are copied to"
+msgstr ""
+
+#, python-brace-format
+msgid "{good} of {n} place is up to date"
+msgid_plural "{good} of {n} places are up to date"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Shows whether the disks, the services and the last shutdown of this PC were fine. It only looks."
+msgstr ""
+
+msgid "Installs the newest versions of the system and of your apps."
+msgstr ""
+
+msgid "What is installed on this PC, and how often you open it. You can uninstall several apps at once."
+msgstr ""
+
+msgid "Frees space by removing downloads and leftovers that nothing needs any more. Your own files stay."
+msgstr ""
+
+msgid "Shows what protects this PC and who can connect to it, and keeps your SSH keys in one place."
+msgstr ""
+
+msgid "Copies your files to a cloud, a USB drive or a server, so that you still have them when this PC breaks."
+msgstr ""
+
+msgid "For people who write code: tells which Git repositories have new commits, gets them, and shows what is only on this PC."
+msgstr ""
+
+msgid "Health and updates of another Linux computer of yours, such as a server at home."
+msgstr ""
+
+msgid "Copies your files to a Linux computer that you reach with SSH."
+msgstr ""
+
+msgid "Compare Linux distros, download one safely, and write it to a USB stick to try or install it."
+msgstr ""
+
+msgid "For a new system: brings back the apps, files and settings that you had before."
+msgstr ""
+
+msgid "Undoes changes to the system, such as an update that broke something. Your own files stay as they are."
+msgstr ""
+
+#, python-brace-format
+msgid "The reminder could not be changed: {reason}"
+msgstr ""
+
+msgid "This is not a working git repository."
+msgstr ""
+
+msgid "Only on this PC"
+msgstr ""
+
+#, python-brace-format
+msgid "{operation} not finished"
+msgstr ""
+
+msgid "You and the server both have new commits"
+msgstr ""
+
+#, python-brace-format
+msgid "New commits would overwrite your file {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} new commit"
+msgid_plural "{n} new commits"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Branch {name}: you and the server both have new commits"
+msgstr ""
+
+msgid "No branch is checked out"
+msgstr ""
+
+msgid "Repositories"
+msgstr ""
+
+msgid "Sync"
+msgstr ""
+
+msgid "Choose the folder that holds your code"
+msgstr ""
+
+msgid "Looking for repositories"
+msgstr ""
+
+#, python-brace-format
+msgid "Checking {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Cloning {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "{folder} is not inside your home folder."
+msgstr ""
+
+#, python-brace-format
+msgid "There is already something in {folder}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file not committed"
+msgid_plural "{n} files not committed"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} commit not pushed"
+msgid_plural "{n} commits not pushed"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} stash"
+msgid_plural "{n} stashes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} repository has new commits"
+msgid_plural "{n} repositories have new commits"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} could not be checked"
+msgid_plural "{n} could not be checked"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} repository needs you"
+msgid_plural "{n} repositories need you"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No repositories found in the chosen folders"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} repository up to date"
+msgid_plural "All {n} up to date"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} has work that is only on this PC"
+msgid_plural "{n} have work that is only on this PC"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Your code"
+msgstr ""
+
+#, python-brace-format
+msgid "Updating {name}"
+msgstr ""
+
+msgid "This system has no window to ask for your password. Use the command under Technical details."
+msgstr ""
+
+msgid "No password was given, so nothing was installed or removed."
+msgstr ""
+
+#, python-brace-format
+msgid "The password window could not be shown. {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "The snapshot failed, so nothing was installed or removed. {reason}"
+msgstr ""
+
+msgid "The administrator steps take too long. They continue in the background. Check again later."
+msgstr ""
+
+msgid "Waiting for your password"
+msgstr ""
+
+#, python-brace-format
+msgid "Unexpected error: {error}"
+msgstr ""
+
+msgid "Stopped before it finished."
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "A password is enough to log in from outside"
+msgstr ""
+
+msgid "Your keys can log in, so passwords can be turned off."
+msgstr ""
+
+msgid "Nothing to do here"
+msgstr ""
+
+msgid "Firewall"
+msgstr ""
+
+#, python-brace-format
+msgid "On ({name})"
+msgstr ""
+
+msgid "The firewall is off"
+msgstr ""
+
+msgid "Programs on this PC can be reached by everyone in the same network."
+msgstr ""
+
+msgid "Disk encryption"
+msgstr ""
+
+msgid "Not known on this system"
+msgstr ""
+
+msgid "On. Without your password, nobody can read a stolen disk."
+msgstr ""
+
+msgid "Off. Only a new installation can turn it on. It matters most for a laptop."
+msgstr ""
+
+msgid "Not on this PC"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Off. It is turned on in the settings that open with a key before Linux starts."
+msgstr ""
+
+msgid "On. It limits what a program can reach, even when it was broken into."
+msgstr ""
+
+msgid "Off. This system does not limit its own programs."
+msgstr ""
+
+msgid "Screen lock"
+msgstr ""
+
+msgid "On. The screen locks when it turns off."
+msgstr ""
+
+msgid "Off. Anyone at this PC can use it while you are away."
+msgstr ""
+
+msgid "The system did not do it. The log has the details."
+msgstr ""
+
+msgid "Let others connect first."
+msgstr ""
+
+msgid "Add a key to the list first. Without one, nobody could log in from outside, not even you."
+msgstr ""
+
+msgid "Another file in /etc/ssh decides this, so nothing changed."
+msgstr ""
+
+msgid "No firewall was found, and this system is not known well enough to install one."
+msgstr ""
+
+msgid "Not checked yet"
+msgstr ""
+
+msgid "Not checked lately"
+msgstr ""
+
+msgid "Checked just now"
+msgstr ""
+
+#, python-brace-format
+msgid "Checked {n} minute ago"
+msgid_plural "Checked {n} minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Checked {n} hour ago"
+msgid_plural "Checked {n} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Checked {n} day ago"
+msgid_plural "Checked {n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "This PC does not know {name} yet, or it changed. Run ssh {name} in a terminal once, and read what it says."
+msgstr ""
+
+msgid "Set up this PC"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Look and shortcuts"
+msgstr ""
+
+msgid "AI agents"
+msgstr ""
+
+#, python-brace-format
+msgid "Looking at: {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} step left"
+msgid_plural "{n} steps left"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This PC is set up"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} left out"
+msgid_plural "{n} left out"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Connected as {name}, with SSH"
+msgstr ""
+
+msgid "SSH works"
+msgstr ""
+
+msgid "Log in and add a key for this PC"
+msgstr ""
+
+msgid "Your browser opens. The key is new, and stays on this PC."
+msgstr ""
+
+msgid "For your own repositories"
+msgstr ""
+
+msgid "Nothing is missing"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} is not available here"
+msgid_plural "{n} are not available here"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} app from before"
+msgid_plural "{n} apps from before"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} repository from before"
+msgid_plural "{n} repositories from before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Plug in the drive with your backup, or connect your cloud"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} is different here and stays"
+msgid_plural "{n} are different here and stay"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} locked file stays in the backup"
+msgid_plural "{n} locked files stay in the backup"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "From {place}"
+msgstr ""
+
+msgid "Only for the GNOME desktop"
+msgstr ""
+
+msgid "Comes with the backup on an external drive"
+msgstr ""
+
+msgid "Only if this PC has the same keyboard"
+msgstr ""
+
+msgid "Like before"
+msgstr ""
+
+msgid "As on your other PC"
+msgstr ""
+
+#, python-brace-format
+msgid "Install {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "With its own installer, from {site}"
+msgstr ""
+
+#, python-brace-format
+msgid "Your instructions and skills for {name}"
+msgstr ""
+
+msgid "If you use one"
+msgstr ""
+
+msgid "Changing the look"
+msgstr ""
+
+msgid "Your disk does not use the Btrfs format, which snapshots need."
+msgstr ""
+
+msgid "Your files share one place with the system, so going back would undo them too."
+msgstr ""
+
+msgid "Restart this PC first. A change made now would be lost."
+msgstr ""
+
+msgid "Rewind"
+msgstr ""
+
+msgid "Restart to finish going back"
+msgstr ""
+
+msgid "Not possible on this PC"
+msgstr ""
+
+msgid "Set up a way back"
+msgstr ""
+
+msgid "A snapshot before each change lets you undo it."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} snapshot to go back to"
+msgid_plural "{n} snapshots to go back to"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Ready. No snapshot yet"
+msgstr ""
+
+msgid "One is made before each update, install and uninstall."
+msgstr ""
+
+msgid "first snapshot"
+msgstr ""
+
+msgid "The setup did not finish. The log has the details."
+msgstr ""
+
+msgid "Made by hand"
+msgstr ""
+
+msgid "Going back did not work, and nothing was changed. The log has the details."
+msgstr ""
+
+msgid "This drive is no longer there. Plug it in and try again."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is still in use. Close the files and programs that use it, and try again."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is too small. {size} are needed."
+msgstr ""
+
+#, python-brace-format
+msgid "Writing to {name} failed: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Writing to {name}: {percent} %"
+msgstr ""
+
+#, python-brace-format
+msgid "The ISO changed since it was tested, so {name} cannot be used. Download the ISO again."
+msgstr ""
+
+#, python-brace-format
+msgid "Reading {name} back: {percent} %"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} does not hold what was written to it. It may be broken, so use another one."
+msgstr ""
+
+msgid "Something else has this name on this PC"
+msgstr ""
+
+#, python-brace-format
+msgid "{place} does not tell its checksum"
+msgstr ""
+
+#, python-brace-format
+msgid "{place} has two files with this name"
+msgstr ""
+
+#, python-brace-format
+msgid "{place} does not tell the checksums that a sync needs. Turn the sync off to back up one way, or connect another cloud."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} is empty, but it was not before. Nothing was changed."
+msgstr ""
+
+msgid "It could not be read"
+msgstr ""
+
+msgid "Deleted on this PC"
+msgstr ""
+
+#, python-brace-format
+msgid "Remove them from {place} too, or bring them back?"
+msgstr ""
+
+msgid "Deleted on another PC"
+msgstr ""
+
+msgid "Remove them here too, or send them again?"
+msgstr ""
+
+msgid "To send"
+msgstr ""
+
+msgid "To bring here"
+msgstr ""
+
+#, python-brace-format
+msgid "Different here and in {place}"
+msgstr ""
+
+msgid "Both are kept. The other one arrives beside the one here."
+msgstr ""
+
+msgid "To move on this PC"
+msgstr ""
+
+#, python-brace-format
+msgid "The same files have another place in {place}."
+msgstr ""
+
+msgid "An empty file never replaces a full one. If you emptied it on purpose, delete it."
+msgstr ""
+
+msgid "Not in sync"
+msgstr ""
+
+msgid "Not locked in the backup"
+msgstr ""
+
+msgid "Copied before the rule that locks them. The locked copy goes there too, so these can be tidied up."
+msgstr ""
+
+msgid "Look at the first sync before it starts"
+msgstr ""
+
+msgid "It deletes nothing."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file to sync"
+msgid_plural "{n} files to sync"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} file was deleted on one PC"
+msgid_plural "{n} files were deleted on one PC"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Everything is in sync"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} file is the same here and there."
+msgid_plural "{n} files are the same here and there."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Send {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Bring here {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Keep both of {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Move {old} to {new}"
+msgstr ""
+
+msgid "What you remove is kept with the replaced files."
+msgstr ""
+
+msgid "Another PC is syncing right now. Try again later."
+msgstr ""
+
+msgid "Bringing files"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} changed on both PCs, and the other one has no safe name here."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} became empty on the other PC, so the full one stays here."
+msgstr ""
+
+msgid "other PC"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} update"
+msgid_plural "{n} updates"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Turned off"
+msgstr ""
+
+msgid "Flatpak apps"
+msgstr ""
+
+msgid "This copy has no git folder, so it cannot update itself."
+msgstr ""
+
+msgid "AUR packages"
+msgstr ""
+
+msgid "Read the build files first, then run this in a terminal."
+msgstr ""
+
+msgid "Firmware"
+msgstr ""
+
+msgid "Plug in the charger first, then run this in a terminal."
+msgstr ""
+
+msgid "Some updates need you"
+msgstr ""
+
+#, python-brace-format
+msgid "{old} to {new}"
+msgstr ""
+
+msgid "Security fix"
+msgstr ""
+
+msgid "Ready to install"
+msgstr ""
+
+msgid "What to update"
+msgstr ""
+
+msgid "Updating Flatpak apps"
+msgstr ""
+
+msgid "This password has characters that cannot be typed everywhere."
+msgstr ""
+
+msgid "The key is missing on this PC. Type the password you chose before."
+msgstr ""
+
+msgid "The key could not be locked with this password."
+msgstr ""
+
+msgid "This is not the right password."
+msgstr ""
+
+#, python-brace-format
+msgid "Could not encrypt {name}: {reason}"
+msgstr ""
+
+#, python-brace-format
+msgid "Could not unlock {name}: {reason}"
+msgstr ""
+
+msgid "Where your files go"
+msgstr ""
+
+msgid "Each place gets the same files. Click one for its settings."
+msgstr ""
+
+msgid "Eject"
+msgstr ""
+
+msgid "Get it ready to unplug"
+msgstr ""
+
+msgid "Back up now"
+msgstr ""
+
+msgid "Google Drive, Dropbox, Nextcloud and others"
+msgstr ""
+
+msgid "Any USB drive or stick"
+msgstr ""
+
+msgid "Another Linux computer that you reach with SSH"
+msgstr ""
+
+msgid "Working on it"
+msgstr ""
+
+msgid "Taking a folder off the list keeps its files in the backup."
+msgstr ""
+
+msgid "What is backed up"
+msgstr ""
+
+msgid "Backup password"
+msgstr ""
+
+msgid "Ready. Secret files are locked before they are copied."
+msgstr ""
+
+msgid "Needed before secret files can be backed up"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Rules"
+msgstr ""
+
+msgid "What is never backed up, what is locked first, and how long replaced files stay"
+msgstr ""
+
+#, python-brace-format
+msgid "Together: {size}. Click a folder to see what is inside."
+msgstr ""
+
+msgid "Other USB drives"
+msgstr ""
+
+msgid "No password was given, so nothing was written."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} could not be opened: {reason}"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Untick all"
+msgstr ""
+
+msgid "Tick all"
+msgstr ""
+
+#, python-brace-format
+msgid "Take {name} off this list"
+msgstr ""
+
+msgid "One moment"
+msgstr ""
+
+msgid "Save password"
+msgstr ""
+
+msgid "I forgot it"
+msgstr ""
+
+msgid "Your secret files are locked again with a new key and sent again. Older copies in the backup can then no longer be opened."
+msgstr ""
+
+msgid "Use this password"
+msgstr ""
+
+msgid "Files with passwords and database copies are locked before they are copied. Your password opens them, here and on any other PC."
+msgstr ""
+
+msgid "The new password replaces the old one. Files that are already locked stay as they are, and the new password opens them too."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
+#, python-brace-format
+msgid "Back to {name}"
+msgstr ""
+
+msgid "Each line holds the files that one backup replaced. The current files are not touched."
+msgstr ""
+
+#, python-brace-format
+msgid "Remove {size}"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} day old"
+msgid_plural "{n} days old"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} old version, {size}."
+msgid_plural "{n} old versions, {size}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Remove old versions?"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+#, python-brace-format
+msgid "It is in {file}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is downloaded and tested"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Show the file"
+msgstr ""
+
+msgid "Write to a USB stick"
+msgstr ""
+
+msgid "Erase and write"
+msgstr ""
+
+#, python-brace-format
+msgid "Write {name}"
+msgstr ""
+
+msgid "Everything on the USB stick you pick is erased. Your backup drive and the drive this system runs from are never in this list."
+msgstr ""
+
+msgid "Too small"
+msgstr ""
+
+msgid "No name on it"
+msgstr ""
+
+msgid "No USB stick found."
+msgstr ""
+
+msgid "Plug one in. It shows up here by itself."
+msgstr ""
+
+#, python-brace-format
+msgid "Erase {name}?"
+msgstr ""
+
+msgid "All files on it are lost for good. You can stop, but the stick is then of no use until it is written again."
+msgstr ""
+
+msgid "Looking for USB sticks"
+msgstr ""
+
+msgid "The stick was read back, and it holds exactly what was downloaded."
+msgstr ""
+
+msgid "Plug it into the other PC and turn that on while you press the key for its start menu, often F12, F10, F9 or Esc. Choose the USB stick there."
+msgstr ""
+
+msgid "Many systems can be tried from the stick first. Nothing on that PC changes until you install it, and installing can erase what is there."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is on {drive}"
+msgstr ""
+
+msgid "Password of the server"
+msgstr ""
+
+msgid "Connect GitHub"
+msgstr ""
+
+msgid "This closes by itself when GitHub answers."
+msgstr ""
+
+msgid "GitHub opens in your browser. Log in there, and paste this code."
+msgstr ""
+
+msgid "Copy and open GitHub"
+msgstr ""
+
+msgid "Another place starts with an empty backup. What is in the one before stays there."
+msgstr ""
+
+msgid "Needs a free client ID of your own. The app only sees files it uploaded itself."
+msgstr ""
+
+msgid "Login in your browser"
+msgstr ""
+
+msgid "On your own server or at a provider"
+msgstr ""
+
+msgid "Your rclone settings are locked with a password, so this app cannot use the services in them."
+msgstr ""
+
+msgid "What you set up in rclone. The app uses the login that is there."
+msgstr ""
+
+msgid "rclone knows many more services, such as Proton Drive, pCloud, Backblaze B2, S3 and WebDAV. Run rclone config in a terminal to set one up, and it appears here."
+msgstr ""
+
+msgid "From rclone"
+msgstr ""
+
+msgid "Choose an AI agent"
+msgstr ""
+
+msgid "It opens in a terminal, and starts with a message about this PC."
+msgstr ""
+
+msgid "Already installed"
+msgstr ""
+
+#, python-brace-format
+msgid "Not installed. Comes from {site}"
+msgstr ""
+
+msgid "Another one"
+msgstr ""
+
+msgid "Copies the message. Paste it into any agent that can run commands on this PC."
+msgstr ""
+
+msgid "Connect Google Drive"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "Show me how"
+msgstr ""
+
+msgid "Google wants each person to have a client ID of their own for this. It is free, takes about ten minutes, and you do it only once. Choose Desktop app as its type, and copy both lines here."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Remove these from the backup?"
+msgstr ""
+
+msgid "Move these out of the backup?"
+msgstr ""
+
+msgid "They are not deleted. They move to old versions, where you can review them later."
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Only the doubles"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All good"
+msgstr ""
+
+msgid "Not set up or not checked"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} thing needs you"
+msgid_plural "{n} things need you"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Hello"
+msgstr ""
+
+msgid "Check and fix all"
+msgstr ""
+
+msgid "Looks at everything, and does what can be done safely. Check only looks."
+msgstr ""
+
+#, python-brace-format
+msgid "Fix all {n}"
+msgid_plural "Fix all {n}"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "One click does this: {names}"
+msgstr ""
+
+msgid "The buttons below show what to do."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} is not checked yet."
+msgid_plural "{n} are not checked yet."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing needs you right now."
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+#, python-brace-format
+msgid "{task}. You can keep using your PC."
+msgstr ""
+
+msgid "You can keep using your PC."
+msgstr ""
+
+msgid "Not opened"
+msgstr ""
+
+#, python-brace-format
+msgid "Opened {n} day ago"
+msgid_plural "Opened {n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Opened today"
+msgstr ""
+
+msgid "Not known"
+msgstr ""
+
+msgid "The system does not write down when this app is opened."
+msgstr ""
+
+#, python-brace-format
+msgid "Opened on {days} of {period} days"
+msgstr ""
+
+msgid "Add folder"
+msgstr ""
+
+msgid "Show fewer"
+msgstr ""
+
+#, python-brace-format
+msgid "Show {n} more"
+msgid_plural "Show {n} more"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Review"
+msgstr ""
+
+msgid "Technical details"
+msgstr ""
+
+msgid "The exact commands and their output"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "How it works"
+msgstr ""
+
+msgid "Installs Snapper and Btrfs Assistant, which make and restore snapshots. After that, Aedilis makes one before each update, install and uninstall, and keeps the newest ten. Your own files are not part of it."
+msgstr ""
+
+msgid "Snapshots"
+msgstr ""
+
+msgid "Going back needs a restart."
+msgstr ""
+
+msgid "Make one now"
+msgstr ""
+
+#, python-brace-format
+msgid "Snapshot {n}"
+msgstr ""
+
+msgid "No snapshot yet"
+msgstr ""
+
+msgid "Distros"
+msgstr ""
+
+#, python-brace-format
+msgid "The notes are opinions, last reviewed on {date}. Everything else comes from the makers."
+msgstr ""
+
+msgid "Write to USB"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Always new"
+msgstr ""
+
+msgid "Gaming"
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} app is not installed"
+msgid_plural "{n} apps are not installed"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Uninstalled here, or part of the system you had before."
+msgstr ""
+
+msgid "Installed twice"
+msgstr ""
+
+msgid "Once for everyone on this PC, and once only for you. Both open the same data, so one is enough."
+msgstr ""
+
+msgid "Remove one"
+msgstr ""
+
+msgid "Tick what you do not want, and uninstall it all at once."
+msgstr ""
+
+#, python-brace-format
+msgid "The bars show on how many of the last {n} days you opened an app. Starts from a terminal do not count."
+msgid_plural "The bars show on how many of the last {n} days you opened an app. Starts from a terminal do not count."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Flatpak, only for you"
+msgstr ""
+
+msgid "Installed by hand"
+msgstr ""
+
+msgid "This PC needs it"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Largest first"
+msgstr ""
+
+msgid "Least used first"
+msgstr ""
+
+msgid "Most used first"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid "Bring back"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} repository is not on this PC"
+msgid_plural "{n} repositories are not on this PC"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Deleted here, or part of the system you had before."
+msgstr ""
+
+msgid "Where your code is"
+msgstr ""
+
+msgid "Your files are copied to a cloud of your choice: Google Drive, Dropbox, OneDrive, Nextcloud, or any other service that rclone can reach."
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Use another account or another cloud"
+msgstr ""
+
+msgid "Keep my PCs in sync"
+msgstr ""
+
+msgid "Changes travel both ways between all PCs that turn this on and use this account. Replaced files are kept."
+msgstr ""
+
+#, python-brace-format
+msgid "{place} does not tell the checksums that this needs."
+msgstr ""
+
+msgid "Files that a sync replaced on this PC"
+msgstr ""
+
+msgid "Use another drive"
+msgstr ""
+
+msgid "Nothing on it is erased. The app only uses the folder of the backup, and one called aedilis."
+msgstr ""
+
+msgid "Use this drive"
+msgstr ""
+
+msgid "Your name for this drive"
+msgstr ""
+
+msgid "Tell me when it is out of date"
+msgstr ""
+
+msgid "Checks the drive each time it is plugged in and opened, also when this app is closed. It never changes anything."
+msgstr ""
+
+msgid "On a new system"
+msgstr ""
+
+msgid "Plug in this drive, open a terminal in its aedilis folder, and run this."
+msgstr ""
+
+msgid "This PC has to reach it with SSH and a key. Nothing gets installed there."
+msgstr ""
+
+msgid "Back up my files to it"
+msgstr ""
+
+msgid "They go to its home folder."
+msgstr ""
+
+#, python-brace-format
+msgid "{size} free after this backup"
+msgstr ""
+
+#, python-brace-format
+msgid "Not enough for the next backup, which needs {size}. Make room, or back up fewer folders."
+msgstr ""
+
+#, python-brace-format
+msgid "{size} free after the next backup"
+msgstr ""
+
+#, python-brace-format
+msgid "Space in {place}"
+msgstr ""
+
+msgid "In the backup"
+msgstr ""
+
+msgid "The app does not see folders that you made in Google Drive yourself. If one has the same name, there will be two."
+msgstr ""
+
+msgid "Folder for your files. Empty: directly at the top"
+msgstr ""
+
+msgid "They stay there until you decide."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} is an exact double of a file that is still here."
+msgid_plural "{n} are exact doubles of files that are still here."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{n} file is in the backup without a lock"
+msgid_plural "{n} files are in the backup without a lock"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "From before the rule that locks them. The locked copy goes there too."
+msgstr ""
+
+msgid "Tidy up"
+msgstr ""
+
+msgid "Protection"
+msgstr ""
+
+msgid "Turn on"
+msgstr ""
+
+msgid "Who can connect to this PC"
+msgstr ""
+
+msgid "With SSH, you use this PC from another one, or copy files to it."
+msgstr ""
+
+msgid "Allow a key"
+msgstr ""
+
+#, python-brace-format
+msgid "On another PC in this network, type: ssh {address}"
+msgstr ""
+
+msgid "Off. Nobody can log in from outside."
+msgstr ""
+
+msgid "Let others connect"
+msgstr ""
+
+msgid "A password is enough"
+msgstr ""
+
+msgid "Anyone who finds out or guesses your password gets in. Keys are safer."
+msgstr ""
+
+msgid "Off. Only the keys below can log in."
+msgstr ""
+
+msgid "Allow a key first. Then you can turn this off, and only keys can log in."
+msgstr ""
+
+msgid "This key may log in here"
+msgstr ""
+
+msgid "Computers you can connect to"
+msgstr ""
+
+msgid "The name works in a terminal too: ssh NAME"
+msgstr ""
+
+msgid "Test all"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Connect in a terminal"
+msgstr ""
+
+msgid "Send a key"
+msgstr ""
+
+msgid "Change name or address"
+msgstr ""
+
+msgid "Check who it is"
+msgstr ""
+
+msgid "Take off this list"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+#, python-brace-format
+msgid "What to do with {name}"
+msgstr ""
+
+msgid "Add a computer"
+msgstr ""
+
+msgid "Not connected with SSH. Your repositories need it to send changes."
+msgstr ""
+
+msgid "Does not answer"
+msgstr ""
+
+msgid "Your keys"
+msgstr ""
+
+msgid "A key has two halves. The public half goes to those who should let you in. The private half never leaves this PC."
+msgstr ""
+
+msgid "New key"
+msgstr ""
+
+msgid "asks for a password"
+msgstr ""
+
+msgid "no password"
+msgstr ""
+
+msgid "Old and weak. Make a new one, and let that one in instead."
+msgstr ""
+
+#, python-brace-format
+msgid "Copy the public half of {name}"
+msgstr ""
+
+msgid "Add to GitHub"
+msgstr ""
+
+msgid "Send to another PC or a server"
+msgstr ""
+
+msgid "Move to the trash"
+msgstr ""
+
+msgid "With a key, GitHub or a server knows this PC, and asks for no password."
+msgstr ""
+
+msgid "Looks at what your last PC had and this one does not. You tick what you want, and one button does it. Nothing that is here gets replaced."
+msgstr ""
+
+msgid "What you had before"
+msgstr ""
+
+msgid "Untick what you do not want. Nothing that is here gets replaced, and you can do this again at any time."
+msgstr ""
+
+msgid "Another way"
+msgstr ""
+
+msgid "Let an AI agent do it"
+msgstr ""
+
+msgid "Claude Code, Codex, Cursor or another one goes through this list with you, and sets up what else you ask for. It works through Aedilis, and shows each list first."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Finished?"
+msgstr ""
+
+msgid "This PC has what I want"
+msgstr ""
+
+msgid "Takes this off the overview. From then on, the backup drive carries the look of this PC."
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+#, python-brace-format
+msgid "{count} of {n} chosen"
+msgstr ""
+
+msgid "What you can do"
+msgstr ""
+
+msgid "It asks for the password of the server each time, and never keeps it."
+msgstr ""
+
+msgid "Looks once more as administrator, and installs what there is."
+msgstr ""
+
+msgid "Everything on it stops for a moment."
+msgstr ""
+
+msgid "Its own web page for the rest, such as logs and services."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Same as the system"
+msgstr ""
+
+msgid "Use system accent colour"
+msgstr ""
+
+msgid "Otherwise the app stays blue and green"
+msgstr ""
+
+msgid "Weekly reminder"
+msgstr ""
+
+msgid "Checks once a week and tells you if something needs doing. It never changes anything."
+msgstr ""
+
+msgid "Welcome"
+msgstr ""
+
+msgid "How the app works, and which pages you want"
+msgstr ""
+
+msgid "Show again"
+msgstr ""
+
+msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
+msgstr ""
+
+#, python-brace-format
+msgid "Name. Empty: {name}"
+msgstr ""
+
+msgid "Show this page"
+msgstr ""
+
+msgid "Include in Fix all"
+msgstr ""
+
+#, python-brace-format
+msgid "Include in Fix all: {name}"
+msgstr ""
+
+msgid "They hold for every place. A * stands for any text."
+msgstr ""
+
+msgid "Locked before they are copied"
+msgstr ""
+
+msgid "Forever"
+msgstr ""
+
+msgid "Do not keep"
+msgstr ""
+
+msgid "Replaced files"
+msgstr ""
+
+msgid "Keep replaced files"
+msgstr ""
+
+msgid "They wait in a folder of their own, never beside the current files."
+msgstr ""
+
+msgid "Add the name of a file or folder"
+msgstr ""
+
+msgid "Looks at everything, and changes nothing."
+msgstr ""
+
+msgid "Fix all"
+msgstr ""
+
+msgid "Does what is safe to do, in one go. What only you can decide waits for you."
+msgstr ""
+
+msgid "Your password"
+msgstr ""
+
+msgid "The system asks for it when something needs an administrator. This app never sees it."
+msgstr ""
+
+msgid "At the end of each page: the exact commands, and the logs."
+msgstr ""
+
+msgid "Welcome to Aedilis"
+msgstr ""
+
+msgid "It looks after your Linux PC: updates, backups, cleanup and more, in one place. Nothing runs before you click."
+msgstr ""
+
+msgid "What do you want to use?"
+msgstr ""
+
+msgid "The rest is hidden, and not checked. You can change this at any time in the settings."
+msgstr ""
+
+msgid "Worth a look after that"
+msgstr ""
+
+msgid "Back up your files"
+msgstr ""
+
+msgid "Choose a cloud, a USB drive or a server."
+msgstr ""
+
+msgid "Get a way back"
+msgstr ""
+
+msgid "A snapshot before each update lets you undo it. Not every system can do this."
+msgstr ""
+
+msgid "Coming from another Linux system?"
+msgstr ""
+
+msgid "Bring back your apps and files from its backup."
+msgstr ""
+
+msgid "Where to start"
+msgstr ""
+
+msgid "Check this PC first. That shows what needs you, and changes nothing."
+msgstr ""
+
+msgid "Check this PC"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Only look, and change nothing"
+msgstr ""
+
+msgid "Stop what is running now"
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+#, python-brace-format
+msgid "Back to {name} (Esc)"
+msgstr ""
+
+msgid "Make this PC like your last one"
+msgstr ""
+
+msgid "Your apps, repositories, files and look"
+msgstr ""
+
+msgid "Start syncing"
+msgstr ""
+
+msgid "Decide"
+msgstr ""
+
+msgid "Choose a password"
+msgstr ""
+
+msgid "Review old versions"
+msgstr ""
+
+msgid "Aedilis is working"
+msgstr ""
+
+msgid "Aedilis was updated"
+msgstr ""
+
+#, python-brace-format
+msgid "You can unplug {name} now"
+msgstr ""
+
+msgid "Still working"
+msgstr ""
+
+msgid "Stop now and close? The next run continues where this one stopped."
+msgstr ""
+
+msgid "Stop and close"
+msgstr ""
+
+msgid "Changed. Check again"
+msgstr ""
+
+msgid "Continue in your browser"
+msgstr ""
+
+msgid "Make an app password in your Nextcloud: Settings, then Security, then Devices and sessions. Your usual password does not work with two-factor login."
+msgstr ""
+
+msgid "Connect Nextcloud"
+msgstr ""
+
+msgid "Folder or bucket in it. Empty: the top"
+msgstr ""
+
+msgid "The backup goes into this folder. Nothing else there is changed."
+msgstr ""
+
+msgid "Use it"
+msgstr ""
+
+msgid "Deleted on one PC"
+msgstr ""
+
+msgid "Remove everywhere"
+msgstr ""
+
+#, python-brace-format
+msgid "{n} app, {size}"
+msgid_plural "{n} apps, {size}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A snapshot is made first, so you can go back."
+msgstr ""
+
+#, python-brace-format
+msgid "{n} item goes, {size}."
+msgid_plural "{n} items go, {size}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "To the trash"
+msgstr ""
+
+#, python-brace-format
+msgid "Uninstall {n} app?"
+msgid_plural "Uninstall {n} apps?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Your own files stay."
+msgstr ""
+
+#, python-brace-format
+msgid "Install {n} app?"
+msgid_plural "Install {n} apps?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Tick the apps you want here."
+msgstr ""
+
+msgid "Forget these apps?"
+msgstr ""
+
+msgid "Only this list is cleared. Nothing is uninstalled."
+msgstr ""
+
+msgid "Tick the repositories you want here. Each one is cloned to where it was."
+msgstr ""
+
+msgid "Clone"
+msgstr ""
+
+msgid "Only this list gets shorter. Nothing is deleted."
+msgstr ""
+
+#, python-brace-format
+msgid "{usual} is the name that ssh looks for by itself. A password protects the key if someone gets this PC. Leave it empty for none."
+msgstr ""
+
+msgid "Password, if you want one"
+msgstr ""
+
+msgid "Make key"
+msgstr ""
+
+msgid "Paste the public half of a key. On the other PC, it is in the file that ends in .pub, or in Aedilis under Your keys. Whoever has that key can log in here."
+msgstr ""
+
+msgid "Public half"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+msgid "Take this key off the list?"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} can then no longer log in to this PC."
+msgstr ""
+
+msgid "Take off"
+msgstr ""
+
+#, python-brace-format
+msgid "Move {name} to the trash?"
+msgstr ""
+
+msgid "Whatever only knows this key no longer lets you in. Make sure that another way in works first."
+msgstr ""
+
+msgid "GitHub knows this key now."
+msgstr ""
+
+#, python-brace-format
+msgid "In a terminal, type: {command}"
+msgstr ""
+
+msgid "Connect now"
+msgstr ""
+
+msgid "The key was not sent"
+msgstr ""
+
+msgid "Computer, such as user@address"
+msgstr ""
+
+msgid "Your password there, used once"
+msgstr ""
+
+msgid "A short name for it, if you like"
+msgstr ""
+
+#, python-brace-format
+msgid "The other computer then lets this PC in without a password. It gets only the public half of {name}."
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} says that it is another computer than before. That is normal after a new installation. If there was none, someone may be in between."
+msgstr ""
+
+#, python-brace-format
+msgid "This PC connects to {name} for the first time. If you can, compare this with what the other computer says about itself. If it is different, someone may be in between."
+msgstr ""
+
+msgid "Is this the right computer?"
+msgstr ""
+
+msgid "Yes, connect"
+msgstr ""
+
+msgid "A new name works in the terminal at once, and the old one keeps working."
+msgstr ""
+
+msgid "The name is yours to choose. Then send it a key, and it lets this PC in without a password."
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+#, python-brace-format
+msgid "Take {name} off this list?"
+msgstr ""
+
+msgid "Its name no longer works in a terminal. Your keys stay, here and there."
+msgstr ""
+
+#, python-brace-format
+msgid "This runs the installer from {site}. It goes into your home folder. The first time, you log in with an account that {name} accepts."
+msgstr ""
+
+#, python-brace-format
+msgid "Install {name}?"
+msgstr ""
+
+#, python-brace-format
+msgid "{size} into {folder}. You can stop, and continue later."
+msgstr ""
+
+#, python-brace-format
+msgid "Download {name}?"
+msgstr ""
+
+msgid "It installs them by itself, also when this PC goes off or you press Stop. Programs on it can stop for a moment."
+msgstr ""
+
+#, python-brace-format
+msgid "Update {name}?"
+msgstr ""
+
+msgid "Everything on it stops until it is back, which usually takes a few minutes."
+msgstr ""
+
+#, python-brace-format
+msgid "Restart {name}?"
+msgstr ""
+
+msgid "Restart now?"
+msgstr ""
+
+msgid "Save your work first. Until the restart, changes to the system would be lost."
+msgstr ""
+
+msgid "Save your work first."
+msgstr ""
+
+msgid "Delete this for good?"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Nothing is ticked for you."
+msgstr ""
+
+msgid "Remove these packages?"
+msgstr ""
+
+msgid "They came with other packages that are gone."
+msgstr ""
+
+msgid "Remove old system logs?"
+msgstr ""

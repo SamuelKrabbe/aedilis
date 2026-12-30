@@ -1,0 +1,114 @@
+"""Small pieces shared by the pages."""
+import math
+
+from gi.repository import Adw, Gtk
+
+from ..core.i18n import _
+from ..core.model import Status
+
+MARGINS = {"margin_top": 12, "margin_bottom": 28, "margin_start": 20, "margin_end": 20}
+MARKS = {
+    "ok": ("object-select-symbolic", "mark-ok"), "todo": ("aedilis-todo-symbolic", "mark-todo"), "warn": ("dialog-warning-symbolic", "mark-warn"),
+    "fail": ("dialog-error-symbolic", "mark-fail"), "info": ("content-loading-symbolic", "dim-label"),
+}
+
+# GTK CSS cannot choose a colour by theme, so the app reloads these when the theme changes: (light, dark).
+TONES = {
+    "tone0": ("#2459ad", "#8fbaff"), "tone1": ("#14667a", "#7fd3df"), "tone2": ("#1b6b4e", "#86dcb6"), "tone3": ("#7d4b00", "#ffcf87"),
+    "tone4": ("#1b7a57", "#7fdcb3"), "tone5": ("#9a5b00", "#ffc672"), "tone6": ("#a8261d", "#ff9d94"),
+}
+
+
+def esc(text):
+    """Titles are read as markup, and file names may hold any character."""
+    return (text or "").encode("utf-8", "replace").decode().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def box(vertical=True, spacing=0, *children, **properties):
+    result = Gtk.Box(orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL, spacing=spacing, **properties)
+    for child in children:
+        result.append(child)
+    return result
+
+
+def label(text, *css, **properties):
+    return Gtk.Label(label=text, xalign=0, css_classes=list(css), wrap=True, **properties)
+
+
+def chip(icon, colour):
+    return Gtk.Image(icon_name=icon, css_classes=["chip", colour], pixel_size=22, valign=Gtk.Align.CENTER, halign=Gtk.Align.START)
+
+
+def button(text, action, *css, **properties):
+    result = Gtk.Button(label=text, css_classes=list(css), valign=Gtk.Align.CENTER, **properties)
+    result.connect("clicked", lambda _button: action())
+    return result
+
+
+def clamp(child):
+    # Lists stop before the edge of a wide window, because long rows are hard to read.
+    return Adw.Clamp(child=child, maximum_size=1200, tightening_threshold=900)
+
+
+def arrow():
+    return Gtk.Image(icon_name="go-next-symbolic", css_classes=["dim-label"], accessible_role=Gtk.AccessibleRole.PRESENTATION)
+
+
+def mark(state):
+    icon, css = MARKS[state]
+    return Gtk.Image(icon_name=icon, css_classes=[css])
+
+
+class StateMark(Gtk.Image):
+    """How a page is doing, as a sign with its own shape, so it does not depend on colours."""
+
+    def __init__(self, status=None, quiet=False):
+        """quiet shows nothing when a person has nothing to do."""
+        super().__init__()
+        self.quiet = quiet
+        self.show_status(status)
+
+    def show_status(self, status):
+        state, text = {
+            Status.GOOD: ("ok", _("Good")), Status.TODO: ("todo", _("To do")), Status.NEEDS_YOU: ("warn", _("Needs you")), Status.FAILED: ("fail", _("Problem")),
+            Status.SETUP: ("info", _("Set up")),
+        }.get(status, ("info", _("Not checked")))
+        icon, css = MARKS[state]
+        self.set_from_icon_name(icon)
+        self.set_css_classes([css])
+        self.set_tooltip_text(text)
+        self.update_property([Gtk.AccessibleProperty.LABEL], [text])
+        self.wanted = not (self.quiet and state in ("ok", "info"))
+        self.set_visible(self.wanted)
+
+
+class Wheel(Gtk.Stack):
+    """Fills up while the end is known, and spins while it is not."""
+
+    def __init__(self, size=22, **properties):
+        super().__init__(valign=Gtk.Align.CENTER, css_classes=["wheel"], **properties)
+        self.value = None
+        self.spinner = Gtk.Spinner(width_request=size, height_request=size)
+        self.dial = Gtk.DrawingArea(content_width=size, content_height=size, accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        self.dial.set_draw_func(self._draw)
+        self.add_child(self.spinner)
+        self.add_child(self.dial)
+
+    def show_progress(self, now, value):
+        self.value = value if now else None
+        self.set_visible(now)
+        self.spinner.set_spinning(now and value is None)
+        self.set_visible_child(self.spinner if value is None else self.dial)
+        self.dial.queue_draw()
+
+    def _draw(self, area, cr, width, height):
+        colour, line = area.get_color(), max(2, width / 7)
+        radius = (min(width, height) - line) / 2 - .5
+        cr.set_line_width(line)
+        cr.set_source_rgba(colour.red, colour.green, colour.blue, .25)
+        cr.arc(width / 2, height / 2, radius, 0, 2 * math.pi)
+        cr.stroke()
+        if self.value:
+            cr.set_source_rgba(colour.red, colour.green, colour.blue, colour.alpha)
+            cr.arc(width / 2, height / 2, radius, -math.pi / 2, -math.pi / 2 + 2 * math.pi * self.value)
+            cr.stroke()

@@ -1,0 +1,3847 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Your PC needs a look"
+msgstr "Seu PC precisa de atenção"
+
+msgid "Takes care of this PC. Without a command, it opens the window."
+msgstr "Cuida deste PC. Sem um comando, abre a janela."
+
+msgid "command"
+msgstr "comando"
+
+msgid "answer for other programs"
+msgstr "resposta para outros programas"
+
+msgid "do what the same command showed before"
+msgstr "fazer o que o mesmo comando mostrou antes"
+
+msgid "how an AI agent should use these commands"
+msgstr "como um agente de IA deve usar estes comandos"
+
+msgid "the last results, without checking again"
+msgstr "os últimos resultados, sem verificar de novo"
+
+msgid "look, and change nothing"
+msgstr "verifica, sem mudar nada"
+
+msgid "do everything that is safe"
+msgstr "faz tudo o que é seguro"
+
+msgid "show a desktop notification if something needs doing"
+msgstr "mostra uma notificação se houver algo a fazer"
+
+msgid "read or change a setting"
+msgstr "ler ou alterar uma configuração"
+
+msgid "folders to back up"
+msgstr "pastas para o backup"
+
+msgid "the folders that hold your code instead"
+msgstr "em vez disso, as pastas com o seu código"
+
+msgid "names of files and folders that no backup takes"
+msgstr "nomes de arquivos e pastas que nenhum backup leva"
+
+msgid "a name, or a pattern such as *.part"
+msgstr "um nome, ou um padrão como *.part"
+
+msgid "list USB drives, or choose the one for backups"
+msgstr "lista os discos USB, ou escolhe o que recebe os backups"
+
+msgid "name or ID of the drive"
+msgstr "nome ou ID do disco"
+
+msgid "list, uninstall or bring back apps"
+msgstr "listar, desinstalar ou recuperar apps"
+
+msgid "list repositories, or clone those from before"
+msgstr "listar repositórios, ou clonar os de antes"
+
+msgid "make this PC like the one before it, step by step"
+msgstr "deixar este PC como o anterior, passo a passo"
+
+msgid "what protects this PC, and who can connect to it"
+msgstr "o que protege este PC, e quem pode se conectar a ele"
+
+msgid "SSH keys: list them, make one, or let one in here"
+msgstr "chaves SSH: listar, criar ou liberar uma aqui"
+
+msgid "name of the key; for allow, its public half; for refuse, its fingerprint or comment"
+msgstr "nome da chave; em allow, a metade pública; em refuse, a impressão digital ou o comentário"
+
+msgid "the computer that gets the key"
+msgstr "o computador que recebe a chave"
+
+msgid "list distros, look one up, or download its ISO"
+msgstr "lista distros, mostra uma, ou baixa a ISO dela"
+
+msgid "computers to connect to: list, test, add, rename, change the address or take off the list"
+msgstr "computadores a que se conectar: listar, testar, adicionar, renomear, mudar o endereço ou tirar da lista"
+
+msgid "name of the computer"
+msgstr "nome do computador"
+
+msgid "the new name, or user@address"
+msgstr "o novo nome, ou usuario@endereco"
+
+msgid "list snapshots of the system, make one, or go back"
+msgstr "listar snapshots do sistema, fazer um, ou rebobinar"
+
+msgid "list what can be deleted, or delete it"
+msgstr "listar o que pode ser apagado, ou apagar"
+
+msgid "keep PCs in sync: look, start the first sync, or answer about deleted files"
+msgstr "manter PCs sincronizados: olhar, começar a primeira sincronização ou responder sobre arquivos apagados"
+
+msgid "list or remove old versions in a backup"
+msgstr "listar ou remover versões antigas em um backup"
+
+msgid "take files out of a backup that are gone from this PC"
+msgstr "tirar do backup arquivos que não estão mais neste PC"
+
+msgid "choose the cloud for the backup, and log in (for a person)"
+msgstr "escolher a nuvem do backup e entrar na conta (para uma pessoa)"
+
+msgid "google, dropbox, onedrive, nextcloud, or a service from rclone, such as name:folder"
+msgstr "google, dropbox, onedrive, nextcloud ou um serviço do rclone, como nome:pasta"
+
+msgid "choose or type the backup password (for a person)"
+msgstr "escolher ou digitar a senha do backup (para uma pessoa)"
+
+msgid "Choose a command. aedilis --help lists them."
+msgstr "Escolha um comando. aedilis --help mostra a lista."
+
+#, python-brace-format
+msgid "There is no task {name}. Choose from: {names}"
+msgstr "A tarefa {name} não existe. Escolha entre: {names}"
+
+#, python-brace-format
+msgid "The settings were damaged and start fresh. The old file is {path}"
+msgstr "As configurações estavam danificadas e foram recriadas. O arquivo antigo é {path}"
+
+msgid "Aedilis is already working in another window."
+msgstr "O Aedilis já está trabalhando em outra janela."
+
+#, python-brace-format
+msgid "This needs a person. Open a terminal and run: {command}"
+msgstr "Isto precisa de uma pessoa. Abra um terminal e execute: {command}"
+
+msgid "Good"
+msgstr "Tudo certo"
+
+msgid "To do"
+msgstr "A fazer"
+
+msgid "Needs you"
+msgstr "Precisa de você"
+
+msgid "Problem"
+msgstr "Problema"
+
+msgid "Set up"
+msgstr "Configurar"
+
+msgid "Not checked"
+msgstr "Não verificado"
+
+#, python-brace-format
+msgid "{name} was not found."
+msgstr "{name} não foi encontrado."
+
+#, python-brace-format
+msgid "{name} fits more than one. Choose from: {names}"
+msgstr "{name} serve para mais de um. Escolha entre: {names}"
+
+msgid "Stopped"
+msgstr "Parado"
+
+#, python-brace-format
+msgid "Not found for this system: {names}"
+msgstr "Não encontrados para este sistema: {names}"
+
+msgid "There is nothing to do."
+msgstr "Não há nada a fazer."
+
+msgid "Done."
+msgstr "Pronto."
+
+msgid "The list changed. Look at it again."
+msgstr "A lista mudou. Veja de novo."
+
+#, python-brace-format
+msgid "Nothing was done. To do it, run: {command}"
+msgstr "Nada foi feito. Para fazer, execute: {command}"
+
+msgid "It asks for the administrator password, so run it in a terminal."
+msgstr "Ele pede a senha de administrador, então execute em um terminal."
+
+msgid "Name the folder."
+msgstr "Diga qual pasta."
+
+msgid "No folder yet"
+msgstr "Nenhuma pasta ainda"
+
+msgid "Name the file or folder."
+msgstr "Diga o nome do arquivo ou da pasta."
+
+msgid "not open"
+msgstr "não está aberto"
+
+msgid "No USB drive found."
+msgstr "Nenhum disco USB encontrado."
+
+msgid "More than one drive has this name. Use its ID."
+msgstr "Mais de um disco tem este nome. Use o ID."
+
+#, python-brace-format
+msgid "Backups now also go to {name}."
+msgstr "Os backups agora também vão para {name}."
+
+msgid "No snapshot is made, because Rewind is not set up."
+msgstr "Nenhum snapshot é feito, porque Rebobinar não está configurado."
+
+msgid "The list of apps from before is empty now."
+msgstr "A lista de apps de antes está vazia agora."
+
+msgid "This is uninstalled:"
+msgstr "Isto é desinstalado:"
+
+msgid "This is installed:"
+msgstr "Isto é instalado:"
+
+msgid "Name the apps."
+msgstr "Diga quais apps."
+
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} dia"
+msgstr[1] "{n} dias"
+
+#, python-brace-format
+msgid "The days say on how many of the last {n} days you opened an app."
+msgid_plural "The days say on how many of the last {n} days you opened an app."
+msgstr[0] "Os dias dizem em quantos do último {n} dia você abriu um app."
+msgstr[1] "Os dias dizem em quantos dos últimos {n} dias você abriu um app."
+
+msgid "From before"
+msgstr "De antes"
+
+msgid "These repositories are cloned:"
+msgstr "Estes repositórios são clonados:"
+
+msgid "Taken off the list. Nothing was deleted."
+msgstr "Tirado da lista. Nada foi apagado."
+
+#, python-brace-format
+msgid "Only when you name it: {name}"
+msgstr "Só quando você disser o nome: {name}"
+
+#, python-brace-format
+msgid "Open {page} in your browser, and type this code: {code}"
+msgstr "Abra {page} no navegador e digite este código: {code}"
+
+#, python-brace-format
+msgid "Others can connect with SSH: {address}"
+msgstr "Outros podem se conectar por SSH: {address}"
+
+msgid "Nobody can connect with SSH."
+msgstr "Ninguém pode se conectar por SSH."
+
+msgid "A password is enough to log in from outside."
+msgstr "Basta uma senha para entrar de fora."
+
+msgid "Only keys can log in from outside."
+msgstr "Só chaves podem entrar de fora."
+
+msgid "Say on or off. The firewall can only be turned on here."
+msgstr "Diga on ou off. O firewall só pode ser ativado aqui."
+
+msgid "Let others connect with SSH"
+msgstr "Deixar outros se conectarem por SSH"
+
+msgid "Let nobody connect with SSH"
+msgstr "Não deixar ninguém se conectar por SSH"
+
+msgid "Turn the firewall on"
+msgstr "Ativar o firewall"
+
+msgid "Let a password be enough to log in from outside"
+msgstr "Deixar que uma senha baste para entrar de fora"
+
+msgid "Let only keys log in from outside"
+msgstr "Deixar só chaves entrarem de fora"
+
+msgid "No key yet"
+msgstr "Nenhuma chave ainda"
+
+msgid "These may log in here:"
+msgstr "Estas podem entrar aqui:"
+
+msgid "Name the key."
+msgstr "Diga o nome da chave."
+
+msgid "Password for the key. Leave it empty for none: "
+msgstr "Senha da chave. Deixe vazio para nenhuma: "
+
+msgid "The same password again: "
+msgstr "A mesma senha de novo: "
+
+msgid "The two passwords are not the same."
+msgstr "As duas senhas não são iguais."
+
+msgid "This key goes to the trash. What only knows this key does not let you in any more:"
+msgstr "Esta chave vai para a lixeira. O que só conhece esta chave não deixa mais você entrar:"
+
+msgid "Whoever has this key can log in to this PC:"
+msgstr "Quem tiver esta chave pode entrar neste PC:"
+
+msgid "This key can no longer log in to this PC:"
+msgstr "Esta chave não pode mais entrar neste PC:"
+
+msgid "Name the computer, such as user@address."
+msgstr "Diga qual é o computador, como usuario@endereco."
+
+#, python-brace-format
+msgid "This PC does not know {name} yet. It says that it is:"
+msgstr "Este PC ainda não conhece {name}. Ele diz que é:"
+
+msgid "Is that right? Type yes: "
+msgstr "Está certo? Digite sim: "
+
+msgid "yes"
+msgstr "sim"
+
+#, python-brace-format
+msgid "Your password at {name}. It is used once and not kept: "
+msgstr "Sua senha em {name}. Ela é usada uma vez e não é guardada: "
+
+#, python-brace-format
+msgid "This key now opens {name}."
+msgstr "Esta chave agora abre {name}."
+
+#, python-brace-format
+msgid "There is no computer called {name}."
+msgstr "Não há nenhum computador chamado {name}."
+
+msgid "No computer yet"
+msgstr "Nenhum computador ainda"
+
+msgid "Name the computer, and then the new name or address."
+msgstr "Diga qual é o computador e, depois, o novo nome ou endereço."
+
+msgid "This computer goes off the list. Its key stays:"
+msgstr "Este computador sai da lista. A chave dele fica:"
+
+msgid "Name the distro. aedilis hop lists them."
+msgstr "Diga o nome da distro. aedilis hop lista todas."
+
+#, python-brace-format
+msgid "Downloaded and tested: {file}"
+msgstr "Baixado e testado: {file}"
+
+msgid "These commands run as administrator:"
+msgstr "Estes comandos são executados como administrador:"
+
+msgid "Programs, updates and system settings return to that moment after a restart. This includes system data in /var, such as databases, containers and virtual machines. Your own files stay as they are now. The system of today is kept, and Btrfs Assistant can bring it back or delete it."
+msgstr "Programas, atualizações e configurações do sistema voltam àquele momento depois de reiniciar. Isso inclui dados do sistema em /var, como bancos de dados, contêineres e máquinas virtuais. Seus próprios arquivos ficam como estão agora. O sistema de hoje é guardado, e o Btrfs Assistant pode trazê-lo de volta ou apagá-lo."
+
+msgid "Rewind to this?"
+msgstr "Rebobinar até este?"
+
+msgid "Everything in these folders is deleted:"
+msgstr "Tudo nestas pastas é apagado:"
+
+msgid "This cannot be undone. Apps build their caches again, which can take time or a download. Close these apps first."
+msgstr "Isso não pode ser desfeito. Os aplicativos criam seus caches de novo, o que pode levar tempo ou exigir um download. Feche estes aplicativos antes."
+
+msgid "This distro is not supported yet."
+msgstr "Esta distro ainda não tem suporte."
+
+msgid "These packages came with other packages that are gone:"
+msgstr "Estes pacotes vieram com outros que não existem mais:"
+
+msgid "Old system logs"
+msgstr "Registros antigos do sistema"
+
+msgid "This is deleted:"
+msgstr "Isto é apagado:"
+
+msgid "Keep them if you still want to find out why this PC froze or went off."
+msgstr "Guarde-os se ainda quer descobrir por que este PC travou ou apagou."
+
+#, python-brace-format
+msgid "The sync is off on this PC. To turn it on, run: {command}"
+msgstr "A sincronização está desligada neste PC. Para ligar, execute: {command}"
+
+msgid "The first sync does this, and deletes nothing:"
+msgstr "A primeira sincronização faz isto e não apaga nada:"
+
+msgid "These files come back:"
+msgstr "Estes arquivos voltam:"
+
+msgid "These files are removed on this PC and in the backup, and then on the other PCs after a question there:"
+msgstr "Estes arquivos são removidos deste PC e do backup e, depois de uma pergunta em cada um, dos outros PCs:"
+
+#, python-brace-format
+msgid "To go on, run: {command}"
+msgstr "Para continuar, execute: {command}"
+
+#, python-brace-format
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} arquivo"
+msgstr[1] "{n} arquivos"
+
+msgid "These old versions are removed:"
+msgstr "Estas versões antigas são removidas:"
+
+msgid "Name the versions, as the list shows them."
+msgstr "Diga quais versões, como aparecem na lista."
+
+msgid "There are no old versions."
+msgstr "Não há versões antigas."
+
+msgid "These files are no longer on this PC, and move to old versions in the backup:"
+msgstr "Estes arquivos não estão mais neste PC e passam para as versões antigas no backup:"
+
+msgid "These files are no longer on this PC, and are removed from the backup:"
+msgstr "Estes arquivos não estão mais neste PC e são removidos do backup:"
+
+msgid "Address"
+msgstr "Endereço"
+
+msgid "User name"
+msgstr "Nome de usuário"
+
+msgid "App password"
+msgstr "Senha de app"
+
+#, python-brace-format
+msgid "Choose from: {names}"
+msgstr "Escolha entre: {names}"
+
+#, python-brace-format
+msgid "{place} is connected."
+msgstr "{place} está conectado."
+
+msgid "Looking for a password you chose before"
+msgstr "Procurando uma senha que você já escolheu"
+
+msgid "Type the backup password you chose before, on this PC or another one."
+msgstr "Digite a senha do backup que você já escolheu, neste PC ou em outro."
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Use at least 12 characters, such as four random words. Keep it in a password manager and on paper. If you forget it and lose this PC, nobody can open those files."
+msgstr "Use pelo menos 12 caracteres, como quatro palavras aleatórias. Guarde-a em um gerenciador de senhas e no papel. Se você a esquecer e perder este PC, ninguém poderá abrir esses arquivos."
+
+msgid "The same password again"
+msgstr "A mesma senha de novo"
+
+msgid "Password saved. Secret files are now part of the backup."
+msgstr "Senha salva. Os arquivos secretos agora fazem parte do backup."
+
+#, python-brace-format
+msgid "{program} is not installed."
+msgstr "{program} não está instalado."
+
+msgid "install"
+msgstr "instalar"
+
+msgid "The package manager stopped with an error. The log has the details."
+msgstr "O gerenciador de pacotes parou com um erro. O registro tem os detalhes."
+
+#, python-brace-format
+msgid "The installer of {name} could not be downloaded: {reason}"
+msgstr "O instalador de {name} não pôde ser baixado: {reason}"
+
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Instalando {name}"
+
+msgid "the answer is not an installer"
+msgstr "a resposta não é um instalador"
+
+#, python-brace-format
+msgid "{name} was not installed. {reason}"
+msgstr "{name} não foi instalado. {reason}"
+
+#, python-brace-format
+msgid "The file {path} in the backup is damaged."
+msgstr "O arquivo {path} no backup está danificado."
+
+#, python-brace-format
+msgid "No terminal was found. Open one yourself, and type: {command}"
+msgstr "Nenhum terminal foi encontrado. Abra um você mesmo e digite: {command}"
+
+msgid "Apps"
+msgstr "Aplicativos"
+
+msgid "Check"
+msgstr "Verificar"
+
+msgid "Looking for apps"
+msgstr "Procurando aplicativos"
+
+msgid "Looking at which apps you use"
+msgstr "Vendo quais apps você usa"
+
+#, python-brace-format
+msgid "{n} from before is not installed"
+msgid_plural "{n} from before are not installed"
+msgstr[0] "{n} de antes não está instalado"
+msgstr[1] "{n} de antes não estão instalados"
+
+msgid "System packages"
+msgstr "Pacotes do sistema"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} aplicativo"
+msgstr[1] "{n} aplicativos"
+
+msgid "Looking at what would be removed"
+msgstr "Vendo o que seria removido"
+
+#, python-brace-format
+msgid "This would also remove {names}, which this PC needs. Nothing was removed."
+msgstr "Isso também removeria {names}, de que este PC precisa. Nada foi removido."
+
+#, python-brace-format
+msgid "These need what you ticked, and go too: {names}"
+msgstr "Estes precisam do que você marcou e saem junto: {names}"
+
+#, python-brace-format
+msgid "Part of your desktop: {names}. Make sure you have another app for the same job."
+msgstr "Parte da sua área de trabalho: {names}. Confira se você tem outro app para a mesma função."
+
+#, python-brace-format
+msgid "{name} is the app that opens: {kinds}"
+msgstr "{name} é o app que abre: {kinds}"
+
+#, python-brace-format
+msgid "Installed by hand, so these go to the trash: {names}"
+msgstr "Instalados manualmente, então vão para a lixeira: {names}"
+
+msgid "web links"
+msgstr "links da web"
+
+msgid "folders"
+msgstr "pastas"
+
+msgid "text files"
+msgstr "arquivos de texto"
+
+msgid "PDF files"
+msgstr "arquivos PDF"
+
+msgid "pictures"
+msgstr "imagens"
+
+msgid "videos"
+msgstr "vídeos"
+
+msgid "music"
+msgstr "músicas"
+
+msgid "uninstall"
+msgstr "desinstalar"
+
+msgid "Looking for these apps"
+msgstr "Procurando estes aplicativos"
+
+msgid "Trash"
+msgstr "Lixeira"
+
+msgid "No backup on it yet"
+msgstr "Ainda não há backup nele"
+
+#, python-brace-format
+msgid "Last backup {n} day ago"
+msgid_plural "Last backup {n} days ago"
+msgstr[0] "Último backup há {n} dia"
+msgstr[1] "Último backup há {n} dias"
+
+msgid "Last backup today"
+msgstr "Último backup hoje"
+
+#, python-brace-format
+msgid "and {n} more"
+msgstr "e mais {n}"
+
+msgid "Some files could not be read"
+msgstr "Alguns arquivos não puderam ser lidos"
+
+msgid "This folder is missing or cannot be read"
+msgstr "Esta pasta não existe ou não pode ser lida"
+
+msgid "Cloud"
+msgstr "Nuvem"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Back up"
+msgstr "Fazer backup"
+
+#, python-brace-format
+msgid "The answer of {program} was not understood."
+msgstr "A resposta de {program} não foi entendida."
+
+#, python-brace-format
+msgid "{place} keeps neither the date nor a usual checksum of a file, so a backup there could not tell which files changed."
+msgstr "{place} não guarda a data nem uma soma de verificação comum dos arquivos, então um backup lá não saberia quais arquivos mudaram."
+
+#, python-brace-format
+msgid "{place} cannot move files, and a backup there could not keep the ones it replaces."
+msgstr "{place} não consegue mover arquivos, e um backup lá não poderia guardar os que ele substitui."
+
+#, python-brace-format
+msgid "rclone on this PC does not know {name}."
+msgstr "O rclone deste PC não conhece {name}."
+
+msgid "Google Drive, Dropbox, OneDrive, Nextcloud and others"
+msgstr "Google Drive, Dropbox, OneDrive, Nextcloud e outros"
+
+msgid "Connect a cloud"
+msgstr "Conectar uma nuvem"
+
+#, python-brace-format
+msgid "{place} was not connected. {reason}"
+msgstr "{place} não foi conectado. {reason}"
+
+#, python-brace-format
+msgid "Reading {place}"
+msgstr "Lendo {place}"
+
+msgid "This cannot be empty."
+msgstr "Isto não pode ficar vazio."
+
+#, python-brace-format
+msgid "The login to {place} has expired. Connect it again."
+msgstr "O login em {place} expirou. Conecte de novo."
+
+msgid "Google asks for your own client ID. The window helps you with it: open Backup, choose Connect, then Google Drive."
+msgstr "O Google pede um ID de cliente próprio. A janela ajuda com isso: abra Backup, escolha Conectar e depois Google Drive."
+
+msgid "This is not a client ID and its secret. The ID ends in .apps.googleusercontent.com."
+msgstr "Isto não é um ID de cliente com o seu segredo. O ID termina em .apps.googleusercontent.com."
+
+#, python-brace-format
+msgid "{place} is not connected."
+msgstr "{place} não está conectado."
+
+#, python-brace-format
+msgid "{place} already has a folder {name} where the backup should go. Rename it there, or choose another place."
+msgstr "{place} já tem uma pasta {name} onde o backup deveria ficar. Mude o nome dela lá, ou escolha outro lugar."
+
+#, python-brace-format
+msgid "Moving the backup: {name}"
+msgstr "Movendo o backup: {name}"
+
+#, python-brace-format
+msgid "Was {path}"
+msgstr "Era {path}"
+
+msgid "The backup moves to another folder"
+msgstr "O backup muda para outra pasta"
+
+msgid "Nothing is sent again."
+msgstr "Nada é enviado de novo."
+
+msgid "Waits for the first sync"
+msgstr "Espera a primeira sincronização"
+
+msgid "Sync this PC with your cloud first."
+msgstr "Primeiro sincronize este PC com a sua nuvem."
+
+msgid "Choose what to back up"
+msgstr "Escolha o que entra no backup"
+
+msgid "Reading your files"
+msgstr "Lendo seus arquivos"
+
+msgid "This folder is empty, but its backup is not"
+msgstr "Esta pasta está vazia, mas o backup dela não"
+
+msgid "Comparing"
+msgstr "Comparando"
+
+#, python-brace-format
+msgid "Another name differs only in capital letters, and {place} cannot hold both"
+msgstr "Outro nome só difere em letras maiúsculas, e {place} não aceita os dois"
+
+#, python-brace-format
+msgid "They go to the trash of {place}."
+msgstr "Eles vão para a lixeira de {place}."
+
+msgid "This cannot be undone."
+msgstr "Isto não pode ser desfeito."
+
+#, python-brace-format
+msgid "{n} file to back up"
+msgid_plural "{n} files to back up"
+msgstr[0] "{n} arquivo para o backup"
+msgstr[1] "{n} arquivos para o backup"
+
+msgid "Up to date"
+msgstr "Em dia"
+
+#, python-brace-format
+msgid "{n} file to move"
+msgid_plural "{n} files to move"
+msgstr[0] "{n} arquivo para mover"
+msgstr[1] "{n} arquivos para mover"
+
+msgid "Could not be read"
+msgstr "Não puderam ser lidos"
+
+msgid "Moved or renamed on this PC"
+msgstr "Movidos ou renomeados neste PC"
+
+msgid "They are the same files, so they only move in the backup too."
+msgstr "São os mesmos arquivos, então só mudam de lugar no backup também."
+
+msgid "Became empty"
+msgstr "Ficaram vazios"
+
+msgid "The backup still has the full file, so the empty one was not copied. If you emptied it on purpose, delete it here."
+msgstr "O backup ainda tem o arquivo completo, então o vazio não foi copiado. Se você o esvaziou de propósito, apague-o aqui."
+
+#, python-brace-format
+msgid "{place} cannot hold them"
+msgstr "{place} não aceita estes"
+
+msgid "Name cannot be backed up"
+msgstr "Nome que não pode ir para o backup"
+
+msgid "Rename these files to back them up."
+msgstr "Renomeie estes arquivos para fazer o backup."
+
+msgid "Waiting for your backup password"
+msgstr "Esperando a senha do backup"
+
+msgid "Secret files are locked before they are copied. Choose the password first."
+msgstr "Arquivos secretos são trancados antes de serem copiados. Escolha a senha primeiro."
+
+msgid "Never backed up"
+msgstr "Nunca vão para o backup"
+
+msgid "These are keys. Keep a copy yourself, outside this PC."
+msgstr "São chaves. Guarde você mesmo uma cópia, fora deste PC."
+
+msgid "Kept in the backup, but gone from this list"
+msgstr "Guardados no backup, mas fora desta lista"
+
+msgid "Deleted, or now locked or skipped on this PC."
+msgstr "Apagados, ou agora trancados ou ignorados neste PC."
+
+msgid "Links, not backed up"
+msgstr "Links, fora do backup"
+
+msgid "Only the link is here. The file it points to may be elsewhere."
+msgstr "Aqui só está o link. O arquivo pode estar em outro lugar."
+
+#, python-brace-format
+msgid "{n} file to move in the backup"
+msgid_plural "{n} files to move in the backup"
+msgstr[0] "{n} arquivo para mover no backup"
+msgstr[1] "{n} arquivos para mover no backup"
+
+msgid "Choose a backup password"
+msgstr "Escolha uma senha para o backup"
+
+#, python-brace-format
+msgid "{n} file needs you"
+msgid_plural "{n} files need you"
+msgstr[0] "{n} arquivo precisa de você"
+msgstr[1] "{n} arquivos precisam de você"
+
+msgid "The new password is not in the backup yet"
+msgstr "A nova senha ainda não está no backup"
+
+#, python-brace-format
+msgid "Old versions use {size}"
+msgstr "Versões antigas ocupam {size}"
+
+msgid "Everything is backed up"
+msgstr "Tudo está no backup"
+
+#, python-brace-format
+msgid "{n} key has no copy in the backup"
+msgid_plural "{n} keys have no copy in the backup"
+msgstr[0] "{n} chave não tem cópia no backup"
+msgstr[1] "{n} chaves não têm cópia no backup"
+
+#, python-brace-format
+msgid "{n} file in the backup is no longer on this PC"
+msgid_plural "{n} files in the backup are no longer on this PC"
+msgstr[0] "{n} arquivo do backup não está mais neste PC"
+msgstr[1] "{n} arquivos do backup não estão mais neste PC"
+
+#, python-brace-format
+msgid "{size}, oldest from {days} days ago"
+msgstr "{size}, a mais antiga de {days} dias atrás"
+
+msgid "None yet"
+msgstr "Nenhuma ainda"
+
+#, python-brace-format
+msgid "The next backup removes {size}"
+msgstr "O próximo backup remove {size}"
+
+msgid "Old versions"
+msgstr "Versões antigas"
+
+msgid "Replaced files that were kept"
+msgstr "Arquivos substituídos que foram guardados"
+
+#, python-brace-format
+msgid "The same file is also in {path}"
+msgstr "O mesmo arquivo também está em {path}"
+
+#, python-brace-format
+msgid "{done} of {n} file"
+msgid_plural "{done} of {n} files"
+msgstr[0] "{done} de {n} arquivo"
+msgstr[1] "{done} de {n} arquivos"
+
+#, python-brace-format
+msgid "{place} has {free} free, and {need} are needed."
+msgstr "{place} tem {free} livres, e são necessários {need}."
+
+msgid "Copying"
+msgstr "Copiando"
+
+msgid "Moving files in the backup"
+msgstr "Movendo arquivos no backup"
+
+msgid "Removing old versions"
+msgstr "Removendo versões antigas"
+
+#, python-brace-format
+msgid "Locking {name}"
+msgstr "Trancando {name}"
+
+#, python-brace-format
+msgid "{name} changed while it was being read. Try again."
+msgstr "{name} mudou durante a leitura. Tente de novo."
+
+msgid "Copying locked files"
+msgstr "Copiando arquivos trancados"
+
+msgid "The backup is moving to another folder. Finish that on the PC where it began."
+msgstr "O backup está mudando de pasta. Termine isso no PC onde começou."
+
+msgid "This PC"
+msgstr "Este PC"
+
+msgid "Bringing back"
+msgstr "Recuperando"
+
+msgid "Cleanup"
+msgstr "Limpeza"
+
+msgid "Clean"
+msgstr "Limpar"
+
+msgid "Measuring"
+msgstr "Medindo"
+
+msgid "Downloaded packages"
+msgstr "Pacotes baixados"
+
+msgid "Nothing to remove"
+msgstr "Nada para remover"
+
+msgid "Flatpak parts no app uses"
+msgstr "Partes do Flatpak que nenhum aplicativo usa"
+
+#, python-brace-format
+msgid "{n} package, {size}"
+msgid_plural "{n} packages, {size}"
+msgstr[0] "{n} pacote, {size}"
+msgstr[1] "{n} pacotes, {size}"
+
+msgid "Packages nothing needs any more"
+msgstr "Pacotes de que nada mais precisa"
+
+#, python-brace-format
+msgid "System logs older than {n} day"
+msgid_plural "System logs older than {n} days"
+msgstr[0] "Registros do sistema com mais de {n} dia"
+msgstr[1] "Registros do sistema com mais de {n} dias"
+
+msgid "Trash and app caches"
+msgstr "Lixeira e caches de aplicativos"
+
+#, python-brace-format
+msgid "{size} can be freed"
+msgstr "{size} podem ser liberados"
+
+msgid "Nothing worth cleaning"
+msgstr "Nada que valha a pena limpar"
+
+msgid "Always safe"
+msgstr "Sempre seguro"
+
+msgid "You choose"
+msgstr "Você escolhe"
+
+msgid "These are never part of Fix all."
+msgstr "Estes nunca fazem parte de Resolver tudo."
+
+msgid "Some of it could not be removed. The log has the details."
+msgstr "Uma parte não pôde ser removida. O registro tem os detalhes."
+
+#, python-brace-format
+msgid "Trash on {drive}"
+msgstr "Lixeira em {drive}"
+
+#, python-brace-format
+msgid "Cache of {app}"
+msgstr "Cache de {app}"
+
+#, python-brace-format
+msgid "{folder} is not a folder that can be emptied."
+msgstr "{folder} não é uma pasta que possa ser esvaziada."
+
+#, python-brace-format
+msgid "Emptying {folder}"
+msgstr "Esvaziando {folder}"
+
+#, python-brace-format
+msgid "{n} file could not be removed. The log has the details."
+msgid_plural "{n} files could not be removed. The log has the details."
+msgstr[0] "{n} arquivo não pôde ser removido. O registro tem os detalhes."
+msgstr[1] "{n} arquivos não puderam ser removidos. O registro tem os detalhes."
+
+msgid "remove unused packages"
+msgstr "remover pacotes sem uso"
+
+#, python-brace-format
+msgid "rclone does not know {name}. Choose from: {names}"
+msgstr "O rclone não conhece {name}. Escolha entre: {names}"
+
+msgid "This name cannot be used here"
+msgstr "Este nome não pode ser usado aqui"
+
+msgid "The address has to start with https, or others on the way could read your password."
+msgstr "O endereço precisa começar com https, senão outros no caminho poderiam ler a sua senha."
+
+msgid "Type the address of your Nextcloud, such as cloud.example.org, and your user name there."
+msgstr "Digite o endereço do seu Nextcloud, como nuvem.exemplo.org, e o seu nome de usuário lá."
+
+msgid "Answers, and lets you in"
+msgstr "Responde e deixa você entrar"
+
+msgid "Answers, but does not let this PC in. Send it a key."
+msgstr "Responde, mas não deixa este PC entrar. Envie uma chave a ele."
+
+msgid "Answers, but this PC does not know it yet"
+msgstr "Responde, mas este PC ainda não o conhece"
+
+msgid "Answers, but says that it is another computer"
+msgstr "Responde, mas diz que é outro computador"
+
+msgid "Does not answer. It is off, in another network, or its address changed."
+msgstr "Não responde. Está desligado, em outra rede, ou o endereço mudou."
+
+#, python-brace-format
+msgid "The settings of ssh could not be read. {reason}"
+msgstr "Não foi possível ler as configurações do ssh. {reason}"
+
+#, python-brace-format
+msgid "{name} cannot be the name of a computer. Use letters, numbers, - and _."
+msgstr "{name} não pode ser o nome de um computador. Use letras, números, - e _."
+
+#, python-brace-format
+msgid "There is already a computer called {name}."
+msgstr "Já existe um computador chamado {name}."
+
+#, python-brace-format
+msgid "{name} shares its settings with other computers. Change it in ~/.ssh/config."
+msgstr "{name} divide as configurações com outros computadores. Mude-o em ~/.ssh/config."
+
+#, python-brace-format
+msgid "The backup to your server uses {name}. Choose another server first."
+msgstr "O backup no seu servidor usa {name}. Escolha outro servidor antes."
+
+msgid "Press Enter to close."
+msgstr "Pressione Enter para fechar."
+
+msgid "USB drive"
+msgstr "Disco USB"
+
+msgid "External drive"
+msgstr "Disco externo"
+
+msgid "Looking for the drive"
+msgstr "Procurando o disco"
+
+msgid "One that is plugged in can be used."
+msgstr "Há uma conectada que pode ser usada."
+
+msgid "Plug it in, then check again."
+msgstr "Conecte-o e verifique de novo."
+
+msgid "Choose a drive"
+msgstr "Escolher um disco"
+
+#, python-brace-format
+msgid "{name} cannot be written to. It is read-only, or it belongs to another user."
+msgstr "Não é possível gravar em {name}. Ele é somente leitura ou pertence a outro usuário."
+
+#, python-brace-format
+msgid "{folder} is on the backup drive itself. Take it off the list of folders."
+msgstr "{folder} está no próprio disco de backup. Tire-a da lista de pastas."
+
+msgid "The copy of this app on the drive is old"
+msgstr "A cópia deste app no disco está antiga"
+
+#, python-brace-format
+msgid "Open {name} in your file manager first"
+msgstr "Primeiro abra {name} no gerenciador de arquivos"
+
+#, python-brace-format
+msgid "Plug in {name}"
+msgstr "Conecte {name}"
+
+msgid "Not plugged in"
+msgstr "Não conectado"
+
+msgid "Larger than 4 GB, which this drive's format cannot hold"
+msgstr "Maior que 4 GB, o que o formato deste disco não aceita"
+
+#, python-brace-format
+msgid "Copy this app and its settings to {folder}"
+msgstr "Copiar este app e suas configurações para {folder}"
+
+msgid "Copying this app"
+msgstr "Copiando este app"
+
+#, python-brace-format
+msgid "The app could not be copied to the drive: {reason}"
+msgstr "Não foi possível copiar o app para o disco: {reason}"
+
+msgid "Finishing. Do not unplug the drive yet"
+msgstr "Finalizando. Não desconecte o disco ainda"
+
+#, python-brace-format
+msgid "The copy of this app on the drive could not be read: {reason}"
+msgstr "Não foi possível ler a cópia deste app no disco: {reason}"
+
+#, python-brace-format
+msgid "{program} failed with code {code}."
+msgstr "{program} falhou com o código {code}."
+
+msgid "Not every source of packages could be checked."
+msgstr "Não foi possível verificar todas as fontes de pacotes."
+
+#, python-brace-format
+msgid "Held back by the distro for now: {names}"
+msgstr "Retidos pela distro por enquanto: {names}"
+
+msgid "Install pacman-contrib and fakeroot, so updates can be checked safely."
+msgstr "Instale pacman-contrib e fakeroot para verificar atualizações com segurança."
+
+msgid "A new version every six months"
+msgstr "Uma versão nova a cada seis meses"
+
+msgid "Always new, without versions"
+msgstr "Sempre nova, sem versões"
+
+msgid "Easy"
+msgstr "Fácil"
+
+msgid "Medium"
+msgstr "Média"
+
+msgid "Hard"
+msgstr "Difícil"
+
+msgid "The driver comes from an extra source, which you turn on after the installation."
+msgstr "O driver vem de uma fonte extra, que você ativa depois da instalação."
+
+msgid "Each version gets updates for about 13 months. Some video formats need an extra source."
+msgstr "Cada versão recebe atualizações por cerca de 13 meses. Alguns formatos de vídeo precisam de uma fonte extra."
+
+msgid "New programs that were tested first, and Btrfs from the start, so Rewind works."
+msgstr "Programas novos que foram testados antes, e Btrfs desde o início, então o Rebobinar funciona."
+
+msgid "The same Fedora, with a desktop that looks more like Windows and has more settings."
+msgstr "O mesmo Fedora, com uma área de trabalho mais parecida com o Windows e com mais opções."
+
+msgid "A new version about every two years"
+msgstr "Uma versão nova a cada dois anos, mais ou menos"
+
+msgid "Very stable. It works the same for years, also on old PCs."
+msgstr "Muito estável. Funciona igual por anos, também em PCs antigos."
+
+msgid "Programs get old between two versions, and very new hardware may not work yet."
+msgstr "Os programas envelhecem entre duas versões, e hardware muito novo pode ainda não funcionar."
+
+msgid "The driver is in the package sources of Debian, after you allow non-free programs."
+msgstr "O driver está nas fontes de pacotes do Debian, depois que você permite programas não livres."
+
+msgid "A new version every two years"
+msgstr "Uma versão nova a cada dois anos"
+
+msgid "Most guides and programs for Linux are made for it first."
+msgstr "A maioria dos guias e programas para Linux é feita primeiro para ele."
+
+msgid "It prefers its own Snap format, which not everybody likes."
+msgstr "Prefere o próprio formato Snap, do qual nem todos gostam."
+
+msgid "The installer offers the driver."
+msgstr "O instalador oferece o driver."
+
+msgid "A new version about every two years, with small ones in between"
+msgstr "Uma versão nova a cada dois anos, mais ou menos, com pequenas no meio"
+
+msgid "The easiest change from Windows. Calm and complete."
+msgstr "A mudança mais fácil para quem vem do Windows. Calmo e completo."
+
+msgid "Programs and drivers are older than elsewhere."
+msgstr "Programas e drivers são mais antigos que nas outras."
+
+msgid "The Driver Manager installs the driver with a few clicks."
+msgstr "O Gerenciador de Drivers instala o driver com poucos cliques."
+
+msgid "Tiles windows by itself, and is easy to use with the keyboard."
+msgstr "Organiza as janelas lado a lado sozinho, e é fácil de usar pelo teclado."
+
+msgid "Its desktop COSMIC is young, so small problems remain."
+msgstr "Seu ambiente COSMIC é novo, então ainda há pequenos problemas."
+
+msgid "It has its own ISO with the driver. Aedilis takes that one when this PC has an NVIDIA card."
+msgstr "Tem uma ISO própria com o driver. O Aedilis pega essa quando este PC tem uma placa NVIDIA."
+
+msgid "None. You choose one."
+msgstr "Nenhum. Você escolhe um."
+
+msgid "The newest programs, only what you choose, and the best wiki."
+msgstr "Os programas mais novos, só o que você escolhe, e a melhor wiki."
+
+msgid "You build the system yourself, and read the news before updates."
+msgstr "Você mesmo monta o sistema, e lê as notícias antes de atualizar."
+
+msgid "The driver is in the normal package sources. You set it up by hand."
+msgstr "O driver está nas fontes normais de pacotes. Você configura à mão."
+
+msgid "KDE Plasma, or others in the installer"
+msgstr "KDE Plasma, ou outros no instalador"
+
+msgid "Arch with a normal installer and little added."
+msgstr "Arch com um instalador normal e pouca coisa a mais."
+
+msgid "It needs the same care as Arch. Now and then an update needs work by hand."
+msgstr "Precisa do mesmo cuidado que o Arch. De vez em quando uma atualização exige trabalho à mão."
+
+msgid "The start menu of the ISO has an entry for NVIDIA cards."
+msgstr "O menu inicial da ISO tem uma opção para placas NVIDIA."
+
+msgid "Arch made for speed and games."
+msgstr "Arch feito para velocidade e jogos."
+
+msgid "New packages every day, so something breaks now and then."
+msgstr "Pacotes novos todo dia, então algo quebra de vez em quando."
+
+msgid "The installer finds the card and installs the driver."
+msgstr "O instalador encontra a placa e instala o driver."
+
+msgid "Hyprland, ready to work and good to look at, all from the keyboard."
+msgstr "Hyprland pronto para trabalhar e bonito, tudo pelo teclado."
+
+msgid "The taste of one person, which you take as a whole. The installer uses a whole disk."
+msgstr "O gosto de uma pessoa, que você aceita por inteiro. O instalador usa um disco inteiro."
+
+msgid "Always new, but tested as a whole before every update. Going back is part of the system."
+msgstr "Sempre nova, mas testada por inteiro antes de cada atualização. Voltar atrás faz parte do sistema."
+
+msgid "Large updates often, and fewer guides than for others."
+msgstr "Atualizações grandes com frequência, e menos guias que para outras."
+
+msgid "The driver comes from an extra source."
+msgstr "O driver vem de uma fonte extra."
+
+msgid "GNOME, KDE Plasma, or others in the installer"
+msgstr "GNOME, KDE Plasma, ou outros no instalador"
+
+msgid "One file describes the whole system, so it can be built again exactly the same. Going back is part of the system."
+msgstr "Um arquivo descreve o sistema inteiro, então dá para montar tudo de novo exatamente igual. Voltar atrás faz parte do sistema."
+
+msgid "It has its own language to learn, and programs from the web often do not start."
+msgstr "Tem uma linguagem própria para aprender, e programas baixados da internet muitas vezes não abrem."
+
+msgid "A few lines in that file turn the driver on."
+msgstr "Algumas linhas nesse arquivo ativam o driver."
+
+msgid "Made for games. Steam, drivers and controllers work at once, and an update can be taken back."
+msgstr "Feita para jogos. Steam, drivers e controles funcionam na hora, e dá para desfazer uma atualização."
+
+msgid "The system itself cannot be changed, so programs come as Flatpak or in containers."
+msgstr "O sistema em si não pode ser alterado, então os programas vêm como Flatpak ou em contêineres."
+
+msgid "In favour"
+msgstr "A favor"
+
+msgid "Against"
+msgstr "Contra"
+
+msgid "Desktop"
+msgstr "Ambiente"
+
+msgid "Changes"
+msgstr "Mudanças"
+
+msgid "Installation"
+msgstr "Instalação"
+
+msgid "Your apps"
+msgstr "Seus apps"
+
+msgid "Aedilis can bring them back there."
+msgstr "O Aedilis consegue trazer todos de volta lá."
+
+msgid "Aedilis cannot bring them back there yet. Your files and settings come along."
+msgstr "O Aedilis ainda não consegue trazer os apps de volta lá. Seus arquivos e ajustes vão junto."
+
+#, python-brace-format
+msgid "GitHub did not answer: {reason}"
+msgstr "O GitHub não respondeu: {reason}"
+
+#, python-brace-format
+msgid "GitHub was not connected. {reason}"
+msgstr "O GitHub não foi conectado. {reason}"
+
+#, python-brace-format
+msgid "GitHub did not take the key: {reason}"
+msgstr "O GitHub não aceitou a chave: {reason}"
+
+msgid "Waiting for the login in your browser"
+msgstr "Esperando o login no navegador"
+
+msgid "Connecting to GitHub"
+msgstr "Conectando ao GitHub"
+
+msgid "The key was added, but GitHub does not accept it yet. Try again in a minute."
+msgstr "A chave foi adicionada, mas o GitHub ainda não a aceita. Tente de novo em um minuto."
+
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} livres de {total}"
+
+#, python-brace-format
+msgid "{name} is almost full"
+msgstr "{name}: quase cheio"
+
+msgid "Health"
+msgstr "Saúde"
+
+msgid "Could not check everything"
+msgstr "Não foi possível verificar tudo"
+
+#, python-brace-format
+msgid "{n} thing needs a look"
+msgid_plural "{n} things need a look"
+msgstr[0] "{n} coisa precisa de atenção"
+msgstr[1] "{n} coisas precisam de atenção"
+
+msgid "This PC is healthy"
+msgstr "Este PC está saudável"
+
+msgid "System disk"
+msgstr "Disco do sistema"
+
+msgid "Your files"
+msgstr "Seus arquivos"
+
+msgid "The disk itself reports a problem. Back up now, then replace it."
+msgstr "O próprio disco relata um problema. Faça um backup agora e depois troque-o."
+
+#, python-brace-format
+msgid "No problem reported, {n} hour in use"
+msgid_plural "No problem reported, {n} hours in use"
+msgstr[0] "Nenhum problema relatado, {n} hora de uso"
+msgstr[1] "Nenhum problema relatado, {n} horas de uso"
+
+#, python-brace-format
+msgid "{n} service failed"
+msgid_plural "{n} services failed"
+msgstr[0] "{n} serviço falhou"
+msgstr[1] "{n} serviços falharam"
+
+msgid "Services"
+msgstr "Serviços"
+
+msgid "All running"
+msgstr "Todos funcionando"
+
+msgid "Restart needed"
+msgstr "É preciso reiniciar"
+
+msgid "Updates start to count after a restart."
+msgstr "As atualizações passam a valer depois de reiniciar."
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Not needed"
+msgstr "Não é preciso"
+
+msgid "Last shutdown"
+msgstr "Último desligamento"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "The PC went off without shutting down"
+msgstr "O PC apagou sem desligar"
+
+#, python-brace-format
+msgid "Last sign of life {when}. A power cut or a freeze."
+msgstr "Último sinal de vida em {when}. Falta de energia ou travamento."
+
+msgid "Server"
+msgstr "Servidor"
+
+msgid "Update"
+msgstr "Atualizar"
+
+#, python-brace-format
+msgid "{name} is not the name of a server."
+msgstr "{name} não é o nome de um servidor."
+
+#, python-brace-format
+msgid "The login on {name} failed. Run ssh {name} in a terminal once, and read what it says. {reason}"
+msgstr "O login em {name} falhou. Execute ssh {name} uma vez em um terminal e leia o que ele diz. {reason}"
+
+msgid "Choose a server"
+msgstr "Escolha um servidor"
+
+msgid "Its name in your SSH settings, or user@address"
+msgstr "O nome dele nas suas configurações de SSH, ou usuário@endereço"
+
+msgid "Looking for the server"
+msgstr "Procurando o servidor"
+
+#, python-brace-format
+msgid "{name} does not answer"
+msgstr "{name} não responde"
+
+msgid "Is it on, and is this PC in the same network?"
+msgstr "Ele está ligado, e este PC está na mesma rede?"
+
+#, python-brace-format
+msgid "Asking {name} how it is doing"
+msgstr "Perguntando a {name} como está"
+
+#, python-brace-format
+msgid "Looking for updates on {name}"
+msgstr "Procurando atualizações em {name}"
+
+#, python-brace-format
+msgid "{name} installs updates right now"
+msgstr "{name} está instalando atualizações agora"
+
+msgid "Check again in a few minutes."
+msgstr "Verifique de novo em alguns minutos."
+
+#, python-brace-format
+msgid "{name} is healthy"
+msgstr "{name} está bem"
+
+#, python-brace-format
+msgid "{name} gets no more updates"
+msgstr "{name} não recebe mais atualizações"
+
+#, python-brace-format
+msgid "They ended on {date}. Move to a newer version of the distro."
+msgstr "Terminaram em {date}. Mude para uma versão mais nova da distro."
+
+#, python-brace-format
+msgid "Gets updates until {date}"
+msgstr "Recebe atualizações até {date}"
+
+msgid "Containers"
+msgstr "Contêineres"
+
+#, python-brace-format
+msgid "{n} is running"
+msgid_plural "{n} are running"
+msgstr[0] "{n} em execução"
+msgstr[1] "{n} em execução"
+
+msgid "Containers that are off"
+msgstr "Contêineres desligados"
+
+#, python-brace-format
+msgid "{n} container has a problem"
+msgid_plural "{n} containers have a problem"
+msgstr[0] "{n} contêiner tem um problema"
+msgstr[1] "{n} contêineres têm um problema"
+
+msgid "Has not run yet"
+msgstr "Ainda não foi executado"
+
+#, python-brace-format
+msgid "{name} failed"
+msgstr "{name} falhou"
+
+#, python-brace-format
+msgid "Last run {when}"
+msgstr "Última vez: {when}"
+
+msgid "Updates"
+msgstr "Atualizações"
+
+msgid "Everything is up to date"
+msgstr "Tudo está atualizado"
+
+#, python-brace-format
+msgid "{n} update ready"
+msgid_plural "{n} updates ready"
+msgstr[0] "{n} atualização pronta"
+msgstr[1] "{n} atualizações prontas"
+
+#, python-brace-format
+msgid "{n} is a security fix"
+msgid_plural "{n} are security fixes"
+msgstr[0] "{n} é correção de segurança"
+msgstr[1] "{n} são correções de segurança"
+
+#, python-brace-format
+msgid "{name} did not accept the password, so nothing was changed."
+msgstr "{name} não aceitou a senha, então nada foi alterado."
+
+#, python-brace-format
+msgid "{name} installs updates. This can take several minutes"
+msgstr "{name} está instalando atualizações. Isso pode levar vários minutos"
+
+#, python-brace-format
+msgid "The connection was lost. {name} continues with the update. Check again in a few minutes."
+msgstr "A conexão caiu. {name} continua com a atualização. Verifique de novo em alguns minutos."
+
+#, python-brace-format
+msgid "The update on {name} failed: {reason}"
+msgstr "A atualização em {name} falhou: {reason}"
+
+#, python-brace-format
+msgid "Waiting until {name} is back"
+msgstr "Esperando {name} voltar"
+
+#, python-brace-format
+msgid "{name} is not back after {n} minute."
+msgid_plural "{name} is not back after {n} minutes."
+msgstr[0] "{name} não voltou depois de {n} minuto."
+msgstr[1] "{name} não voltou depois de {n} minutos."
+
+msgid "Asking the makers for their newest version"
+msgstr "Perguntando aos criadores pela versão mais nova"
+
+msgid "No maker answered"
+msgstr "Nenhum criador respondeu"
+
+#, python-brace-format
+msgid "No answer for {names}"
+msgstr "Sem resposta para {names}"
+
+#, python-brace-format
+msgid "{n} distro can be downloaded"
+msgid_plural "{n} distros can be downloaded"
+msgstr[0] "{n} distro pode ser baixada"
+msgstr[1] "{n} distros podem ser baixadas"
+
+msgid "The checksum and the signature of the maker are tested."
+msgstr "A soma de verificação e a assinatura do criador são testadas."
+
+msgid "The program gpgv is not installed, so only the checksum is tested. That proves a complete download, but not who made it."
+msgstr "O programa gpgv não está instalado, então só a soma de verificação é testada. Isso prova que o download está completo, mas não quem o fez."
+
+msgid "This maker does not sign the file, so only the checksum is tested. That proves a complete download, but not who made it."
+msgstr "Este criador não assina o arquivo, então só a soma de verificação é testada. Isso prova que o download está completo, mas não quem o fez."
+
+#, python-brace-format
+msgid "{host} did not answer: {reason}"
+msgstr "{host} não respondeu: {reason}"
+
+#, python-brace-format
+msgid "{host} sent something unexpected."
+msgstr "{host} enviou algo inesperado."
+
+#, python-brace-format
+msgid "{host} changed its page, so Aedilis cannot find the ISO there. Use the website."
+msgstr "{host} mudou a página, então o Aedilis não encontra a ISO lá. Use o site."
+
+#, python-brace-format
+msgid "{host} signs with a key that this Aedilis does not know, so nothing was downloaded. Update Aedilis, or use the website."
+msgstr "{host} assina com uma chave que este Aedilis não conhece, então nada foi baixado. Atualize o Aedilis, ou use o site."
+
+#, python-brace-format
+msgid "The signature of {host} is wrong, so nothing was downloaded."
+msgstr "A assinatura de {host} está errada, então nada foi baixado."
+
+#, python-brace-format
+msgid "Testing {name}: {percent} %"
+msgstr "Testando {name}: {percent} %"
+
+msgid "Its checksum is not the one of the maker."
+msgstr "A soma de verificação não é a do criador."
+
+#, python-brace-format
+msgid "Testing the signature of {name}"
+msgstr "Testando a assinatura de {name}"
+
+msgid "Its signature is not the one of the maker."
+msgstr "A assinatura não é a do criador."
+
+#, python-brace-format
+msgid "There is already another file named {name} in {folder}. Move it away first."
+msgstr "Já existe outro arquivo chamado {name} em {folder}. Tire-o de lá primeiro."
+
+#, python-brace-format
+msgid "There is not enough space in {folder}: {need} are needed, and {free} are free."
+msgstr "Não há espaço suficiente em {folder}: são necessários {need}, e há {free} livres."
+
+#, python-brace-format
+msgid "{name} was deleted. {reason}"
+msgstr "{name} foi apagado. {reason}"
+
+#, python-brace-format
+msgid "The file could not be saved: {reason}"
+msgstr "Não foi possível salvar o arquivo: {reason}"
+
+#, python-brace-format
+msgid "The download broke off. Start it again to continue. {reason}"
+msgstr "O download foi interrompido. Comece de novo para continuar. {reason}"
+
+#, python-brace-format
+msgid "Downloading {name}: {done} of {total}"
+msgstr "Baixando {name}: {done} de {total}"
+
+#, python-brace-format
+msgid "Aedilis was updated, but the installer reported a problem: {reason}"
+msgstr "O Aedilis foi atualizado, mas o instalador relatou um problema: {reason}"
+
+#, python-brace-format
+msgid "{name} cannot be the name of a key. Use letters, numbers, - and _."
+msgstr "{name} não pode ser o nome de uma chave. Use letras, números, - e _."
+
+#, python-brace-format
+msgid "There is no key called {name}."
+msgstr "Não há nenhuma chave chamada {name}."
+
+#, python-brace-format
+msgid "The public half of {name} could not be read."
+msgstr "Não foi possível ler a metade pública de {name}."
+
+#, python-brace-format
+msgid "There is already a key called {name}. It was not touched."
+msgstr "Já existe uma chave chamada {name}. Ela não foi alterada."
+
+#, python-brace-format
+msgid "Use at least {n} characters."
+msgstr "Use pelo menos {n} caracteres."
+
+#, python-brace-format
+msgid "The key could not be made. {reason}"
+msgstr "Não foi possível criar a chave. {reason}"
+
+#, python-brace-format
+msgid "{name} does not answer. Is it on, and does it let others connect?"
+msgstr "{name} não responde. Está ligado, e deixa outros se conectarem?"
+
+#, python-brace-format
+msgid "{name} did not accept the password."
+msgstr "{name} não aceitou a senha."
+
+#, python-brace-format
+msgid "The key was not sent. {reason}"
+msgstr "A chave não foi enviada. {reason}"
+
+#, python-brace-format
+msgid "The key was sent, but {name} still does not accept it. Its settings may not allow keys."
+msgstr "A chave foi enviada, mas {name} ainda não a aceita. Talvez as configurações de lá não permitam chaves."
+
+#, python-brace-format
+msgid "The list of allowed keys could not be read. {reason}"
+msgstr "Não foi possível ler a lista de chaves liberadas. {reason}"
+
+msgid "This is the private half of a key. Never give it to anyone. The other half is in the file that ends in .pub."
+msgstr "Esta é a metade privada de uma chave. Nunca a dê a ninguém. A outra metade está no arquivo que termina em .pub."
+
+msgid "This is not the public half of a key. It is one line that starts with ssh-ed25519 or ssh-rsa."
+msgstr "Isto não é a metade pública de uma chave. Ela é uma linha que começa com ssh-ed25519 ou ssh-rsa."
+
+msgid "This key is not on the list."
+msgstr "Esta chave não está na lista."
+
+msgid "Wallpaper"
+msgstr "Papel de parede"
+
+msgid "Dark style and accent colour"
+msgstr "Estilo escuro e cor de destaque"
+
+msgid "Keyboard shortcuts"
+msgstr "Atalhos de teclado"
+
+msgid "Apps in the dock"
+msgstr "Apps no dock"
+
+msgid "Keyboard layout"
+msgstr "Layout do teclado"
+
+#, python-brace-format
+msgid "Choose a name with at most {n} letters."
+msgstr "Escolha um nome de até {n} letras."
+
+#, python-brace-format
+msgid "The backup cannot lie in a folder called {name}. Choose another name."
+msgstr "O backup não pode ficar em uma pasta chamada {name}. Escolha outro nome."
+
+msgid "Give a number of days, or forever."
+msgstr "Informe um número de dias, ou forever."
+
+#, python-brace-format
+msgid "There is no setting {name}. Choose from: {names}"
+msgstr "Não existe a configuração {name}. Escolha entre: {names}"
+
+#, python-brace-format
+msgid "{name} cannot be changed with this command."
+msgstr "{name} não pode ser alterado com este comando."
+
+msgid "Plug in the drive and open it first."
+msgstr "Conecte o disco e abra-o primeiro."
+
+msgid "This folder is not on this PC."
+msgstr "Esta pasta não está neste PC."
+
+msgid "Choose a folder inside your home, not all of it."
+msgstr "Escolha uma pasta dentro da sua pasta pessoal, não ela inteira."
+
+#, python-brace-format
+msgid "{folder} is not on the list."
+msgstr "{folder} não está na lista."
+
+msgid "Give the name of a file or folder, without its place."
+msgstr "Dê o nome de um arquivo ou de uma pasta, sem o caminho."
+
+msgid "Choose where your files are copied to"
+msgstr "Escolha para onde os seus arquivos são copiados"
+
+#, python-brace-format
+msgid "{good} of {n} place is up to date"
+msgid_plural "{good} of {n} places are up to date"
+msgstr[0] "{good} de {n} lugar está em dia"
+msgstr[1] "{good} de {n} lugares estão em dia"
+
+msgid "Shows whether the disks, the services and the last shutdown of this PC were fine. It only looks."
+msgstr "Mostra se os discos, os serviços e o último desligamento deste PC estão em ordem. Só olha."
+
+msgid "Installs the newest versions of the system and of your apps."
+msgstr "Instala as versões mais novas do sistema e dos seus aplicativos."
+
+msgid "What is installed on this PC, and how often you open it. You can uninstall several apps at once."
+msgstr "O que está instalado neste PC e com que frequência você abre. Dá para desinstalar vários aplicativos de uma vez."
+
+msgid "Frees space by removing downloads and leftovers that nothing needs any more. Your own files stay."
+msgstr "Libera espaço removendo pacotes baixados e restos de que nada mais precisa. Os seus arquivos ficam."
+
+msgid "Shows what protects this PC and who can connect to it, and keeps your SSH keys in one place."
+msgstr "Mostra o que protege este PC e quem pode se conectar a ele, e reúne as suas chaves SSH em um só lugar."
+
+msgid "Copies your files to a cloud, a USB drive or a server, so that you still have them when this PC breaks."
+msgstr "Copia os seus arquivos para uma nuvem, uma unidade USB ou um servidor, para você ainda ter tudo se este PC quebrar."
+
+msgid "For people who write code: tells which Git repositories have new commits, gets them, and shows what is only on this PC."
+msgstr "Para quem programa: diz quais repositórios Git têm commits novos, busca-os e mostra o que só existe neste PC."
+
+msgid "Health and updates of another Linux computer of yours, such as a server at home."
+msgstr "Saúde e atualizações de outro computador Linux seu, como um servidor em casa."
+
+msgid "Copies your files to a Linux computer that you reach with SSH."
+msgstr "Copia os seus arquivos para um computador Linux que você acessa por SSH."
+
+msgid "Compare Linux distros, download one safely, and write it to a USB stick to try or install it."
+msgstr "Compare distros Linux, baixe uma com segurança e grave em um pendrive para testar ou instalar."
+
+msgid "For a new system: brings back the apps, files and settings that you had before."
+msgstr "Para um sistema novo: traz de volta os aplicativos, arquivos e configurações que você tinha antes."
+
+msgid "Undoes changes to the system, such as an update that broke something. Your own files stay as they are."
+msgstr "Desfaz mudanças no sistema, como uma atualização que quebrou algo. Os seus arquivos ficam como estão."
+
+#, python-brace-format
+msgid "The reminder could not be changed: {reason}"
+msgstr "Não foi possível mudar o lembrete: {reason}"
+
+msgid "This is not a working git repository."
+msgstr "Este não é um repositório git válido."
+
+msgid "Only on this PC"
+msgstr "Só neste PC"
+
+#, python-brace-format
+msgid "{operation} not finished"
+msgstr "{operation} não terminado"
+
+msgid "You and the server both have new commits"
+msgstr "Você e o servidor têm commits novos"
+
+#, python-brace-format
+msgid "New commits would overwrite your file {name}"
+msgstr "Commits novos sobrescreveriam seu arquivo {name}"
+
+#, python-brace-format
+msgid "{n} new commit"
+msgid_plural "{n} new commits"
+msgstr[0] "{n} commit novo"
+msgstr[1] "{n} commits novos"
+
+#, python-brace-format
+msgid "Branch {name}: you and the server both have new commits"
+msgstr "Branch {name}: você e o servidor têm commits novos"
+
+msgid "No branch is checked out"
+msgstr "Nenhuma branch está ativa"
+
+msgid "Repositories"
+msgstr "Repositórios"
+
+msgid "Sync"
+msgstr "Sincronizar"
+
+msgid "Choose the folder that holds your code"
+msgstr "Escolha a pasta onde fica seu código"
+
+msgid "Looking for repositories"
+msgstr "Procurando repositórios"
+
+#, python-brace-format
+msgid "Checking {name}"
+msgstr "Verificando {name}"
+
+#, python-brace-format
+msgid "Cloning {name}"
+msgstr "Clonando {name}"
+
+#, python-brace-format
+msgid "{folder} is not inside your home folder."
+msgstr "{folder} não está dentro da sua pasta pessoal."
+
+#, python-brace-format
+msgid "There is already something in {folder}"
+msgstr "Já existe algo em {folder}"
+
+#, python-brace-format
+msgid "{n} file not committed"
+msgid_plural "{n} files not committed"
+msgstr[0] "{n} arquivo sem commit"
+msgstr[1] "{n} arquivos sem commit"
+
+#, python-brace-format
+msgid "{n} commit not pushed"
+msgid_plural "{n} commits not pushed"
+msgstr[0] "{n} commit não enviado"
+msgstr[1] "{n} commits não enviados"
+
+#, python-brace-format
+msgid "{n} stash"
+msgid_plural "{n} stashes"
+msgstr[0] "{n} stash"
+msgstr[1] "{n} stashes"
+
+#, python-brace-format
+msgid "{n} repository has new commits"
+msgid_plural "{n} repositories have new commits"
+msgstr[0] "{n} repositório tem commits novos"
+msgstr[1] "{n} repositórios têm commits novos"
+
+#, python-brace-format
+msgid "{n} could not be checked"
+msgid_plural "{n} could not be checked"
+msgstr[0] "{n} não pôde ser verificado"
+msgstr[1] "{n} não puderam ser verificados"
+
+#, python-brace-format
+msgid "{n} repository needs you"
+msgid_plural "{n} repositories need you"
+msgstr[0] "{n} repositório precisa de você"
+msgstr[1] "{n} repositórios precisam de você"
+
+msgid "No repositories found in the chosen folders"
+msgstr "Nenhum repositório encontrado nas pastas escolhidas"
+
+#, python-brace-format
+msgid "{n} repository up to date"
+msgid_plural "All {n} up to date"
+msgstr[0] "{n} repositório em dia"
+msgstr[1] "Todos os {n} em dia"
+
+#, python-brace-format
+msgid "{n} has work that is only on this PC"
+msgid_plural "{n} have work that is only on this PC"
+msgstr[0] "{n} tem trabalho que só está neste PC"
+msgstr[1] "{n} têm trabalho que só está neste PC"
+
+msgid "Your code"
+msgstr "Seu código"
+
+#, python-brace-format
+msgid "Updating {name}"
+msgstr "Atualizando {name}"
+
+msgid "This system has no window to ask for your password. Use the command under Technical details."
+msgstr "Este sistema não tem janela para pedir sua senha. Use o comando em Detalhes técnicos."
+
+msgid "No password was given, so nothing was installed or removed."
+msgstr "Nenhuma senha foi informada, então nada foi instalado nem removido."
+
+#, python-brace-format
+msgid "The password window could not be shown. {reason}"
+msgstr "A janela da senha não pôde ser mostrada. {reason}"
+
+#, python-brace-format
+msgid "The snapshot failed, so nothing was installed or removed. {reason}"
+msgstr "O snapshot falhou, então nada foi instalado nem removido. {reason}"
+
+msgid "The administrator steps take too long. They continue in the background. Check again later."
+msgstr "As etapas de administrador estão demorando demais. Elas continuam em segundo plano. Verifique mais tarde."
+
+msgid "Waiting for your password"
+msgstr "Esperando sua senha"
+
+#, python-brace-format
+msgid "Unexpected error: {error}"
+msgstr "Erro inesperado: {error}"
+
+msgid "Stopped before it finished."
+msgstr "Parou antes de terminar."
+
+msgid "Security"
+msgstr "Segurança"
+
+msgid "A password is enough to log in from outside"
+msgstr "Basta uma senha para entrar de fora"
+
+msgid "Your keys can log in, so passwords can be turned off."
+msgstr "Suas chaves podem entrar, então dá para desativar as senhas."
+
+msgid "Nothing to do here"
+msgstr "Nada a fazer aqui"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+#, python-brace-format
+msgid "On ({name})"
+msgstr "Ativado ({name})"
+
+msgid "The firewall is off"
+msgstr "O firewall está desativado"
+
+msgid "Programs on this PC can be reached by everyone in the same network."
+msgstr "Todos na mesma rede podem acessar os programas deste PC."
+
+msgid "Disk encryption"
+msgstr "Criptografia do disco"
+
+msgid "Not known on this system"
+msgstr "Não dá para saber neste sistema"
+
+msgid "On. Without your password, nobody can read a stolen disk."
+msgstr "Ativada. Sem a sua senha, ninguém lê um disco roubado."
+
+msgid "Off. Only a new installation can turn it on. It matters most for a laptop."
+msgstr "Desativada. Só uma nova instalação pode ativá-la. É mais importante em um notebook."
+
+msgid "Not on this PC"
+msgstr "Não existe neste PC"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Off. It is turned on in the settings that open with a key before Linux starts."
+msgstr "Desativado. Ele é ativado nas configurações que abrem com uma tecla antes de o Linux iniciar."
+
+msgid "On. It limits what a program can reach, even when it was broken into."
+msgstr "Ativado. Ele limita o que um programa pode acessar, mesmo se for invadido."
+
+msgid "Off. This system does not limit its own programs."
+msgstr "Desativado. Este sistema não limita os próprios programas."
+
+msgid "Screen lock"
+msgstr "Bloqueio de tela"
+
+msgid "On. The screen locks when it turns off."
+msgstr "Ativado. A tela é bloqueada quando apaga."
+
+msgid "Off. Anyone at this PC can use it while you are away."
+msgstr "Desativado. Qualquer pessoa pode usar este PC quando você não está."
+
+msgid "The system did not do it. The log has the details."
+msgstr "O sistema não fez isso. O registro tem os detalhes."
+
+msgid "Let others connect first."
+msgstr "Primeiro, deixe outros se conectarem."
+
+msgid "Add a key to the list first. Without one, nobody could log in from outside, not even you."
+msgstr "Primeiro, adicione uma chave à lista. Sem ela, ninguém poderia entrar de fora, nem você."
+
+msgid "Another file in /etc/ssh decides this, so nothing changed."
+msgstr "Outro arquivo em /etc/ssh decide isso, então nada mudou."
+
+msgid "No firewall was found, and this system is not known well enough to install one."
+msgstr "Nenhum firewall foi encontrado, e o Aedilis não conhece este sistema o bastante para instalar um."
+
+msgid "Not checked yet"
+msgstr "Ainda não verificado"
+
+msgid "Not checked lately"
+msgstr "Não verificado recentemente"
+
+msgid "Checked just now"
+msgstr "Verificado agora mesmo"
+
+#, python-brace-format
+msgid "Checked {n} minute ago"
+msgid_plural "Checked {n} minutes ago"
+msgstr[0] "Verificado há {n} minuto"
+msgstr[1] "Verificado há {n} minutos"
+
+#, python-brace-format
+msgid "Checked {n} hour ago"
+msgid_plural "Checked {n} hours ago"
+msgstr[0] "Verificado há {n} hora"
+msgstr[1] "Verificado há {n} horas"
+
+#, python-brace-format
+msgid "Checked {n} day ago"
+msgid_plural "Checked {n} days ago"
+msgstr[0] "Verificado há {n} dia"
+msgstr[1] "Verificado há {n} dias"
+
+#, python-brace-format
+msgid "This PC does not know {name} yet, or it changed. Run ssh {name} in a terminal once, and read what it says."
+msgstr "Este PC ainda não conhece {name}, ou ele mudou. Execute ssh {name} uma vez em um terminal e leia o que aparece."
+
+msgid "Set up this PC"
+msgstr "Configurar este PC"
+
+msgid "Files"
+msgstr "Arquivos"
+
+msgid "Look and shortcuts"
+msgstr "Aparência e atalhos"
+
+msgid "AI agents"
+msgstr "Agentes de IA"
+
+#, python-brace-format
+msgid "Looking at: {name}"
+msgstr "Verificando: {name}"
+
+#, python-brace-format
+msgid "{n} step left"
+msgid_plural "{n} steps left"
+msgstr[0] "Falta {n} passo"
+msgstr[1] "Faltam {n} passos"
+
+msgid "This PC is set up"
+msgstr "Este PC está configurado"
+
+#, python-brace-format
+msgid "{n} left out"
+msgid_plural "{n} left out"
+msgstr[0] "{n} deixado de fora"
+msgstr[1] "{n} deixados de fora"
+
+#, python-brace-format
+msgid "Connected as {name}, with SSH"
+msgstr "Conectado como {name}, por SSH"
+
+msgid "SSH works"
+msgstr "O SSH funciona"
+
+msgid "Log in and add a key for this PC"
+msgstr "Entrar e adicionar uma chave para este PC"
+
+msgid "Your browser opens. The key is new, and stays on this PC."
+msgstr "O navegador abre. A chave é nova e fica neste PC."
+
+msgid "For your own repositories"
+msgstr "Para os seus próprios repositórios"
+
+msgid "Nothing is missing"
+msgstr "Não falta nada"
+
+#, python-brace-format
+msgid "{n} is not available here"
+msgid_plural "{n} are not available here"
+msgstr[0] "{n} não está disponível aqui"
+msgstr[1] "{n} não estão disponíveis aqui"
+
+#, python-brace-format
+msgid "{n} app from before"
+msgid_plural "{n} apps from before"
+msgstr[0] "{n} app de antes"
+msgstr[1] "{n} apps de antes"
+
+#, python-brace-format
+msgid "{n} repository from before"
+msgid_plural "{n} repositories from before"
+msgstr[0] "{n} repositório de antes"
+msgstr[1] "{n} repositórios de antes"
+
+msgid "Plug in the drive with your backup, or connect your cloud"
+msgstr "Conecte a unidade com o seu backup ou a sua nuvem"
+
+#, python-brace-format
+msgid "{n} is different here and stays"
+msgid_plural "{n} are different here and stay"
+msgstr[0] "{n} é diferente aqui e fica como está"
+msgstr[1] "{n} são diferentes aqui e ficam como estão"
+
+#, python-brace-format
+msgid "{n} locked file stays in the backup"
+msgid_plural "{n} locked files stay in the backup"
+msgstr[0] "{n} arquivo trancado fica no backup"
+msgstr[1] "{n} arquivos trancados ficam no backup"
+
+#, python-brace-format
+msgid "From {place}"
+msgstr "De {place}"
+
+msgid "Only for the GNOME desktop"
+msgstr "Só para o ambiente GNOME"
+
+msgid "Comes with the backup on an external drive"
+msgstr "Vem com o backup em uma unidade externa"
+
+msgid "Only if this PC has the same keyboard"
+msgstr "Só se este PC tiver o mesmo teclado"
+
+msgid "Like before"
+msgstr "Como antes"
+
+msgid "As on your other PC"
+msgstr "Como no seu outro PC"
+
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Instalar {name}"
+
+#, python-brace-format
+msgid "With its own installer, from {site}"
+msgstr "Com o próprio instalador, de {site}"
+
+#, python-brace-format
+msgid "Your instructions and skills for {name}"
+msgstr "Suas instruções e habilidades para {name}"
+
+msgid "If you use one"
+msgstr "Se você usa algum"
+
+msgid "Changing the look"
+msgstr "Mudando a aparência"
+
+msgid "Your disk does not use the Btrfs format, which snapshots need."
+msgstr "Seu disco não usa o formato Btrfs, necessário para snapshots."
+
+msgid "Your files share one place with the system, so going back would undo them too."
+msgstr "Seus arquivos ficam no mesmo lugar que o sistema, então voltar também os desfaria."
+
+msgid "Restart this PC first. A change made now would be lost."
+msgstr "Reinicie este PC primeiro. Uma mudança feita agora se perderia."
+
+msgid "Rewind"
+msgstr "Rebobinar"
+
+msgid "Restart to finish going back"
+msgstr "Reinicie para terminar de voltar"
+
+msgid "Not possible on this PC"
+msgstr "Não é possível neste PC"
+
+msgid "Set up a way back"
+msgstr "Configure um caminho de volta"
+
+msgid "A snapshot before each change lets you undo it."
+msgstr "Um snapshot antes de cada mudança permite desfazê-la."
+
+#, python-brace-format
+msgid "{n} snapshot to go back to"
+msgid_plural "{n} snapshots to go back to"
+msgstr[0] "{n} snapshot para voltar"
+msgstr[1] "{n} snapshots para voltar"
+
+msgid "Ready. No snapshot yet"
+msgstr "Pronto. Nenhum snapshot ainda"
+
+msgid "One is made before each update, install and uninstall."
+msgstr "Um é feito antes de cada atualização, instalação e desinstalação."
+
+msgid "first snapshot"
+msgstr "primeiro snapshot"
+
+msgid "The setup did not finish. The log has the details."
+msgstr "A configuração não terminou. O registro tem os detalhes."
+
+msgid "Made by hand"
+msgstr "Feito à mão"
+
+msgid "Going back did not work, and nothing was changed. The log has the details."
+msgstr "Voltar não funcionou, e nada foi alterado. O registro tem os detalhes."
+
+msgid "This drive is no longer there. Plug it in and try again."
+msgstr "Este disco não está mais aqui. Conecte-o e tente de novo."
+
+#, python-brace-format
+msgid "{name} is still in use. Close the files and programs that use it, and try again."
+msgstr "{name} ainda está em uso. Feche os arquivos e programas que o usam e tente de novo."
+
+#, python-brace-format
+msgid "{name} is too small. {size} are needed."
+msgstr "{name} é pequeno demais. São necessários {size}."
+
+#, python-brace-format
+msgid "Writing to {name} failed: {reason}"
+msgstr "Não foi possível gravar em {name}: {reason}"
+
+#, python-brace-format
+msgid "Writing to {name}: {percent} %"
+msgstr "Gravando em {name}: {percent} %"
+
+#, python-brace-format
+msgid "The ISO changed since it was tested, so {name} cannot be used. Download the ISO again."
+msgstr "A ISO mudou desde que foi testada, então {name} não serve. Baixe a ISO de novo."
+
+#, python-brace-format
+msgid "Reading {name} back: {percent} %"
+msgstr "Relendo {name}: {percent} %"
+
+#, python-brace-format
+msgid "{name} does not hold what was written to it. It may be broken, so use another one."
+msgstr "{name} não contém o que foi gravado nele. Pode estar com defeito, então use outro."
+
+msgid "Something else has this name on this PC"
+msgstr "Outra coisa já tem este nome neste PC"
+
+#, python-brace-format
+msgid "{place} does not tell its checksum"
+msgstr "{place} não informa a soma de verificação"
+
+#, python-brace-format
+msgid "{place} has two files with this name"
+msgstr "{place} tem dois arquivos com este nome"
+
+#, python-brace-format
+msgid "{place} does not tell the checksums that a sync needs. Turn the sync off to back up one way, or connect another cloud."
+msgstr "{place} não informa as somas de verificação de que uma sincronização precisa. Desligue a sincronização para fazer backup em um só sentido, ou conecte outra nuvem."
+
+#, python-brace-format
+msgid "{place} is empty, but it was not before. Nothing was changed."
+msgstr "{place} está vazio, mas antes não estava. Nada foi alterado."
+
+msgid "It could not be read"
+msgstr "Não pôde ser lido"
+
+msgid "Deleted on this PC"
+msgstr "Apagados neste PC"
+
+#, python-brace-format
+msgid "Remove them from {place} too, or bring them back?"
+msgstr "Remover também de {place} ou trazer de volta?"
+
+msgid "Deleted on another PC"
+msgstr "Apagados em outro PC"
+
+msgid "Remove them here too, or send them again?"
+msgstr "Remover também daqui ou enviar de novo?"
+
+msgid "To send"
+msgstr "Para enviar"
+
+msgid "To bring here"
+msgstr "Para trazer para cá"
+
+#, python-brace-format
+msgid "Different here and in {place}"
+msgstr "Diferentes aqui e em {place}"
+
+msgid "Both are kept. The other one arrives beside the one here."
+msgstr "Os dois ficam. O outro chega ao lado do que está aqui."
+
+msgid "To move on this PC"
+msgstr "Para mover neste PC"
+
+#, python-brace-format
+msgid "The same files have another place in {place}."
+msgstr "Os mesmos arquivos estão em outro lugar em {place}."
+
+msgid "An empty file never replaces a full one. If you emptied it on purpose, delete it."
+msgstr "Um arquivo vazio nunca substitui um cheio. Se você o esvaziou de propósito, apague-o."
+
+msgid "Not in sync"
+msgstr "Não sincronizados"
+
+msgid "Not locked in the backup"
+msgstr "Sem tranca no backup"
+
+msgid "Copied before the rule that locks them. The locked copy goes there too, so these can be tidied up."
+msgstr "Copiados antes da regra que os tranca. A cópia trancada também vai para lá, então estes podem ser organizados."
+
+msgid "Look at the first sync before it starts"
+msgstr "Veja a primeira sincronização antes de começar"
+
+msgid "It deletes nothing."
+msgstr "Ela não apaga nada."
+
+#, python-brace-format
+msgid "{n} file to sync"
+msgid_plural "{n} files to sync"
+msgstr[0] "{n} arquivo para sincronizar"
+msgstr[1] "{n} arquivos para sincronizar"
+
+#, python-brace-format
+msgid "{n} file was deleted on one PC"
+msgid_plural "{n} files were deleted on one PC"
+msgstr[0] "{n} arquivo foi apagado em um PC"
+msgstr[1] "{n} arquivos foram apagados em um PC"
+
+msgid "Everything is in sync"
+msgstr "Tudo está sincronizado"
+
+#, python-brace-format
+msgid "{n} file is the same here and there."
+msgid_plural "{n} files are the same here and there."
+msgstr[0] "{n} arquivo é igual aqui e lá."
+msgstr[1] "{n} arquivos são iguais aqui e lá."
+
+#, python-brace-format
+msgid "Send {name}"
+msgstr "Enviar {name}"
+
+#, python-brace-format
+msgid "Bring here {name}"
+msgstr "Trazer {name} para cá"
+
+#, python-brace-format
+msgid "Keep both of {name}"
+msgstr "Manter os dois de {name}"
+
+#, python-brace-format
+msgid "Move {old} to {new}"
+msgstr "Mover {old} para {new}"
+
+msgid "What you remove is kept with the replaced files."
+msgstr "O que você remove fica guardado com os arquivos substituídos."
+
+msgid "Another PC is syncing right now. Try again later."
+msgstr "Outro PC está sincronizando agora. Tente de novo mais tarde."
+
+msgid "Bringing files"
+msgstr "Trazendo arquivos"
+
+#, python-brace-format
+msgid "{name} changed on both PCs, and the other one has no safe name here."
+msgstr "{name} mudou nos dois PCs, e o outro não tem um nome seguro aqui."
+
+#, python-brace-format
+msgid "{name} became empty on the other PC, so the full one stays here."
+msgstr "{name} ficou vazio no outro PC, então o cheio fica aqui."
+
+msgid "other PC"
+msgstr "outro PC"
+
+#, python-brace-format
+msgid "{n} update"
+msgid_plural "{n} updates"
+msgstr[0] "{n} atualização"
+msgstr[1] "{n} atualizações"
+
+msgid "Turned off"
+msgstr "Desativado"
+
+msgid "Flatpak apps"
+msgstr "Apps Flatpak"
+
+msgid "This copy has no git folder, so it cannot update itself."
+msgstr "Esta cópia não tem uma pasta git, então não consegue se atualizar."
+
+msgid "AUR packages"
+msgstr "Pacotes do AUR"
+
+msgid "Read the build files first, then run this in a terminal."
+msgstr "Leia primeiro os arquivos de compilação e depois execute isto em um terminal."
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Plug in the charger first, then run this in a terminal."
+msgstr "Conecte primeiro o carregador e depois execute isto em um terminal."
+
+msgid "Some updates need you"
+msgstr "Algumas atualizações precisam de você"
+
+#, python-brace-format
+msgid "{old} to {new}"
+msgstr "{old} para {new}"
+
+msgid "Security fix"
+msgstr "Correção de segurança"
+
+msgid "Ready to install"
+msgstr "Prontas para instalar"
+
+msgid "What to update"
+msgstr "O que atualizar"
+
+msgid "Updating Flatpak apps"
+msgstr "Atualizando apps Flatpak"
+
+msgid "This password has characters that cannot be typed everywhere."
+msgstr "Esta senha tem caracteres que não podem ser digitados em qualquer lugar."
+
+msgid "The key is missing on this PC. Type the password you chose before."
+msgstr "A chave não está neste PC. Digite a senha que você já escolheu."
+
+msgid "The key could not be locked with this password."
+msgstr "Não foi possível trancar a chave com esta senha."
+
+msgid "This is not the right password."
+msgstr "Esta não é a senha certa."
+
+#, python-brace-format
+msgid "Could not encrypt {name}: {reason}"
+msgstr "Não foi possível criptografar {name}: {reason}"
+
+#, python-brace-format
+msgid "Could not unlock {name}: {reason}"
+msgstr "Não foi possível destrancar {name}: {reason}"
+
+msgid "Where your files go"
+msgstr "Para onde vão os seus arquivos"
+
+msgid "Each place gets the same files. Click one for its settings."
+msgstr "Cada lugar recebe os mesmos arquivos. Clique em um para ver as configurações dele."
+
+msgid "Eject"
+msgstr "Ejetar"
+
+msgid "Get it ready to unplug"
+msgstr "Preparar para desconectar"
+
+msgid "Back up now"
+msgstr "Fazer backup agora"
+
+msgid "Google Drive, Dropbox, Nextcloud and others"
+msgstr "Google Drive, Dropbox, Nextcloud e outros"
+
+msgid "Any USB drive or stick"
+msgstr "Qualquer HD, SSD ou pendrive USB"
+
+msgid "Another Linux computer that you reach with SSH"
+msgstr "Outro computador Linux que você acessa por SSH"
+
+msgid "Working on it"
+msgstr "Trabalhando nisso"
+
+msgid "Taking a folder off the list keeps its files in the backup."
+msgstr "Se você tirar uma pasta da lista, os arquivos dela continuam no backup."
+
+msgid "What is backed up"
+msgstr "O que entra no backup"
+
+msgid "Backup password"
+msgstr "Senha do backup"
+
+msgid "Ready. Secret files are locked before they are copied."
+msgstr "Pronta. Arquivos secretos são trancados antes da cópia."
+
+msgid "Needed before secret files can be backed up"
+msgstr "Necessária para o backup dos arquivos secretos"
+
+msgid "Change"
+msgstr "Trocar"
+
+msgid "Rules"
+msgstr "Regras"
+
+msgid "What is never backed up, what is locked first, and how long replaced files stay"
+msgstr "O que nunca entra no backup, o que é trancado antes e por quanto tempo ficam os arquivos substituídos"
+
+#, python-brace-format
+msgid "Together: {size}. Click a folder to see what is inside."
+msgstr "Total: {size}. Clique em uma pasta para ver o que há dentro."
+
+msgid "Other USB drives"
+msgstr "Outros discos USB"
+
+msgid "No password was given, so nothing was written."
+msgstr "Nenhuma senha foi dada, então nada foi gravado."
+
+#, python-brace-format
+msgid "{name} could not be opened: {reason}"
+msgstr "Não foi possível abrir {name}: {reason}"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Untick all"
+msgstr "Desmarcar tudo"
+
+msgid "Tick all"
+msgstr "Marcar tudo"
+
+#, python-brace-format
+msgid "Take {name} off this list"
+msgstr "Tirar {name} desta lista"
+
+msgid "One moment"
+msgstr "Um momento"
+
+msgid "Save password"
+msgstr "Salvar senha"
+
+msgid "I forgot it"
+msgstr "Esqueci"
+
+msgid "Your secret files are locked again with a new key and sent again. Older copies in the backup can then no longer be opened."
+msgstr "Seus arquivos secretos são trancados de novo com uma nova chave e enviados de novo. As cópias antigas no backup não poderão mais ser abertas."
+
+msgid "Use this password"
+msgstr "Usar esta senha"
+
+msgid "Files with passwords and database copies are locked before they are copied. Your password opens them, here and on any other PC."
+msgstr "Arquivos com senhas e cópias de bancos de dados são trancados antes de serem copiados. Sua senha os abre, aqui e em qualquer outro PC."
+
+msgid "The new password replaces the old one. Files that are already locked stay as they are, and the new password opens them too."
+msgstr "A nova senha substitui a antiga. Os arquivos já trancados ficam como estão, e a nova senha também os abre."
+
+msgid "Try again"
+msgstr "Tentar de novo"
+
+msgid "Open folder"
+msgstr "Abrir pasta"
+
+#, python-brace-format
+msgid "Back to {name}"
+msgstr "Voltar para {name}"
+
+msgid "Each line holds the files that one backup replaced. The current files are not touched."
+msgstr "Cada linha contém os arquivos que um backup substituiu. Os arquivos atuais não são tocados."
+
+#, python-brace-format
+msgid "Remove {size}"
+msgstr "Remover {size}"
+
+#, python-brace-format
+msgid "{n} day old"
+msgid_plural "{n} days old"
+msgstr[0] "{n} dia"
+msgstr[1] "{n} dias"
+
+#, python-brace-format
+msgid "{n} old version, {size}."
+msgid_plural "{n} old versions, {size}."
+msgstr[0] "{n} versão antiga, {size}."
+msgstr[1] "{n} versões antigas, {size}."
+
+msgid "Remove old versions?"
+msgstr "Remover versões antigas?"
+
+msgid "Remove"
+msgstr "Remover"
+
+#, python-brace-format
+msgid "It is in {file}"
+msgstr "Está em {file}"
+
+#, python-brace-format
+msgid "{name} is downloaded and tested"
+msgstr "{name} foi baixado e testado"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Show the file"
+msgstr "Mostrar o arquivo"
+
+msgid "Write to a USB stick"
+msgstr "Gravar em um pendrive"
+
+msgid "Erase and write"
+msgstr "Apagar e gravar"
+
+#, python-brace-format
+msgid "Write {name}"
+msgstr "Gravar {name}"
+
+msgid "Everything on the USB stick you pick is erased. Your backup drive and the drive this system runs from are never in this list."
+msgstr "Tudo no pendrive que você escolher é apagado. O seu disco de backup e o disco deste sistema nunca estão nesta lista."
+
+msgid "Too small"
+msgstr "Pequeno demais"
+
+msgid "No name on it"
+msgstr "Sem nome"
+
+msgid "No USB stick found."
+msgstr "Nenhum pendrive encontrado."
+
+msgid "Plug one in. It shows up here by itself."
+msgstr "Conecte um. Ele aparece aqui sozinho."
+
+#, python-brace-format
+msgid "Erase {name}?"
+msgstr "Apagar {name}?"
+
+msgid "All files on it are lost for good. You can stop, but the stick is then of no use until it is written again."
+msgstr "Todos os arquivos nele são perdidos para sempre. Você pode parar, mas aí o pendrive não serve até ser gravado de novo."
+
+msgid "Looking for USB sticks"
+msgstr "Procurando pendrives"
+
+msgid "The stick was read back, and it holds exactly what was downloaded."
+msgstr "O pendrive foi relido e contém exatamente o que foi baixado."
+
+msgid "Plug it into the other PC and turn that on while you press the key for its start menu, often F12, F10, F9 or Esc. Choose the USB stick there."
+msgstr "Conecte-o no outro PC e ligue-o enquanto aperta a tecla do menu de inicialização, muitas vezes F12, F10, F9 ou Esc. Escolha o pendrive ali."
+
+msgid "Many systems can be tried from the stick first. Nothing on that PC changes until you install it, and installing can erase what is there."
+msgstr "Muitos sistemas podem ser testados antes pelo pendrive. Nada muda naquele PC até você instalar, e a instalação pode apagar o que está lá."
+
+#, python-brace-format
+msgid "{name} is on {drive}"
+msgstr "{name} está em {drive}"
+
+msgid "Password of the server"
+msgstr "Senha do servidor"
+
+msgid "Connect GitHub"
+msgstr "Conectar ao GitHub"
+
+msgid "This closes by itself when GitHub answers."
+msgstr "Isto fecha sozinho quando o GitHub responder."
+
+msgid "GitHub opens in your browser. Log in there, and paste this code."
+msgstr "O GitHub abre no navegador. Entre lá e cole este código."
+
+msgid "Copy and open GitHub"
+msgstr "Copiar e abrir o GitHub"
+
+msgid "Another place starts with an empty backup. What is in the one before stays there."
+msgstr "Outro lugar começa com um backup vazio. O que está no anterior continua lá."
+
+msgid "Needs a free client ID of your own. The app only sees files it uploaded itself."
+msgstr "Precisa de um ID de cliente próprio, que é grátis. O app só vê os arquivos que ele mesmo enviou."
+
+msgid "Login in your browser"
+msgstr "Login no navegador"
+
+msgid "On your own server or at a provider"
+msgstr "No seu próprio servidor ou em um provedor"
+
+msgid "Your rclone settings are locked with a password, so this app cannot use the services in them."
+msgstr "As configurações do seu rclone estão protegidas por senha, então este app não pode usar os serviços que estão nelas."
+
+msgid "What you set up in rclone. The app uses the login that is there."
+msgstr "O que você configurou no rclone. O app usa o login que está lá."
+
+msgid "rclone knows many more services, such as Proton Drive, pCloud, Backblaze B2, S3 and WebDAV. Run rclone config in a terminal to set one up, and it appears here."
+msgstr "O rclone conhece muitos outros serviços, como Proton Drive, pCloud, Backblaze B2, S3 e WebDAV. Execute rclone config em um terminal para configurar um, e ele aparece aqui."
+
+msgid "From rclone"
+msgstr "Do rclone"
+
+msgid "Choose an AI agent"
+msgstr "Escolha um agente de IA"
+
+msgid "It opens in a terminal, and starts with a message about this PC."
+msgstr "Ele abre em um terminal e começa com uma mensagem sobre este PC."
+
+msgid "Already installed"
+msgstr "Já instalado"
+
+#, python-brace-format
+msgid "Not installed. Comes from {site}"
+msgstr "Não instalado. Vem de {site}"
+
+msgid "Another one"
+msgstr "Outro"
+
+msgid "Copies the message. Paste it into any agent that can run commands on this PC."
+msgstr "Copia a mensagem. Cole em qualquer agente que possa executar comandos neste PC."
+
+msgid "Connect Google Drive"
+msgstr "Conecte o Google Drive"
+
+msgid "Client ID"
+msgstr "ID do cliente"
+
+msgid "Client secret"
+msgstr "Segredo do cliente"
+
+msgid "Show me how"
+msgstr "Mostrar como se faz"
+
+msgid "Google wants each person to have a client ID of their own for this. It is free, takes about ten minutes, and you do it only once. Choose Desktop app as its type, and copy both lines here."
+msgstr "O Google quer que cada pessoa tenha um ID de cliente próprio para isso. É grátis, leva uns dez minutos e só se faz uma vez. Escolha o tipo App para computador e copie as duas linhas aqui."
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Remove these from the backup?"
+msgstr "Remover estes do backup?"
+
+msgid "Move these out of the backup?"
+msgstr "Tirar estes do backup?"
+
+msgid "They are not deleted. They move to old versions, where you can review them later."
+msgstr "Eles não são apagados. Vão para as versões antigas, onde você pode revisá-los depois."
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Only the doubles"
+msgstr "Só os duplicados"
+
+msgid "All"
+msgstr "Todas"
+
+msgid "All good"
+msgstr "Tudo certo"
+
+msgid "Not set up or not checked"
+msgstr "Não configurado ou não verificado"
+
+#, python-brace-format
+msgid "{n} thing needs you"
+msgid_plural "{n} things need you"
+msgstr[0] "{n} coisa precisa de você"
+msgstr[1] "{n} coisas precisam de você"
+
+msgid "Hello"
+msgstr "Olá"
+
+msgid "Check and fix all"
+msgstr "Verificar e resolver tudo"
+
+msgid "Looks at everything, and does what can be done safely. Check only looks."
+msgstr "Olha tudo e faz o que pode ser feito com segurança. Verificar só olha."
+
+#, python-brace-format
+msgid "Fix all {n}"
+msgid_plural "Fix all {n}"
+msgstr[0] "Resolver {n}"
+msgstr[1] "Resolver os {n}"
+
+#, python-brace-format
+msgid "One click does this: {names}"
+msgstr "Um clique faz isto: {names}"
+
+msgid "The buttons below show what to do."
+msgstr "Os botões abaixo mostram o que fazer."
+
+#, python-brace-format
+msgid "{n} is not checked yet."
+msgid_plural "{n} are not checked yet."
+msgstr[0] "{n} ainda não foi verificado."
+msgstr[1] "{n} ainda não foram verificados."
+
+msgid "Nothing needs you right now."
+msgstr "Nada precisa de você agora."
+
+msgid "Stop"
+msgstr "Parar"
+
+#, python-brace-format
+msgid "{task}. You can keep using your PC."
+msgstr "{task}. Você pode continuar usando o PC."
+
+msgid "You can keep using your PC."
+msgstr "Você pode continuar usando o PC."
+
+msgid "Not opened"
+msgstr "Não aberto"
+
+#, python-brace-format
+msgid "Opened {n} day ago"
+msgid_plural "Opened {n} days ago"
+msgstr[0] "Aberto há {n} dia"
+msgstr[1] "Aberto há {n} dias"
+
+msgid "Opened today"
+msgstr "Aberto hoje"
+
+msgid "Not known"
+msgstr "Não se sabe"
+
+msgid "The system does not write down when this app is opened."
+msgstr "O sistema não registra quando este app é aberto."
+
+#, python-brace-format
+msgid "Opened on {days} of {period} days"
+msgstr "Aberto em {days} de {period} dias"
+
+msgid "Add folder"
+msgstr "Adicionar pasta"
+
+msgid "Show fewer"
+msgstr "Mostrar menos"
+
+#, python-brace-format
+msgid "Show {n} more"
+msgid_plural "Show {n} more"
+msgstr[0] "Mostrar mais {n}"
+msgstr[1] "Mostrar mais {n}"
+
+msgid "Review"
+msgstr "Revisar"
+
+msgid "Technical details"
+msgstr "Detalhes técnicos"
+
+msgid "The exact commands and their output"
+msgstr "Os comandos exatos e o que eles responderam"
+
+msgid "Logs"
+msgstr "Registros"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "How it works"
+msgstr "Como funciona"
+
+msgid "Installs Snapper and Btrfs Assistant, which make and restore snapshots. After that, Aedilis makes one before each update, install and uninstall, and keeps the newest ten. Your own files are not part of it."
+msgstr "Instala o Snapper e o Btrfs Assistant, que criam e restauram snapshots. Depois disso, o Aedilis cria um antes de cada atualização, instalação e desinstalação, e guarda os dez mais novos. Seus próprios arquivos não fazem parte disso."
+
+msgid "Snapshots"
+msgstr "Snapshots"
+
+msgid "Going back needs a restart."
+msgstr "Voltar exige reiniciar."
+
+msgid "Make one now"
+msgstr "Criar um agora"
+
+#, python-brace-format
+msgid "Snapshot {n}"
+msgstr "Snapshot {n}"
+
+msgid "No snapshot yet"
+msgstr "Nenhum snapshot ainda"
+
+msgid "Distros"
+msgstr "Distros"
+
+#, python-brace-format
+msgid "The notes are opinions, last reviewed on {date}. Everything else comes from the makers."
+msgstr "As notas são opiniões, revisadas pela última vez em {date}. O resto vem dos criadores."
+
+msgid "Write to USB"
+msgstr "Gravar no USB"
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "Website"
+msgstr "Site"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Always new"
+msgstr "Sempre novas"
+
+msgid "Gaming"
+msgstr "Jogos"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Nothing found"
+msgstr "Nada encontrado"
+
+#, python-brace-format
+msgid "{n} app is not installed"
+msgid_plural "{n} apps are not installed"
+msgstr[0] "{n} aplicativo não está instalado"
+msgstr[1] "{n} aplicativos não estão instalados"
+
+msgid "Uninstalled here, or part of the system you had before."
+msgstr "Desinstalados aqui, ou parte do sistema que você tinha antes."
+
+msgid "Installed twice"
+msgstr "Instalado duas vezes"
+
+msgid "Once for everyone on this PC, and once only for you. Both open the same data, so one is enough."
+msgstr "Uma vez para todos neste PC e outra só para você. As duas abrem os mesmos dados, então uma basta."
+
+msgid "Remove one"
+msgstr "Remover uma"
+
+msgid "Tick what you do not want, and uninstall it all at once."
+msgstr "Marque o que não quer e desinstale tudo de uma vez."
+
+#, python-brace-format
+msgid "The bars show on how many of the last {n} days you opened an app. Starts from a terminal do not count."
+msgid_plural "The bars show on how many of the last {n} days you opened an app. Starts from a terminal do not count."
+msgstr[0] "As barras mostram em quantos dos últimos {n} dias você abriu um app. Abrir pelo terminal não conta."
+msgstr[1] "As barras mostram em quantos dos últimos {n} dias você abriu um app. Abrir pelo terminal não conta."
+
+msgid "Installed"
+msgstr "Instalados"
+
+msgid "Flatpak, only for you"
+msgstr "Flatpak, só para você"
+
+msgid "Installed by hand"
+msgstr "Instalado manualmente"
+
+msgid "This PC needs it"
+msgstr "Este PC precisa dele"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Largest first"
+msgstr "Maiores"
+
+msgid "Least used first"
+msgstr "Menos usados"
+
+msgid "Most used first"
+msgstr "Mais usados"
+
+msgid "Order"
+msgstr "Ordem"
+
+msgid "Forget"
+msgstr "Esquecer"
+
+msgid "Bring back"
+msgstr "Trazer de volta"
+
+#, python-brace-format
+msgid "{n} repository is not on this PC"
+msgid_plural "{n} repositories are not on this PC"
+msgstr[0] "{n} repositório não está neste PC"
+msgstr[1] "{n} repositórios não estão neste PC"
+
+msgid "Deleted here, or part of the system you had before."
+msgstr "Apagados aqui, ou parte do sistema que você tinha antes."
+
+msgid "Where your code is"
+msgstr "Onde está seu código"
+
+msgid "Your files are copied to a cloud of your choice: Google Drive, Dropbox, OneDrive, Nextcloud, or any other service that rclone can reach."
+msgstr "Os seus arquivos são copiados para a nuvem que você escolher: Google Drive, Dropbox, OneDrive, Nextcloud ou qualquer outro serviço que o rclone alcance."
+
+msgid "Account"
+msgstr "Conta"
+
+msgid "Use another account or another cloud"
+msgstr "Usar outra conta ou outra nuvem"
+
+msgid "Keep my PCs in sync"
+msgstr "Manter meus PCs sincronizados"
+
+msgid "Changes travel both ways between all PCs that turn this on and use this account. Replaced files are kept."
+msgstr "As mudanças vão nos dois sentidos entre todos os PCs que ligam isto e usam esta conta. Arquivos substituídos ficam guardados."
+
+#, python-brace-format
+msgid "{place} does not tell the checksums that this needs."
+msgstr "{place} não informa as somas de verificação de que isto precisa."
+
+msgid "Files that a sync replaced on this PC"
+msgstr "Arquivos que uma sincronização substituiu neste PC"
+
+msgid "Use another drive"
+msgstr "Usar outro disco"
+
+msgid "Nothing on it is erased. The app only uses the folder of the backup, and one called aedilis."
+msgstr "Nada nele é apagado. O app só usa a pasta do backup e uma chamada aedilis."
+
+msgid "Use this drive"
+msgstr "Usar este disco"
+
+msgid "Your name for this drive"
+msgstr "Seu nome para este disco"
+
+msgid "Tell me when it is out of date"
+msgstr "Avisar quando estiver desatualizado"
+
+msgid "Checks the drive each time it is plugged in and opened, also when this app is closed. It never changes anything."
+msgstr "Verifica o disco cada vez que ele é conectado e aberto, mesmo com este app fechado. Nunca altera nada."
+
+msgid "On a new system"
+msgstr "Em um sistema novo"
+
+msgid "Plug in this drive, open a terminal in its aedilis folder, and run this."
+msgstr "Conecte este disco, abra um terminal na pasta aedilis dele e execute isto."
+
+msgid "This PC has to reach it with SSH and a key. Nothing gets installed there."
+msgstr "Este PC precisa alcançá-lo por SSH com uma chave. Nada é instalado lá."
+
+msgid "Back up my files to it"
+msgstr "Fazer backup dos meus arquivos nele"
+
+msgid "They go to its home folder."
+msgstr "Eles vão para a pasta pessoal dele."
+
+#, python-brace-format
+msgid "{size} free after this backup"
+msgstr "{size} livres depois deste backup"
+
+#, python-brace-format
+msgid "Not enough for the next backup, which needs {size}. Make room, or back up fewer folders."
+msgstr "Não é suficiente para o próximo backup, que precisa de {size}. Libere espaço ou inclua menos pastas."
+
+#, python-brace-format
+msgid "{size} free after the next backup"
+msgstr "{size} livres depois do próximo backup"
+
+#, python-brace-format
+msgid "Space in {place}"
+msgstr "Espaço em {place}"
+
+msgid "In the backup"
+msgstr "No backup"
+
+msgid "The app does not see folders that you made in Google Drive yourself. If one has the same name, there will be two."
+msgstr "O app não vê as pastas que você mesmo criou no Google Drive. Se uma tiver o mesmo nome, haverá duas."
+
+msgid "Folder for your files. Empty: directly at the top"
+msgstr "Pasta para os seus arquivos. Vazio: direto no topo"
+
+msgid "They stay there until you decide."
+msgstr "Ficam lá até você decidir."
+
+#, python-brace-format
+msgid "{n} is an exact double of a file that is still here."
+msgid_plural "{n} are exact doubles of files that are still here."
+msgstr[0] "{n} é uma cópia exata de um arquivo que ainda está aqui."
+msgstr[1] "{n} são cópias exatas de arquivos que ainda estão aqui."
+
+#, python-brace-format
+msgid "{n} file is in the backup without a lock"
+msgid_plural "{n} files are in the backup without a lock"
+msgstr[0] "{n} arquivo está no backup sem tranca"
+msgstr[1] "{n} arquivos estão no backup sem tranca"
+
+msgid "From before the rule that locks them. The locked copy goes there too."
+msgstr "De antes da regra que os tranca. A cópia trancada também vai para lá."
+
+msgid "Tidy up"
+msgstr "Organizar"
+
+msgid "Protection"
+msgstr "Proteção"
+
+msgid "Turn on"
+msgstr "Ativar"
+
+msgid "Who can connect to this PC"
+msgstr "Quem pode se conectar a este PC"
+
+msgid "With SSH, you use this PC from another one, or copy files to it."
+msgstr "Com SSH, você usa este PC a partir de outro, ou copia arquivos para ele."
+
+msgid "Allow a key"
+msgstr "Liberar uma chave"
+
+#, python-brace-format
+msgid "On another PC in this network, type: ssh {address}"
+msgstr "Em outro PC desta rede, digite: ssh {address}"
+
+msgid "Off. Nobody can log in from outside."
+msgstr "Desativado. Ninguém pode entrar de fora."
+
+msgid "Let others connect"
+msgstr "Deixar outros se conectarem"
+
+msgid "A password is enough"
+msgstr "Basta uma senha"
+
+msgid "Anyone who finds out or guesses your password gets in. Keys are safer."
+msgstr "Quem descobrir ou adivinhar sua senha entra. Chaves são mais seguras."
+
+msgid "Off. Only the keys below can log in."
+msgstr "Desativado. Só as chaves abaixo podem entrar."
+
+msgid "Allow a key first. Then you can turn this off, and only keys can log in."
+msgstr "Primeiro, libere uma chave. Depois você pode desativar isto, e só chaves entram."
+
+msgid "This key may log in here"
+msgstr "Esta chave pode entrar aqui"
+
+msgid "Computers you can connect to"
+msgstr "Outros computadores"
+
+msgid "The name works in a terminal too: ssh NAME"
+msgstr "O nome também funciona no terminal: ssh NOME"
+
+msgid "Test all"
+msgstr "Testar todos"
+
+msgid "Test"
+msgstr "Testar"
+
+msgid "Connect in a terminal"
+msgstr "Conectar em um terminal"
+
+msgid "Send a key"
+msgstr "Enviar chave"
+
+msgid "Change name or address"
+msgstr "Mudar nome ou endereço"
+
+msgid "Check who it is"
+msgstr "Verificar quem é"
+
+msgid "Take off this list"
+msgstr "Tirar desta lista"
+
+msgid "Connect"
+msgstr "Conectar"
+
+#, python-brace-format
+msgid "What to do with {name}"
+msgstr "O que fazer com {name}"
+
+msgid "Add a computer"
+msgstr "Adicionar um computador"
+
+msgid "Not connected with SSH. Your repositories need it to send changes."
+msgstr "Não conectado por SSH. Seus repositórios precisam disso para enviar mudanças."
+
+msgid "Does not answer"
+msgstr "Não responde"
+
+msgid "Your keys"
+msgstr "Suas chaves"
+
+msgid "A key has two halves. The public half goes to those who should let you in. The private half never leaves this PC."
+msgstr "Uma chave tem duas metades. A pública vai para quem deve deixar você entrar. A privada nunca sai deste PC."
+
+msgid "New key"
+msgstr "Nova chave"
+
+msgid "asks for a password"
+msgstr "pede uma senha"
+
+msgid "no password"
+msgstr "sem senha"
+
+msgid "Old and weak. Make a new one, and let that one in instead."
+msgstr "Antiga e fraca. Crie uma nova e use-a no lugar desta."
+
+#, python-brace-format
+msgid "Copy the public half of {name}"
+msgstr "Copiar a metade pública de {name}"
+
+msgid "Add to GitHub"
+msgstr "Adicionar ao GitHub"
+
+msgid "Send to another PC or a server"
+msgstr "Enviar a outro PC ou a um servidor"
+
+msgid "Move to the trash"
+msgstr "Mover para a lixeira"
+
+msgid "With a key, GitHub or a server knows this PC, and asks for no password."
+msgstr "Com uma chave, o GitHub ou um servidor reconhece este PC e não pede senha."
+
+msgid "Looks at what your last PC had and this one does not. You tick what you want, and one button does it. Nothing that is here gets replaced."
+msgstr "Vê o que o seu último PC tinha e este não tem. Você marca o que quer, e um botão faz tudo. Nada do que está aqui é substituído."
+
+msgid "What you had before"
+msgstr "O que você tinha antes"
+
+msgid "Untick what you do not want. Nothing that is here gets replaced, and you can do this again at any time."
+msgstr "Desmarque o que não quer. Nada do que está aqui é substituído, e você pode repetir isto quando quiser."
+
+msgid "Another way"
+msgstr "Outro jeito"
+
+msgid "Let an AI agent do it"
+msgstr "Deixar um agente de IA fazer"
+
+msgid "Claude Code, Codex, Cursor or another one goes through this list with you, and sets up what else you ask for. It works through Aedilis, and shows each list first."
+msgstr "Claude Code, Codex, Cursor ou outro percorre esta lista com você e configura o que mais você pedir. Ele trabalha pelo Aedilis e mostra cada lista antes."
+
+msgid "Choose"
+msgstr "Escolher"
+
+msgid "Finished?"
+msgstr "Terminou?"
+
+msgid "This PC has what I want"
+msgstr "Este PC tem o que eu quero"
+
+msgid "Takes this off the overview. From then on, the backup drive carries the look of this PC."
+msgstr "Tira isto da visão geral. A partir daí, a unidade de backup leva a aparência deste PC."
+
+msgid "Finished"
+msgstr "Concluído"
+
+#, python-brace-format
+msgid "{count} of {n} chosen"
+msgstr "{count} de {n} escolhidos"
+
+msgid "What you can do"
+msgstr "O que você pode fazer"
+
+msgid "It asks for the password of the server each time, and never keeps it."
+msgstr "Pede a senha do servidor a cada vez e nunca a guarda."
+
+msgid "Looks once more as administrator, and installs what there is."
+msgstr "Olha mais uma vez como administrador e instala o que houver."
+
+msgid "Everything on it stops for a moment."
+msgstr "Tudo nele para por um momento."
+
+msgid "Its own web page for the rest, such as logs and services."
+msgstr "A página web dele para o resto, como registros e serviços."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Same as the system"
+msgstr "Igual ao sistema"
+
+msgid "Use system accent colour"
+msgstr "Usar a cor de destaque do sistema"
+
+msgid "Otherwise the app stays blue and green"
+msgstr "Senão, o app fica azul e verde"
+
+msgid "Weekly reminder"
+msgstr "Lembrete semanal"
+
+msgid "Checks once a week and tells you if something needs doing. It never changes anything."
+msgstr "Verifica uma vez por semana e avisa se há algo a fazer. Nunca muda nada."
+
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+msgid "How the app works, and which pages you want"
+msgstr "Como o app funciona e quais páginas você quer"
+
+msgid "Show again"
+msgstr "Mostrar de novo"
+
+msgid "Call them as you like, and hide what you do not need. A hidden page is not checked either."
+msgstr "Chame-as como quiser e esconda o que não precisa. Uma página escondida também não é verificada."
+
+#, python-brace-format
+msgid "Name. Empty: {name}"
+msgstr "Nome. Vazio: {name}"
+
+msgid "Show this page"
+msgstr "Mostrar esta página"
+
+msgid "Include in Fix all"
+msgstr "Incluir em Resolver tudo"
+
+#, python-brace-format
+msgid "Include in Fix all: {name}"
+msgstr "Incluir em Resolver tudo: {name}"
+
+msgid "They hold for every place. A * stands for any text."
+msgstr "Valem para todos os lugares. Um * representa qualquer texto."
+
+msgid "Locked before they are copied"
+msgstr "Trancados antes de serem copiados"
+
+msgid "Forever"
+msgstr "Para sempre"
+
+msgid "Do not keep"
+msgstr "Não guardar"
+
+msgid "Replaced files"
+msgstr "Arquivos substituídos"
+
+msgid "Keep replaced files"
+msgstr "Guardar arquivos substituídos"
+
+msgid "They wait in a folder of their own, never beside the current files."
+msgstr "Ficam em uma pasta própria, nunca ao lado dos arquivos atuais."
+
+msgid "Add the name of a file or folder"
+msgstr "Adicionar o nome de um arquivo ou pasta"
+
+msgid "Looks at everything, and changes nothing."
+msgstr "Olha tudo e não muda nada."
+
+msgid "Fix all"
+msgstr "Resolver tudo"
+
+msgid "Does what is safe to do, in one go. What only you can decide waits for you."
+msgstr "Faz de uma vez o que é seguro. O que só você pode decidir espera por você."
+
+msgid "Your password"
+msgstr "Sua senha"
+
+msgid "The system asks for it when something needs an administrator. This app never sees it."
+msgstr "O sistema pede a senha quando algo precisa de um administrador. Este app nunca a vê."
+
+msgid "At the end of each page: the exact commands, and the logs."
+msgstr "No fim de cada página: os comandos exatos e os registros."
+
+msgid "Welcome to Aedilis"
+msgstr "Boas-vindas ao Aedilis"
+
+msgid "It looks after your Linux PC: updates, backups, cleanup and more, in one place. Nothing runs before you click."
+msgstr "Ele cuida do seu PC Linux: atualizações, backups, limpeza e mais, em um só lugar. Nada é executado antes de você clicar."
+
+msgid "What do you want to use?"
+msgstr "O que você quer usar?"
+
+msgid "The rest is hidden, and not checked. You can change this at any time in the settings."
+msgstr "O resto fica oculto e não é verificado. Você pode mudar isso quando quiser nas configurações."
+
+msgid "Worth a look after that"
+msgstr "Vale a pena ver depois"
+
+msgid "Back up your files"
+msgstr "Faça backup dos seus arquivos"
+
+msgid "Choose a cloud, a USB drive or a server."
+msgstr "Escolha uma nuvem, uma unidade USB ou um servidor."
+
+msgid "Get a way back"
+msgstr "Tenha um caminho de volta"
+
+msgid "A snapshot before each update lets you undo it. Not every system can do this."
+msgstr "Um snapshot antes de cada atualização permite desfazê-la. Nem todo sistema consegue isso."
+
+msgid "Coming from another Linux system?"
+msgstr "Vem de outro sistema Linux?"
+
+msgid "Bring back your apps and files from its backup."
+msgstr "Traga de volta os aplicativos e arquivos do backup dele."
+
+msgid "Where to start"
+msgstr "Por onde começar"
+
+msgid "Check this PC first. That shows what needs you, and changes nothing."
+msgstr "Primeiro verifique este PC. Isso mostra o que precisa de você e não muda nada."
+
+msgid "Check this PC"
+msgstr "Verificar este PC"
+
+msgid "Next"
+msgstr "Avançar"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "More"
+msgstr "Mais"
+
+msgid "Overview"
+msgstr "Visão geral"
+
+msgid "Only look, and change nothing"
+msgstr "Só olhar, sem mudar nada"
+
+msgid "Stop what is running now"
+msgstr "Parar o que está em andamento"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#, python-brace-format
+msgid "Back to {name} (Esc)"
+msgstr "Voltar para {name} (Esc)"
+
+msgid "Make this PC like your last one"
+msgstr "Deixe este PC como o seu último"
+
+msgid "Your apps, repositories, files and look"
+msgstr "Seus apps, repositórios, arquivos e aparência"
+
+msgid "Start syncing"
+msgstr "Começar a sincronizar"
+
+msgid "Decide"
+msgstr "Decidir"
+
+msgid "Choose a password"
+msgstr "Escolher uma senha"
+
+msgid "Review old versions"
+msgstr "Revisar versões antigas"
+
+msgid "Aedilis is working"
+msgstr "O Aedilis está trabalhando"
+
+msgid "Aedilis was updated"
+msgstr "O Aedilis foi atualizado"
+
+#, python-brace-format
+msgid "You can unplug {name} now"
+msgstr "Já pode desconectar {name}"
+
+msgid "Still working"
+msgstr "Ainda trabalhando"
+
+msgid "Stop now and close? The next run continues where this one stopped."
+msgstr "Parar agora e fechar? A próxima execução continua de onde esta parou."
+
+msgid "Stop and close"
+msgstr "Parar e fechar"
+
+msgid "Changed. Check again"
+msgstr "Mudou. Verifique de novo"
+
+msgid "Continue in your browser"
+msgstr "Continue no navegador"
+
+msgid "Make an app password in your Nextcloud: Settings, then Security, then Devices and sessions. Your usual password does not work with two-factor login."
+msgstr "Crie uma senha de app no seu Nextcloud: Configurações, depois Segurança, depois Dispositivos e sessões. A sua senha normal não funciona com o login em duas etapas."
+
+msgid "Connect Nextcloud"
+msgstr "Conectar o Nextcloud"
+
+msgid "Folder or bucket in it. Empty: the top"
+msgstr "Pasta ou bucket nele. Vazio: o topo"
+
+msgid "The backup goes into this folder. Nothing else there is changed."
+msgstr "O backup vai para esta pasta. Nada mais lá é alterado."
+
+msgid "Use it"
+msgstr "Usar"
+
+msgid "Deleted on one PC"
+msgstr "Apagados em um PC"
+
+msgid "Remove everywhere"
+msgstr "Remover de todos"
+
+#, python-brace-format
+msgid "{n} app, {size}"
+msgid_plural "{n} apps, {size}"
+msgstr[0] "{n} aplicativo, {size}"
+msgstr[1] "{n} aplicativos, {size}"
+
+msgid "A snapshot is made first, so you can go back."
+msgstr "Antes é feito um snapshot, para você poder voltar."
+
+#, python-brace-format
+msgid "{n} item goes, {size}."
+msgid_plural "{n} items go, {size}."
+msgstr[0] "{n} item sai, {size}."
+msgstr[1] "{n} itens saem, {size}."
+
+msgid "To the trash"
+msgstr "Para a lixeira"
+
+#, python-brace-format
+msgid "Uninstall {n} app?"
+msgid_plural "Uninstall {n} apps?"
+msgstr[0] "Desinstalar {n} aplicativo?"
+msgstr[1] "Desinstalar {n} aplicativos?"
+
+msgid "Your own files stay."
+msgstr "Seus próprios arquivos ficam."
+
+#, python-brace-format
+msgid "Install {n} app?"
+msgid_plural "Install {n} apps?"
+msgstr[0] "Instalar {n} aplicativo?"
+msgstr[1] "Instalar {n} aplicativos?"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Tick the apps you want here."
+msgstr "Marque os aplicativos que quer aqui."
+
+msgid "Forget these apps?"
+msgstr "Esquecer estes aplicativos?"
+
+msgid "Only this list is cleared. Nothing is uninstalled."
+msgstr "Só esta lista é limpa. Nada é desinstalado."
+
+msgid "Tick the repositories you want here. Each one is cloned to where it was."
+msgstr "Marque os repositórios que você quer aqui. Cada um é clonado para onde estava."
+
+msgid "Clone"
+msgstr "Clonar"
+
+msgid "Only this list gets shorter. Nothing is deleted."
+msgstr "Só esta lista fica menor. Nada é apagado."
+
+#, python-brace-format
+msgid "{usual} is the name that ssh looks for by itself. A password protects the key if someone gets this PC. Leave it empty for none."
+msgstr "{usual} é o nome que o ssh procura sozinho. Uma senha protege a chave se alguém pegar este PC. Deixe vazio para nenhuma."
+
+msgid "Password, if you want one"
+msgstr "Senha, se quiser"
+
+msgid "Make key"
+msgstr "Criar chave"
+
+msgid "Paste the public half of a key. On the other PC, it is in the file that ends in .pub, or in Aedilis under Your keys. Whoever has that key can log in here."
+msgstr "Cole a metade pública de uma chave. No outro PC, ela está no arquivo que termina em .pub, ou no Aedilis em Suas chaves. Quem tiver essa chave pode entrar aqui."
+
+msgid "Public half"
+msgstr "Metade pública"
+
+msgid "Allow"
+msgstr "Liberar"
+
+msgid "Take this key off the list?"
+msgstr "Tirar esta chave da lista?"
+
+#, python-brace-format
+msgid "{name} can then no longer log in to this PC."
+msgstr "{name} não poderá mais entrar neste PC."
+
+msgid "Take off"
+msgstr "Tirar"
+
+#, python-brace-format
+msgid "Move {name} to the trash?"
+msgstr "Mover {name} para a lixeira?"
+
+msgid "Whatever only knows this key no longer lets you in. Make sure that another way in works first."
+msgstr "O que só conhece esta chave não deixa mais você entrar. Antes, confirme que outro jeito de entrar funciona."
+
+msgid "GitHub knows this key now."
+msgstr "O GitHub agora conhece esta chave."
+
+#, python-brace-format
+msgid "In a terminal, type: {command}"
+msgstr "Em um terminal, digite: {command}"
+
+msgid "Connect now"
+msgstr "Conectar agora"
+
+msgid "The key was not sent"
+msgstr "A chave não foi enviada"
+
+msgid "Computer, such as user@address"
+msgstr "Computador, como usuario@endereco"
+
+msgid "Your password there, used once"
+msgstr "Sua senha lá, usada uma vez"
+
+msgid "A short name for it, if you like"
+msgstr "Um nome curto para ele, se quiser"
+
+#, python-brace-format
+msgid "The other computer then lets this PC in without a password. It gets only the public half of {name}."
+msgstr "O outro computador passa a deixar este PC entrar sem senha. Ele recebe só a metade pública de {name}."
+
+msgid "Send"
+msgstr "Enviar"
+
+#, python-brace-format
+msgid "{name} says that it is another computer than before. That is normal after a new installation. If there was none, someone may be in between."
+msgstr "{name} diz que é outro computador, diferente do de antes. Isso é normal depois de uma nova instalação. Se não houve nenhuma, pode haver alguém no meio."
+
+#, python-brace-format
+msgid "This PC connects to {name} for the first time. If you can, compare this with what the other computer says about itself. If it is different, someone may be in between."
+msgstr "Este PC se conecta a {name} pela primeira vez. Se puder, compare isto com o que o outro computador diz sobre si. Se for diferente, pode haver alguém no meio."
+
+msgid "Is this the right computer?"
+msgstr "Este é o computador certo?"
+
+msgid "Yes, connect"
+msgstr "Sim, conectar"
+
+msgid "A new name works in the terminal at once, and the old one keeps working."
+msgstr "O novo nome já funciona no terminal, e o antigo continua funcionando."
+
+msgid "The name is yours to choose. Then send it a key, and it lets this PC in without a password."
+msgstr "Você escolhe o nome. Depois, envie uma chave, e ele deixa este PC entrar sem senha."
+
+msgid "Save"
+msgstr "Salvar"
+
+#, python-brace-format
+msgid "Take {name} off this list?"
+msgstr "Tirar {name} desta lista?"
+
+msgid "Its name no longer works in a terminal. Your keys stay, here and there."
+msgstr "O nome dele deixa de funcionar no terminal. Suas chaves ficam, aqui e lá."
+
+#, python-brace-format
+msgid "This runs the installer from {site}. It goes into your home folder. The first time, you log in with an account that {name} accepts."
+msgstr "Isto executa o instalador de {site}. Ele fica na sua pasta pessoal. Na primeira vez, você entra com uma conta que {name} aceite."
+
+#, python-brace-format
+msgid "Install {name}?"
+msgstr "Instalar {name}?"
+
+#, python-brace-format
+msgid "{size} into {folder}. You can stop, and continue later."
+msgstr "{size} em {folder}. Você pode parar, e continuar depois."
+
+#, python-brace-format
+msgid "Download {name}?"
+msgstr "Baixar {name}?"
+
+msgid "It installs them by itself, also when this PC goes off or you press Stop. Programs on it can stop for a moment."
+msgstr "Ele as instala sozinho, mesmo se este PC desligar ou se você clicar em Parar. Os programas nele podem parar por um momento."
+
+#, python-brace-format
+msgid "Update {name}?"
+msgstr "Atualizar {name}?"
+
+msgid "Everything on it stops until it is back, which usually takes a few minutes."
+msgstr "Tudo nele para até ele voltar, o que costuma levar alguns minutos."
+
+#, python-brace-format
+msgid "Restart {name}?"
+msgstr "Reiniciar {name}?"
+
+msgid "Restart now?"
+msgstr "Reiniciar agora?"
+
+msgid "Save your work first. Until the restart, changes to the system would be lost."
+msgstr "Salve seu trabalho antes. Até reiniciar, mudanças no sistema se perderiam."
+
+msgid "Save your work first."
+msgstr "Salve o seu trabalho antes."
+
+msgid "Delete this for good?"
+msgstr "Apagar isto de vez?"
+
+msgid "Delete"
+msgstr "Apagar"
+
+msgid "Nothing is ticked for you."
+msgstr "Nada vem marcado."
+
+msgid "Remove these packages?"
+msgstr "Remover estes pacotes?"
+
+msgid "They came with other packages that are gone."
+msgstr "Vieram com outros pacotes que já saíram."
+
+msgid "Remove old system logs?"
+msgstr "Remover registros antigos do sistema?"
+
+#~ msgid "Installing Claude Code"
+#~ msgstr "Instalando o Claude Code"
+
+#, python-brace-format
+#~ msgid "The installer of Claude Code could not be downloaded: {reason}"
+#~ msgstr "Não foi possível baixar o instalador do Claude Code: {reason}"
+
+#, python-brace-format
+#~ msgid "Claude Code was not installed. {reason}"
+#~ msgstr "O Claude Code não foi instalado. {reason}"
+
+#~ msgid "No terminal was found. Open one yourself, and type: claude"
+#~ msgstr "Nenhum terminal foi encontrado. Abra um você mesmo e digite: claude"
+
+#~ msgid "Install Claude Code"
+#~ msgstr "Instalar o Claude Code"
+
+#~ msgid "With the installer of Anthropic. Needs an account of theirs."
+#~ msgstr "Com o instalador da Anthropic. Precisa de uma conta de lá."
+
+#~ msgid "Your instructions, skills and settings"
+#~ msgstr "Suas instruções, skills e configurações"
+
+#~ msgid "If you use it"
+#~ msgstr "Se você usa"
+
+#~ msgid "Let Claude do it"
+#~ msgstr "Deixar o Claude fazer"
+
+#~ msgid "Opens Claude Code in a terminal. It goes through this list with you, and sets up what else you ask for. It works through Aedilis, and shows each list first. Needs an account at Anthropic."
+#~ msgstr "Abre o Claude Code em um terminal. Ele percorre esta lista com você e configura o que mais você pedir. Ele trabalha pelo Aedilis e mostra cada lista antes. Precisa de uma conta na Anthropic."
+
+#~ msgid "Start"
+#~ msgstr "Iniciar"
+
+#~ msgid "Install Claude Code?"
+#~ msgstr "Instalar o Claude Code?"
+
+#~ msgid "This runs the installer of Anthropic, from claude.ai. It goes into your home folder."
+#~ msgstr "Isto executa o instalador da Anthropic, de claude.ai. Ele fica na sua pasta pessoal."
+
+#~ msgid "Going back changes programs and system settings. Your own files stay as they are now."
+#~ msgstr "Voltar muda programas e configurações do sistema. Seus próprios arquivos ficam como estão agora."
+
+#~ msgid "Another computer of yours that runs Linux, which you reach with SSH and a key. The app has to be installed only here."
+#~ msgstr "Outro computador seu com Linux, que você acessa com SSH e uma chave. O aplicativo só precisa estar instalado aqui."
+
+#~ msgid "What this PC does not have yet"
+#~ msgstr "O que este PC ainda não tem"
+
+#~ msgid "log in to Google Drive (for a person)"
+#~ msgstr "entrar no Google Drive (para uma pessoa)"
+
+#~ msgid "They go to the Drive trash."
+#~ msgstr "Elas vão para a lixeira do Drive."
+
+#~ msgid "Google Drive is connected."
+#~ msgstr "O Google Drive está conectado."
+
+#~ msgid "The Google login has expired. Connect Google Drive again."
+#~ msgstr "O login do Google expirou. Conecte o Google Drive de novo."
+
+#~ msgid "Google asks for your own client ID. The window helps you with it: open Backup, then Google Drive, and choose Connect."
+#~ msgstr "O Google pede um ID de cliente próprio. A janela ajuda com isso: abra Backup, depois Google Drive, e escolha Conectar."
+
+#, python-brace-format
+#~ msgid "Google Drive was not connected. {reason}"
+#~ msgstr "O Google Drive não foi conectado. {reason}"
+
+#~ msgid "Sync this PC with Google Drive first."
+#~ msgstr "Primeiro sincronize este PC com o Google Drive."
+
+#~ msgid "The app only sees files it uploaded itself."
+#~ msgstr "O app só vê os arquivos que ele mesmo enviou."
+
+#~ msgid "This drive cannot hold them"
+#~ msgstr "Este disco não consegue guardá-los"
+
+#~ msgid "Pick it in this tab."
+#~ msgstr "Escolha-o nesta aba."
+
+#~ msgid "Another name differs only in capital letters, and this drive cannot hold both"
+#~ msgstr "Outro nome só difere nas maiúsculas, e este disco não consegue guardar os dois"
+
+#~ msgid "Type its name in this tab."
+#~ msgstr "Digite o nome dele nesta aba."
+
+#~ msgid "Plug in the drive with your backup, or connect Google Drive"
+#~ msgstr "Conecte a unidade com o seu backup, ou o Google Drive"
+
+#~ msgid "Connect your Google account"
+#~ msgstr "Conecte a sua conta do Google"
+
+#~ msgid "The login opens in your browser. The app only sees files it uploaded itself, and nothing else in your account."
+#~ msgstr "O login abre no seu navegador. O aplicativo só vê os arquivos que ele mesmo enviou, e nada mais na sua conta."
+
+#~ msgid "Another account starts with an empty backup. What is in this one stays there. The app only sees files it uploaded itself."
+#~ msgstr "Outra conta começa com um backup vazio. O que está nesta continua lá. O app só vê os arquivos que ele mesmo enviou."
+
+#~ msgid "Change account"
+#~ msgstr "Trocar de conta"
+
+#~ msgid "Looks at the firewall, the encryption and who can connect to this PC, and keeps your SSH keys in one place. It changes nothing by itself."
+#~ msgstr "Verifica o firewall, a criptografia e quem pode se conectar a este PC, e reúne suas chaves SSH em um só lugar. Não muda nada por conta própria."
+
+#~ msgid "From your last PC"
+#~ msgstr "Do seu último PC"
+
+#, python-brace-format
+#~ msgid "Connected as {name}"
+#~ msgstr "Conectado como {name}"
+
+#~ msgid "Tick something first."
+#~ msgstr "Marque algo primeiro."
+
+#~ msgid "These are never part of Run all."
+#~ msgstr "Nunca fazem parte de Executar tudo."
+
+#~ msgid "Google Drive"
+#~ msgstr "Google Drive"
+
+#~ msgid "Google asks for your own client ID. Follow rclone.org/drive/#making-your-own-client-id, save it with the command rclone config, and connect again."
+#~ msgstr "O Google pede um ID de cliente próprio. Siga rclone.org/drive/#making-your-own-client-id, salve-o com o comando rclone config e conecte de novo."
+
+#~ msgid "Names of the pages"
+#~ msgstr "Nomes das páginas"
+
+#~ msgid "Call them as you like. Leave one empty for its usual name."
+#~ msgstr "Chame-as como quiser. Deixe um vazio para usar o nome de sempre."
+
+#~ msgid "Writing it to a USB stick erases everything on that stick. Unplug your backup drive first, so it cannot be chosen by mistake."
+#~ msgstr "Gravar em um pendrive apaga tudo o que está nele. Desconecte antes o seu drive de backup, para que ele não seja escolhido por engano."
+
+#~ msgid "Write with Disks"
+#~ msgstr "Gravar com o Discos"
+
+#, python-brace-format
+#~ msgid "Write with {app}"
+#~ msgstr "Gravar com o {app}"
+
+#~ msgid "Press Run all to look after this PC, or Check to only look."
+#~ msgstr "Clique em Executar tudo para cuidar deste PC, ou em Verificar para só olhar."
+
+#~ msgid "Your PC is updated and backed up."
+#~ msgstr "Seu PC está atualizado e com backup."
+
+#, python-brace-format
+#~ msgid "{n} thing to do"
+#~ msgid_plural "{n} things to do"
+#~ msgstr[0] "{n} coisa a fazer"
+#~ msgstr[1] "{n} coisas a fazer"
+
+#~ msgid "One click takes care of what can be done safely."
+#~ msgstr "Um clique resolve o que pode ser feito com segurança."
+
+#~ msgid "Run all"
+#~ msgstr "Executar tudo"
+
+#~ msgid "Include in Run all"
+#~ msgstr "Incluir em Executar tudo"
+
+#~ msgid "Drive"
+#~ msgstr "Disco"
+
+#~ msgid "Another computer of yours that runs Linux, which you reach with SSH and a key. Your files go to its home folder. The app has to be installed only here."
+#~ msgstr "Outro computador seu com Linux, que você acessa por SSH com uma chave. Seus arquivos vão para a pasta pessoal dele. O app só precisa estar instalado aqui."
+
+#~ msgid "They hold for every backup. A * stands for any text."
+#~ msgstr "Valem para todos os backups. Um * vale por qualquer texto."
+
+#, python-brace-format
+#~ msgid "Not enough for the next backup, which needs {size}. Take something off the list below, or make room."
+#~ msgstr "Não é suficiente para o próximo backup, que precisa de {size}. Tire algo da lista abaixo ou libere espaço."
+
+#~ msgid "Folders to back up"
+#~ msgstr "Pastas do backup"
+
+#~ msgid "All backups use the same list. Taking a folder off it keeps its files in the backup."
+#~ msgstr "Todos os backups usam a mesma lista. Tirar uma pasta dela mantém os arquivos no backup."
+
+#~ msgid "Secret files"
+#~ msgstr "Arquivos secretos"
+
+#~ msgid "Back to Overview (Esc)"
+#~ msgstr "Voltar à visão geral (Esc)"
+
+#~ msgid "No task is part of Run all. Turn one on inside its tab."
+#~ msgstr "Nenhuma tarefa faz parte de Executar tudo. Ative uma na aba dela."
+
+#~ msgid "Home server"
+#~ msgstr "Servidor de casa"
+
+#~ msgid "They hold for both backups. A * stands for any text."
+#~ msgstr "Valem para os dois backups. Um * representa qualquer texto."
+
+#~ msgid "Google Drive and the external drive use the same list. Taking a folder off it keeps its files in the backup."
+#~ msgstr "O Google Drive e o disco externo usam a mesma lista. Tirar uma pasta dela mantém os arquivos no backup."
+
+#~ msgid "Nothing on it is erased. The app only uses its own folders: pc-backup, pc-backup-versions and aedilis."
+#~ msgstr "Nada nele é apagado. O app só usa as próprias pastas: pc-backup, pc-backup-versions e aedilis."
+
+#, python-brace-format
+#~ msgid "{free} free of {total} before this backup"
+#~ msgstr "{free} livres de {total} antes deste backup"
+
+#, python-brace-format
+#~ msgid "The next backup needs {size}."
+#~ msgstr "O próximo backup precisa de {size}."
+
+#, python-brace-format
+#~ msgid "Then {size} are free."
+#~ msgstr "Depois ficam {size} livres."
+
+#~ msgid "Take something off the list below, or make room."
+#~ msgstr "Tire algo da lista abaixo ou libere espaço."
+
+#~ msgid "Deleted, renamed, or now locked or skipped on this PC."
+#~ msgstr "Apagados, renomeados, ou agora trancados ou ignorados neste PC."
+
+#~ msgid "Choose check or run."
+#~ msgstr "Escolha check ou run."
+
+#~ msgid "Waiting for your backup key"
+#~ msgstr "Esperando sua chave de backup"
+
+#~ msgid "Secret files are locked before they are copied. Save the key first."
+#~ msgstr "Arquivos secretos são trancados antes da cópia. Guarde a chave primeiro."
+
+#~ msgid "Save your backup key"
+#~ msgstr "Guarde sua chave de backup"
+
+#~ msgid "This is not a valid key."
+#~ msgstr "Esta não é uma chave válida."
+
+#~ msgid "A backup key already exists."
+#~ msgstr "Já existe uma chave de backup."
+
+#~ msgid "A different backup key already exists on this PC."
+#~ msgstr "Já existe outra chave de backup neste PC."
+
+#~ msgid "Backup key"
+#~ msgstr "Chave de backup"
+
+#~ msgid "Key saved. Secret files are now part of the backup."
+#~ msgstr "Chave guardada. Os arquivos secretos agora fazem parte do backup."
+
+#~ msgid "This key opens your secret files. Keep a copy outside this PC, such as in a password manager or on paper. If every copy is lost, nobody can open those files."
+#~ msgstr "Esta chave abre seus arquivos secretos. Guarde uma cópia fora deste PC, como em um gerenciador de senhas ou em papel. Se todas as cópias se perderem, ninguém poderá abrir esses arquivos."
+
+#~ msgid "Now open the copy you saved, and paste the key from there. This proves the copy is good."
+#~ msgstr "Agora abra a cópia que você guardou e cole a chave a partir dela. Isso prova que a cópia está boa."
+
+#~ msgid "This is not the same key. Copy it again from the place where you saved it."
+#~ msgstr "Esta não é a mesma chave. Copie de novo do lugar onde você a guardou."
+
+#~ msgid "I have a good copy"
+#~ msgstr "Tenho uma cópia boa"
+
+#~ msgid "The key is missing on this PC. Paste it from the copy you saved."
+#~ msgstr "A chave não está neste PC. Cole-a a partir da cópia que você guardou."
+
+#~ msgid "Files with passwords and database copies are locked before they go to Google Drive. This needs a key that only you have."
+#~ msgstr "Arquivos com senhas e cópias de bancos de dados são trancados antes de ir para o Google Drive. Para isso é preciso uma chave que só você tem."
+
+#~ msgid "Create key"
+#~ msgstr "Criar chave"
+
+#~ msgid "Already have one from another PC? Paste it here."
+#~ msgstr "Já tem uma de outro PC? Cole aqui."
+
+#~ msgid "Use this key"
+#~ msgstr "Usar esta chave"
+
+#~ msgid "Show"
+#~ msgstr "Mostrar"
+
+#~ msgid "Save the key"
+#~ msgstr "Guardar a chave"
+
+#, python-brace-format
+#~ msgid "{name} was installed by hand. This goes to the trash: {paths}"
+#~ msgstr "{name} foi instalado manualmente. Isto vai para a lixeira: {paths}"
+
+#~ msgid "Connect again"
+#~ msgstr "Conectar de novo"
+
+#, python-brace-format
+#~ msgid "{n} package goes, {size}."
+#~ msgid_plural "{n} packages go, {size}."
+#~ msgstr[0] "Sai {n} pacote, {size}."
+#~ msgstr[1] "Saem {n} pacotes, {size}."

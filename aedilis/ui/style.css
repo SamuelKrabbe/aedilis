@@ -1,0 +1,38 @@
+.hero { background: linear-gradient(120deg, #2b63b8, #23788f 55%, #1f7d68); color: white; border-radius: 24px; padding: 28px 32px; }
+.hero .title-1 { font-weight: 800; }
+.hero button.run { background: white; color: #1f5f86; font-weight: 700; padding: 12px 28px; transition: all 200ms ease; }
+.hero button.run:hover { background: #e9f6f4; }
+.hero button.run:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.hero button.run:disabled { background: alpha(white, .25); color: white; opacity: 1; filter: none; }
+
+.wheel { color: @tone1; }
+.section { font-size: .85em; font-weight: 700; opacity: .65; margin: 14px 12px 4px; }
+
+.navigation-sidebar row { transition: background-color 180ms ease; }
+.navigation-sidebar row:selected { background-color: color-mix(in srgb, var(--accent-bg-color) 32%, transparent); font-weight: 700; }
+.navigation-sidebar row:selected image { color: @tone1; }
+
+.settle { animation: settle 260ms cubic-bezier(.2, 0, 0, 1); }
+.entering .hero { animation: rise 420ms cubic-bezier(.2, 0, 0, 1); }
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes settle { from { transform: translateY(10px); } to { transform: none; } }
+
+.chip { border-radius: 14px; padding: 11px; min-width: 22px; min-height: 22px; }
+.chip.blue { background: alpha(#3d7fe0, .18); color: @tone0; }
+.chip.teal { background: alpha(#2496a6, .20); color: @tone1; }
+.chip.green { background: alpha(#2f9e76, .20); color: @tone2; }
+
+.usage trough, .usage progress { min-height: 8px; }
+.usage trough { border-radius: 0 4px 4px 0; background: alpha(currentColor, .10); }
+.usage progress { border-radius: 0 4px 4px 0; background: @tone1; }
+.coming progress { background: alpha(@tone1, .4); }
+.coming.short progress { background: alpha(@tone5, .6); }
+.coming + .usage trough { background: none; }
+.choice { border-radius: 20px; padding: 10px 10px 10px 20px; }
+
+
+.status { border-radius: 20px; padding: 18px 20px; }
+.mark-ok { color: @tone4; }
+.mark-todo { color: @tone1; }
+.mark-warn { color: @tone5; }
+.mark-fail { color: @tone6; }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="256" height="256" viewBox="0 0 256 256">
+  <title>Aedilis</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fa8"/><stop offset="1" stop-color="#123f7c"/></linearGradient>
+  </defs>
+  <rect id="background" x="12" y="12" width="232" height="232" rx="54" fill="url(#tile)"/>
+  <g id="laurel-right" inkscape:label="Laurel right">
+    <path fill="none" stroke="#4cc3bd" stroke-width="3.500" stroke-linecap="round" d="M137.0 217.6A90 90 0 0 0 183.3 57.0"/>
+    <path fill="#4cc3bd" transform="translate(156.0 212.5) rotate(-53.3) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(156.6 214.4) rotate(9.7) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(184.0 197.2) rotate(-74.0) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(185.2 198.8) rotate(-11.0) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(204.8 173.1) rotate(-94.6) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(206.5 174.1) rotate(-31.6) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(215.7 143.1) rotate(-115.2) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(217.7 143.5) rotate(-52.2) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(215.4 111.3) rotate(-135.8) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(217.4 110.9) rotate(-72.8) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(203.9 81.5) rotate(-156.5) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(205.6 80.5) rotate(-93.5) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(182.7 57.8) rotate(-177.1) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(183.9 56.2) rotate(-114.1) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+  </g>
+  <g id="laurel-left" inkscape:label="Laurel left">
+    <path fill="none" stroke="#4cc3bd" stroke-width="3.500" stroke-linecap="round" d="M119.0 217.6A90 90 0 0 1 72.7 57.0"/>
+    <path fill="#4cc3bd" transform="translate(100.0 212.5) rotate(233.3) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(99.4 214.4) rotate(170.3) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(72.0 197.2) rotate(254.0) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(70.8 198.8) rotate(191.0) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(51.2 173.1) rotate(274.6) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(49.5 174.1) rotate(211.6) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(40.3 143.1) rotate(295.2) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(38.3 143.5) rotate(232.2) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(40.6 111.3) rotate(315.8) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(38.6 110.9) rotate(252.8) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(52.1 81.5) rotate(336.5) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(50.4 80.5) rotate(273.5) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#4cc3bd" transform="translate(73.3 57.8) rotate(357.1) scale(0.8)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+    <path fill="#8be8ca" transform="translate(72.1 56.2) rotate(294.1) scale(1.0)" d="M0 0C6 -9 22 -10 32 0C22 10 6 9 0 0Z"/>
+  </g>
+  <path id="letter-AE" fill="#ffffff" fill-rule="evenodd" transform="translate(67.0 81.42857142857142) scale(0.6224489795918368)" d="M78 0H188L190 40H180Q176 16 158 16H128V60H142Q154 60 156 48H165V88H156Q154 76 142 76H128V124H160Q178 124 184 98H195L190 140H84V130Q98 128 98 116V98H58L50 116Q46 128 60 130V140H4V130Q16 128 22 116L70 14Q72 10 66 9V0ZM98 14L65 84H98Z"/>
+</svg>
