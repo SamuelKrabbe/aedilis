@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOOLS = ("bash", "sh", "env", "dirname", "readlink", "mkdir", "ln", "cp", "rm", "cat")
+TOOLS = ("bash", "sh", "env", "dirname", "readlink", "mkdir", "ln", "cp", "rm", "cat", "touch")
 
 
 class InstallTests(unittest.TestCase):
@@ -44,6 +44,15 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(self.install().returncode, 0, "a second time must work")
         self.assertEqual(self.install("--remove").returncode, 0)
         self.assertEqual([p for p in self.home.rglob("*") if not p.is_dir()], [])
+
+    def test_the_desktop_notices_a_new_icon(self):
+        self.fake("git", "rclone", "age", "udisksctl", "python3")
+        self.install()
+        theme = self.home / ".local/share/icons/hicolor"
+        for argv in ((), ("--remove",)):
+            os.utime(theme, (1, 1))
+            self.assertEqual(self.install(*argv).returncode, 0)
+            self.assertGreater(theme.stat().st_mtime, 1)
 
     def test_missing_packages_are_named_per_distro(self):
         self.fake("git", "python3", "rclone", "udisksctl")

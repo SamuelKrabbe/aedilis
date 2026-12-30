@@ -10,6 +10,8 @@ entry="$data/applications/$id.desktop"
 icon="$data/icons/hicolor/scalable/apps/$id.svg"
 
 refresh() {
+    # Desktops keep icons in memory, and load them again when the time of this folder changes.
+    if [[ -d "$data/icons/hicolor" ]]; then touch "$data/icons/hicolor"; fi
     if command -v update-desktop-database >/dev/null; then update-desktop-database -q "$data/applications" || echo "The app menu may need a new login to refresh."; fi
 }
 
