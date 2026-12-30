@@ -23,6 +23,8 @@ The short version is in the [README](../README.md).
 
 Every page says at its top what it is for. It can have a name of your own or be hidden, in Settings or with `aedilis settings names.server "My attic"` and `show.server false`. A name stays the same in every language.
 
+Check is beside the main button of each page, or press `F5`. It looks at that page only, and on the overview at everything.
+
 Settings are at the bottom of the sidebar, or press `Ctrl+,`. They hold the theme, the language, how the window opens (usual size, maximized or full screen; `F11` switches at any time), what tells you that work is done, and the rules of the backup. A soft sound ends work that took longer than 10 seconds. Choose from five, or turn it off. The command line has the same: `aedilis settings window fullscreen`, `aedilis settings sound ""`.
 
 **Accessibility:** everything works with the keyboard. Every sign has its own shape and a name for screen readers, so nothing depends on colours alone. The app follows the text size, high contrast and reduced motion of the system, and a sound never says something that is not on the screen too.

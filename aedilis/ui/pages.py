@@ -12,7 +12,7 @@ from ..core.model import Item
 from ..core.purpose import purposes
 from ..core.seen import age
 from . import dialogs
-from .widgets import Wheel, box, button, chip, clamp, esc, label, mark, say
+from .widgets import Wheel, beside, box, button, chip, clamp, esc, label, mark, say
 
 FEW = 5  # Rows of a long list that show at first.
 URGENT = ("fail", "warn", "todo", "info", "ok")
@@ -54,7 +54,8 @@ class Page(Gtk.Box):
         self.head, self.note = label("", "title-2"), label("", "dim-label")
         self.wheel, self.chip = Wheel(visible=False), chip(icon, colour)
         self.action = button("", pressed, "pill", "suggested-action")
-        self.top = box(False, 16, self.chip, box(True, 2, self.head, self.note, hexpand=True, valign=Gtk.Align.CENTER), self.wheel, self.action, css_classes=["card", "status"])
+        self.look, both = beside(window, self.action)
+        self.top = box(False, 16, self.chip, box(True, 2, self.head, self.note, hexpand=True, valign=Gtk.Align.CENTER), self.wheel, both, css_classes=["card", "status"])
         self.tools = box(False, 12, visible=False)
         self.append(clamp(box(True, 14, self.top, self.tools, margin_top=12, margin_bottom=10, margin_start=20, margin_end=20)))
         self.body = box(True, 22, margin_top=12, margin_bottom=28, margin_start=20, margin_end=20)
@@ -71,7 +72,7 @@ class Page(Gtk.Box):
         self.action.set_visible(bool(step))
         if step:
             self.action.set_label(step[0])
-        for part in (self.action, self.body, self.tools):
+        for part in (self.look, self.action, self.body, self.tools):
             part.set_sensitive(not window.busy)
 
     def arrived(self):

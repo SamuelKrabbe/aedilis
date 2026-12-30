@@ -21,7 +21,7 @@ def almost_full(name, total, free):
 
 class HealthTask(Task):
     id = "health"
-    icon = "power-profile-performance-symbolic"
+    icon = "aedilis-health-symbolic"
     colour = "green"
     in_run_all = False
 

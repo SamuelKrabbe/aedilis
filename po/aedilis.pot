@@ -3392,13 +3392,13 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Only look, and change nothing"
+msgstr ""
+
 msgid "More"
 msgstr ""
 
 msgid "Overview"
-msgstr ""
-
-msgid "Only look, and change nothing"
 msgstr ""
 
 msgid "Stop what is running now"

@@ -3,7 +3,7 @@ from gi.repository import Adw, Gtk
 
 from ..core.i18n import _, ngettext
 from ..core.model import Status
-from .widgets import MARGINS, StateMark, Wheel, arrow, box, button, clamp, esc, label
+from .widgets import MARGINS, StateMark, Wheel, arrow, beside, box, button, clamp, esc, label
 
 # What is worst comes first. The order of the sidebar decides between two of a kind.
 URGENT = (Status.FAILED, Status.NEEDS_YOU, Status.TODO)
@@ -15,7 +15,8 @@ class Overview(Gtk.Box):
         self.window, self.rows, self.drawn = window, {}, None
         self.head, self.sub = label("", "title-1"), label("", "body")
         self.run = button("", self._pressed, "run", "pill", halign=Gtk.Align.START)
-        self.hero = box(False, 20, box(True, 6, self.head, self.sub, hexpand=True, valign=Gtk.Align.CENTER), self.run, css_classes=["hero"])
+        self.look, both = beside(window, self.run, "look")
+        self.hero = box(False, 20, box(True, 6, self.head, self.sub, hexpand=True, valign=Gtk.Align.CENTER), both, css_classes=["hero"])
         self.lists = box(True, 22)
         self.append(clamp(box(True, 24, self.hero, self.lists, **MARGINS)))
 
@@ -94,6 +95,7 @@ class Overview(Gtk.Box):
             sub = _("{task}. You can keep using your PC.").format(task=name) if name else _("You can keep using your PC.")
         self.head.set_label(head)
         self.sub.set_label(sub)
+        self.look.set_visible(not window.busy)
         self.run.set_label(text)
         self.run.set_visible(bool(text))
         self.run.set_sensitive(not window.stopping)

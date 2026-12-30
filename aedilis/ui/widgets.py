@@ -45,6 +45,14 @@ def button(text, action, *css, **properties):
     return result
 
 
+def beside(window, action, *css):
+    """(Check, Check with the main button of the page). In a narrow window they go below each other when they have to."""
+    look, both = button(_("Check"), window.check, "pill", *css, tooltip_text=_("Only look, and change nothing") + " (F5)"), Adw.WrapBox(child_spacing=10, line_spacing=10, valign=Gtk.Align.CENTER)
+    both.append(look)
+    both.append(action)
+    return look, both
+
+
 def clamp(child):
     # Lists stop before the edge of a wide window, because long rows are hard to read.
     return Adw.Clamp(child=child, maximum_size=1200, tightening_threshold=900)

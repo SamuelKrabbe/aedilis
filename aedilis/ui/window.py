@@ -124,7 +124,7 @@ class Window(Adw.ApplicationWindow):
 
         side = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
         side.add_top_bar(Adw.HeaderBar())
-        # Last in the list of places and always in sight, where most apps have it. The top bar is for what a page does.
+        # Last in the list of places and always in sight, where most apps have it.
         self.options = Gtk.Button(child=dialogs.box(False, 12, sign("emblem-system-symbolic"), Gtk.Label(label=_("Settings"))), css_classes=["flat", "side-button"], tooltip_text="Ctrl+,")
         self.options.connect("clicked", lambda _button: self.show_settings())
         side.add_bottom_bar(self.options)
@@ -135,15 +135,7 @@ class Window(Adw.ApplicationWindow):
         self.back = Gtk.Button(child=self.back_face, visible=False)
         self.back.connect("clicked", self.go_back)
         bar.pack_start(self.back)
-        words, short = Gtk.Label(label=_("Check")), Gtk.Image(icon_name="view-refresh-symbolic", visible=False)
-        face = Gtk.Box()
-        face.append(words)
-        face.append(short)
-        self.look = Gtk.Button(child=face, tooltip_text=_("Only look, and change nothing"))
-        say(self.look, _("Check"))
-        self.look.connect("clicked", lambda _button: self.check())
-        bar.pack_end(self.look)
-        # In the place of Check while something runs, so it is in reach on every page.
+        # In the top bar while something runs, so it is in reach on every page.
         self.halt = dialogs.button(_("Stop"), self.stop, visible=False, tooltip_text=_("Stop what is running now"))
         bar.pack_end(self.halt)
 
@@ -162,9 +154,6 @@ class Window(Adw.ApplicationWindow):
         narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
         narrow.add_setter(self.split, "collapsed", True)
         narrow.add_setter(self.overview.hero, "orientation", Gtk.Orientation.VERTICAL)
-        # The word does not fit beside three window buttons on a 360 px screen in every language.
-        narrow.add_setter(words, "visible", False)
-        narrow.add_setter(short, "visible", True)
         narrow.add_setter(untick, "visible", False)
         for task_page in (self.hub, *self.pages.values()):
             narrow.add_setter(task_page.top, "orientation", Gtk.Orientation.VERTICAL)
@@ -240,7 +229,7 @@ class Window(Adw.ApplicationWindow):
         keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.MANAGED)
         for key in ("Escape", "<Alt>Left"):
             keys.add_shortcut(Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string(key), Gtk.CallbackAction.new(self.go_back)))
-        for key, action in (("<Control>comma", self._settings_key), ("F11", self._fullscreen_key)):
+        for key, action in (("<Control>comma", self._settings_key), ("F5", self._check_key), ("F11", self._fullscreen_key)):
             keys.add_shortcut(Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string(key), Gtk.CallbackAction.new(action)))
         self.add_controller(keys)
         mouse = Gtk.GestureClick(button=8, propagation_phase=Gtk.PropagationPhase.CAPTURE)
@@ -250,6 +239,11 @@ class Window(Adw.ApplicationWindow):
     def _settings_key(self, *_args):
         if not self.busy and not self.get_visible_dialog():
             self.show_settings()
+        return True
+
+    def _check_key(self, *_args):
+        if not self.busy and not self.get_visible_dialog():
+            self.check()
         return True
 
     def _fullscreen_key(self, *_args):
@@ -331,7 +325,6 @@ class Window(Adw.ApplicationWindow):
             self.marks[name].set_visible(self.marks[name].wanted and not work)
             self._turn(name, work)
         self.show_choice()
-        self.look.set_visible(not self.busy)
         self.halt.set_visible(self.busy)
         self.halt.set_sensitive(not self.stopping)
         self.options.set_sensitive(not self.busy)
@@ -402,7 +395,7 @@ class Window(Adw.ApplicationWindow):
                 return None if report.status == Status.GOOD else (_("Set up"), lambda: self.go("setup"))
             if any(step["parts"] for step in report.extra.get("steps", [])):
                 return _("Set up"), self.set_up
-            return None if report.status == Status.GOOD else (task.button(), lambda: self.start("check", ["setup"]))
+            return None
         if task.id in BACKUPS:
             if not on_show(self.settings, task.id):
                 return None

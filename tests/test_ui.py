@@ -275,7 +275,7 @@ class WindowTest(WindowCase):
         self.wait(lambda: window.stack.get_visible_child_name() == "setup")
         task, page = window.runner.tasks["setup"], window.pages["setup"]
         with mock.patch.object(task, "check", side_effect=lambda _ctx: example()["setup"]), mock.patch.object(task, "do") as do:
-            page.action.emit("clicked")
+            page.look.emit("clicked")
             self.wait(lambda: not window.busy)
             self.assertEqual(page.chosen_parts(), {"github": ["connect"], "apps": ["system:gimp", "flatpak-user:org.x.Y"], "files": ["Documents"]})
             for step in ("github", "files"):
@@ -709,11 +709,31 @@ class WindowTest(WindowCase):
             window.go("health")
             window.start("check", ["updates"])
             self.wait(started.is_set)
-            self.assertEqual((window.halt.get_visible(), window.look.get_visible()), (True, False))
+            looks = window.overview.look.get_visible, window.pages["health"].look.get_sensitive
+            self.assertEqual((window.halt.get_visible(), *(look() for look in looks)), (True, False, False))
+            window._check_key()  # Nothing starts twice.
             window.halt.emit("clicked")
             self.assertFalse(window.halt.get_sensitive())
             self.wait(lambda: not window.busy)
-        self.assertEqual((window.halt.get_visible(), window.look.get_visible()), (False, True))
+        self.assertEqual((window.halt.get_visible(), *(look() for look in looks)), (False, True, True))
+
+    def test_check_beside_the_main_button(self):
+        window = self.open(example())
+        window.set_default_size(1080, 760)
+        for name in ("overview", "health", "backups", "disk"):
+            window.go(name)
+            self.wait(lambda name=name: window.stack.get_visible_child_name() == name and not window.leaving)
+            page = {"overview": window.overview, "backups": window.hub}.get(name) or window.pages[name]
+            for press in (lambda page=page: page.look.emit("clicked"), window._check_key):
+                with mock.patch.object(window, "start") as start:
+                    press()
+                kind, tasks = start.call_args.args
+                self.assertEqual(kind, "check")
+                self.assertTrue({"health": tasks == ["health"], "disk": tasks == ["disk"], "backups": set(tasks) <= {"backup", "disk", "server"}}.get(name, len(tasks) > 5), name)
+        window.show_settings()
+        with mock.patch.object(window, "start") as start:
+            window._check_key()
+        self.assertFalse(start.called, "not behind a dialog")
 
     def test_choose_a_drive(self):
         window = self.open()
@@ -1061,7 +1081,7 @@ class WindowTest(WindowCase):
             self.assertEqual(names(), ["Pop!_OS", "CachyOS", "Bazzite"], "the filter stays")
             self.press(rows["Bazzite"], "Download")
             self.wait(lambda: not window.busy)
-        self.assertEqual(window.look.get_visible(), True)
+        self.assertEqual(page.look.get_sensitive(), True)
         self.assertEqual(task.found.keys(), {"cachyos"})
 
     def test_an_iso_that_is_here_can_be_written_at_once(self):
@@ -1618,7 +1638,7 @@ class WindowTest(WindowCase):
                     self.assertTrue(named(image), f"{image.get_icon_name()} on {name}")
         window.go("apps")
         self.assertTrue(all(named(bar) for bar in self.widgets(window.pages["apps"], Gtk.ProgressBar) if bar.get_ancestor(Adw.ActionRow)))
-        self.assertTrue(named(window.nav) and named(window.look))
+        self.assertTrue(named(window.nav))
         dialog = window.show_settings("pages")
         self.assertTrue(all(named(one) for one in self.widgets(dialog, Gtk.Switch) if one.get_tooltip_text()))
 

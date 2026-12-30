@@ -3396,14 +3396,14 @@ msgstr "Avançar"
 msgid "Back"
 msgstr "Voltar"
 
+msgid "Only look, and change nothing"
+msgstr "Só olhar, sem mudar nada"
+
 msgid "More"
 msgstr "Mais"
 
 msgid "Overview"
 msgstr "Visão geral"
-
-msgid "Only look, and change nothing"
-msgstr "Só olhar, sem mudar nada"
 
 msgid "Stop what is running now"
 msgstr "Parar o que está em andamento"

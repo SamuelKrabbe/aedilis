@@ -3,6 +3,9 @@
 .hero button.run { background: white; color: #1f5f86; font-weight: 700; padding: 12px 28px; transition: all 200ms ease; }
 .hero button.run:hover { background: #e9f6f4; }
 .hero button.run:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.hero button.look { background: alpha(black, .22); color: white; font-weight: 700; padding: 12px 24px; }
+.hero button.look:hover { background: alpha(black, .34); }
+.hero button.look:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .hero button.run:disabled { background: alpha(white, .25); color: white; opacity: 1; filter: none; }
 
 .wheel { color: @tone1; }
