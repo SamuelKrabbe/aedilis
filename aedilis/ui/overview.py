@@ -81,15 +81,15 @@ class Overview(Gtk.Box):
     def tick(self):
         """Only what changes while a task runs."""
         window, (head, sub, text) = self.window, self.idle
-        now = window.page_of(window.running) if window.running else ""
         for page, (row, mark, wheel, action, note) in self.rows.items():
-            wheel.show_progress(page == now, window.share)
-            mark.set_visible(page != now)
-            row.set_subtitle(esc(window.progress or _("Working on it")) if page == now else note)
+            work = window.work_on(page)
+            wheel.show_work(work)
+            mark.set_visible(not work)
+            row.set_subtitle(esc(work[0] or _("Working on it")) if work else note)
             if action:
                 action.set_sensitive(not window.busy)
         if window.busy:
-            name = window.titles.get(now, "")
+            name = ", ".join(window.titles[page] for page in window.names if window.work_on(page))
             head, text = _("Working on it"), _("Stop")
             sub = _("{task}. You can keep using your PC.").format(task=name) if name else _("You can keep using your PC.")
         self.head.set_label(head)

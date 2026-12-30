@@ -64,7 +64,7 @@ class Window(Adw.ApplicationWindow):
         self.saved = store.load_reports()
         self.reports = {task.id: visible(self.saved.get(task.id)) for task in tasks}
         self.busy = self.stopping = self.closing = self.leaving = False
-        self.running, self.progress, self.share, self.after = None, "", None, None
+        self.running, self.after = {}, None  # {task id: (text, how far it is)}
         self.told = itself.STARTED
         self._shortcuts()
         self.look_again = self.gone = False
@@ -307,14 +307,13 @@ class Window(Adw.ApplicationWindow):
         self.overview.update([Entry(name, self.titles[name], report, self.step(name)) for name in self.names[1:]
                               if self._card(name) and not (report := self.report(name)).extra.get("impossible")])
         for task_id, page in self.pages.items():
-            page.update(self.reports[task_id], task_id == self.running)
-        self.hub.update(self.backup_report, self.running)
-        now = self.page_of(self.running)
+            page.update(self.reports[task_id], self.running.get(task_id))
+        self.hub.update(self.backup_report, self.work_on(HUB))
         for name in self.names[1:]:
+            work = self.work_on(name)
             self.marks[name].show_status(self.report(name).status)
-            self.marks[name].set_visible(self.marks[name].wanted and name != now)
-            self.wheels[name].show_progress(name == now, self.share)
-            self.wheels[name].set_tooltip_text(self.progress or None)
+            self.marks[name].set_visible(self.marks[name].wanted and not work)
+            self._turn(name, work)
         self.show_choice()
         self.look.set_visible(not self.busy)
         self.halt.set_visible(self.busy)
@@ -324,17 +323,23 @@ class Window(Adw.ApplicationWindow):
     def _card(self, name):
         return name == HUB or self.runner.tasks[name].card or name == "setup" and setup.waiting(self.store)
 
-    def _tick(self):
+    def work_on(self, page):
+        """(text, how far it is) of what runs for a page now, or None. The backups never run at the same time."""
+        return next((work for task_id, work in self.running.items() if self.page_of(task_id) == page), None)
+
+    def _turn(self, page, work):
+        self.wheels[page].show_work(work)
+        self.wheels[page].set_tooltip_text(work and work[0] or None)
+
+    def _tick(self, task_id):
         """Progress comes many times a second, and only these parts show it."""
-        if not self.running:
-            return
+        work = self.running[task_id]
         self.overview.tick()
-        self.pages[self.running].update(self.reports[self.running], True)
-        if self.running in BACKUPS:
-            self.hub.update(self.backup_report, self.running)
-        if wheel := self.wheels.get(self.page_of(self.running)):
-            wheel.show_progress(True, self.share)
-            wheel.set_tooltip_text(self.progress or None)
+        self.pages[task_id].update(self.reports[task_id], work)
+        if task_id in BACKUPS:
+            self.hub.update(self.backup_report, work)
+        if self.page_of(task_id) in self.wheels:
+            self._turn(self.page_of(task_id), work)
 
     def reload(self):
         """Shows checks made from the command line, and stops showing old ones."""
@@ -472,7 +477,7 @@ class Window(Adw.ApplicationWindow):
         """Runs in a thread, because a check may wait for the network. action is one extra job before the check."""
         if self.busy or not self.get_application():  # Closed while something waited to start.
             return
-        self.busy, self.stopping, self.running, self.progress, self.share, self.after = True, False, None, "", None, after
+        self.busy, self.stopping, self.running, self.after = True, False, {}, after
 
         def follow(event, task_id, payload):
             if event != "done":
@@ -504,13 +509,15 @@ class Window(Adw.ApplicationWindow):
 
     def _event(self, event, task_id, payload):
         if event == "progress":
-            self.progress, self.share = payload
-            self._tick()
+            if task_id in self.running:
+                self.running[task_id] = payload
+                self._tick(task_id)
         else:
-            self.progress, self.share = "", None
-            self.running = task_id
+            if event == "start":
+                self.running[task_id] = "", None
+            else:
+                self.running.pop(task_id, None)
             if event == "report":
-                self.running = None
                 self.saved[task_id] = payload
                 self.reports[task_id] = visible(payload)
             self.refresh()
@@ -521,7 +528,7 @@ class Window(Adw.ApplicationWindow):
         self.busy = self.stopping = False
         if self.awake:  # 0 where the desktop has no such thing.
             self.get_application().uninhibit(self.awake)
-        self.running, self.progress, self.share, self.after = None, "", None, None
+        self.running, self.after = {}, None
         self._hide_code()
         self.settings = self.store.load_settings()
         self._use_names()
@@ -594,7 +601,7 @@ class Window(Adw.ApplicationWindow):
                 return
             self.usb = drives
             self.hub.show_drives()
-            self.hub.update(self.backup_report, self.running)
+            self.hub.update(self.backup_report, self.work_on(HUB))
             uuid = self.settings["disk"]["uuid"]
             if uuid and not self.busy and not self.backup_drive() and any(d["uuid"] == uuid for d in self.reports["disk"].extra.get("disks", [])):
                 self.start("plugged", ["disk"])  # It was pulled out since the last check, so the page would say what is no longer true.

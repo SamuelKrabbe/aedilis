@@ -106,10 +106,8 @@ class HealthTask(Task):
     def _restart(self, ctx):
         name = self.backend.name if self.backend else ""
         if name == "dnf":
-            # From the cache: the update check fetches the lists already. 1 means a restart is needed.
-            result = self.ask(["dnf", "needs-restarting", "-r", "-C"], timeout=120)
-            if "no cache" in result.err:
-                result = self.ask(["dnf", "needs-restarting", "-r"], timeout=300)
+            # Only what is installed counts. The lists of all packages would take half a minute, and only add what a maker recommends.
+            result = self.ask(["dnf", "needs-restarting", "-r", "--disablerepo=*"], timeout=120)  # 1 means a restart is needed.
             if result.code not in (0, 1) or result.code == 1 and "eboot" not in result.out:
                 raise TaskError(result.reason())
             needed = result.code == 1

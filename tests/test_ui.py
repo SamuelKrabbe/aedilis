@@ -609,11 +609,11 @@ class WindowTest(WindowCase):
         window.reports["disk"] = Report(S.TODO, "1 file", extra={"space": {"free": 5000, "total": 9000, "need": 4000, "place": "S & T"}})
         window.refresh()
         self.assertIn("1 kB free after the next backup", self.texts(page))
-        window.running, window.share = "disk", .5
+        window.running = {"disk": ("", .5)}
         window.refresh()
         self.assertIn("1 kB free after this backup", self.texts(page))
         self.assertNotIn("5 kB free of 9 kB", self.texts(page))
-        window.running, window.share = None, None
+        window.running = {}
         window.reports["disk"].extra["space"]["free"] = 2000
         window.pages["disk"].shown = None
         window.refresh()
@@ -913,12 +913,12 @@ class WindowTest(WindowCase):
             window.go("backup")
             window.start("check", ["backup"])
             wheel, page, place = window.wheels["backups"], window.pages["backup"].wheel, window.hub.places["backup"][2]
-            self.wait(lambda: window.progress == "Reading")
+            self.wait(lambda: window.running.get("backup") == ("Reading", None))
             for one in (wheel, page, place):
                 self.assertTrue(one.get_visible() and one.spinner.get_spinning(), "spins while nobody knows how long")
             window.go("repos")
             told.set()
-            self.wait(lambda: window.share == .25)
+            self.wait(lambda: window.running["backup"][1] == .25)
             for one in (wheel, page, place, window.overview.rows["backups"][2]):
                 self.assertEqual((one.value, one.get_visible_child(), one.spinner.get_spinning()), (.25, one.dial, False))
             self.assertEqual(wheel.get_tooltip_text(), "Copying: 1 GB / 4 GB")
@@ -926,6 +926,27 @@ class WindowTest(WindowCase):
             go_on.set()
             self.wait(lambda: not window.busy)
         self.assertFalse(wheel.get_visible() or page.get_visible() or place.get_visible())
+
+    def test_several_checks_at_the_same_time(self):
+        window, go_on = self.open(example()), threading.Event()
+        self.addCleanup(go_on.set)
+
+        def slow(share):
+            def check(ctx):
+                ctx.progress(f"At {share}", share)
+                go_on.wait(10)
+                return Report(S.GOOD, "Done", checked_at=time.time())
+            return check
+        with mock.patch.object(window.runner.tasks["backup"], "check", side_effect=slow(.25)), mock.patch.object(window.runner.tasks["health"], "check", side_effect=slow(.5)):
+            window.start("check", ["health", "backup"])
+            self.wait(lambda: [work[1] for work in window.running.values()].count(None) == 0 and len(window.running) == 2)
+            self.assertEqual({name: wheel.value for name, wheel in window.wheels.items() if wheel.get_visible()}, {"health": .5, "backups": .25})
+            self.assertEqual({page: row[2].value for page, row in window.overview.rows.items() if row[2].get_visible()}, {"health": .5, "backups": .25})
+            self.assertEqual(window.overview.sub.get_label(), "Health, Backup. You can keep using your PC.")
+            self.assertEqual(window.pages["health"].note.get_label(), "At 0.5")
+            go_on.set()
+            self.wait(lambda: not window.busy)
+        self.assertEqual((window.running, [w for w in window.wheels.values() if w.get_visible()]), ({}, []))
 
     def test_distro_hop(self):
         window = self.open(example())

@@ -35,6 +35,8 @@ READ_FOR_KEYS = 1 << 20
 SAME_TIME = 2
 DIGESTS = "md5", "sha1"  # What a service may tell, the usual one first. Python can work out both.
 VERSION_DAYS, VERSION_BYTES = 90, 5 * 10**9
+# For the list of the whole backup. Without the last two, a large one takes twice as long in Google Drive.
+QUICK = "--fast-list", "--checkers=16", "--drive-pacer-min-sleep=10ms"
 LIST_LIMIT, COPY_LIMIT = 1800, 24 * 3600
 STAMP = "%Y-%m-%dT%H-%M-%S"
 SHOWN = 200
@@ -366,6 +368,7 @@ class BackupTask(Task):
     id = "backup"
     icon = "folder-remote-symbolic"
     colour = "teal"
+    lane = "files"  # All places work with the same lists on this PC.
     hashes = True
     # The Google login only shows files of this app, so what looks empty or free there may not be.
     sees_all = False
@@ -636,7 +639,7 @@ class BackupTask(Task):
     def _listing(self, ctx, folder, hashes=False, only=None, inside=()):
         """The files in a folder of the backup. With inside, only those in these folders of it."""
         filters = [part for name in inside for part in ("--include", "/" + re.sub(r"([*?\[\]{}\\])", r"\\\1", name) + "/**")]
-        return self._entries(ctx, "-R", "--files-only", "--fast-list", *(["--hash", "--hash-type", self.digest] if hashes else []), *(["--files-from-raw", only] if only else []), *filters, self._at(folder))
+        return self._entries(ctx, "-R", "--files-only", *QUICK, *(["--hash", "--hash-type", self.digest] if hashes else []), *(["--files-from-raw", only] if only else []), *filters, self._at(folder))
 
     def _names(self, ctx, folder):
         """What lies directly in a folder of the backup."""

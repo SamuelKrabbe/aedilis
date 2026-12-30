@@ -235,6 +235,8 @@ class NextcloudTest(CloudTest):
         with mock.patch.object(cloud, "nextcloud", plain):
             return self.do(lambda ctx: self.task.connect_nextcloud(ctx, f"127.0.0.1:{self.port}", "sam", password))
 
+    # This server keeps the time of the upload in rclone 1.60, which a busy PC does late. A real Nextcloud keeps the time of the file.
+    @mock.patch("aedilis.core.backup.SAME_TIME", 300)
     def test_whole_way(self):
         self.assertEqual(self.connect("wrong").status, S.FAILED)
         self.assertFalse((self.store.config / cloud.OWN_CONFIG).exists())

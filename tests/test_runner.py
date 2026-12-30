@@ -1,7 +1,8 @@
+import threading
 import unittest
 
 from tests.helpers import FakeTask, make_store
-from aedilis.core.model import NoPermission, Status as S, TaskError
+from aedilis.core.model import NoPermission, Report, Status as S, TaskError
 from aedilis.core.runner import Runner
 
 
@@ -67,6 +68,69 @@ class RunnerTest(unittest.TestCase):
         first.run = lambda ctx: runner.cancel()
         reports = runner.run(["a", "b"])
         self.assertEqual((second.runs, reports["b"].status), (0, S.TODO))
+
+    def test_checks_that_share_nothing_run_side_by_side(self):
+        both, events = threading.Barrier(2, timeout=10), []
+        tasks = {name: FakeTask(name, [S.GOOD]) for name in ("health", "backup", "disk")}
+        tasks["backup"].lane = tasks["disk"].lane = "files"
+
+        def slow(name):
+            def check(ctx):
+                ctx.log.write(f"{name} one")
+                if name != "disk":
+                    both.wait()  # Only passes when the other one runs at the same moment.
+                ctx.progress(name)
+                ctx.log.write(f"{name} two")
+                return Report(S.GOOD, name)
+            return check
+        for name, task in tasks.items():
+            task.check = slow(name)
+        reports = self.runner(*tasks.values()).check(list(tasks), lambda *event: events.append(event[:2]))
+        self.assertEqual({name: r.headline for name, r in reports.items()}, {name: name for name in tasks})
+        self.assertEqual(list(reports), list(tasks), "in the order that was asked for")
+        self.assertEqual(set(self.store.load_reports()), set(tasks))
+        self.assertLess(events.index(("report", "backup")), events.index(("start", "disk")), "the backups wait for each other")
+        self.assertEqual({e for e in events if e[0] == "progress"}, {("progress", name) for name in tasks})
+        lines = [line.split(" ", 1)[1] for line in next((self.store.state / "logs").glob("*.log")).read_text().splitlines()]
+        for name in tasks:
+            start = lines.index(f"== {name}")
+            self.assertEqual(lines[start:start + 3], [f"== {name}", f"{name} one", f"{name} two"], "the log of each task stays together")
+
+    def test_stop_reaches_every_check(self):
+        first, second = FakeTask("health", [S.GOOD]), FakeTask("backup", [S.GOOD])
+        second.lane, waiting = "files", threading.Barrier(3, timeout=10)
+
+        def check(ctx):
+            waiting.wait()
+            ctx.cancel.wait(10)
+            ctx.stop_if_cancelled()
+        first.check = second.check = check
+        runner = self.runner(first, second)
+        threading.Thread(target=lambda: (waiting.wait(), runner.cancel())).start()
+        self.assertEqual((runner.check(["health", "backup"]), self.store.load_reports()), ({}, {}))
+
+    def test_a_bug_outside_the_checks_is_not_hidden(self):
+        first, second = FakeTask("health", [S.GOOD]), FakeTask("backup", [S.GOOD])
+        second.lane = "files"
+
+        def full(event, task_id, _payload):
+            if (event, task_id) == ("report", "backup"):
+                raise OSError("disk full")
+        with self.assertRaisesRegex(OSError, "disk full"):
+            self.runner(first, second).check(["health", "backup"], full)
+
+    def test_a_task_that_waits_for_the_password_is_not_shown_as_working(self):
+        events = []
+        tasks = [FakeTask("updates", [S.TODO, S.GOOD], commands=[["one"]]), FakeTask("cleanup", [S.TODO, S.GOOD], commands=[["two"]])]
+        self.runner(*tasks).run(["updates", "cleanup"], lambda *event: events.append(event[:2]))
+        working = set()
+        for event, name in events:
+            if event == "start":
+                working.add(name)
+            elif event in ("rest", "report"):
+                working.discard(name)
+            self.assertLessEqual(len(working), 1)
+        self.assertEqual(working, set())
 
     def test_action_from_its_own_button(self):
         task, calls = FakeTask("backup", [S.GOOD]), []

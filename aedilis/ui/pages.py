@@ -61,13 +61,13 @@ class Page(Gtk.Box):
         self.scroller = Gtk.ScrolledWindow(child=clamp(self.body), hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, css_classes=["undershoot-top"])
         self.append(self.scroller)
 
-    def show_top(self, report, now, step):
-        """step is (text, what it does) of the button, or nothing when there is nothing to do."""
+    def show_top(self, report, work, step):
+        """work is (text, how far it is) while something runs. step is (text, what it does) of the button, or nothing when there is nothing to do."""
         window = self.window
-        self.head.set_label(_("Working on it") if now else report.headline)
-        self.note.set_label((window.progress or _("You can keep using your PC.")) if now else " · ".join(filter(None, (report.note, age(report.checked_at) if report.checked_at else ""))))
+        self.head.set_label(_("Working on it") if work else report.headline)
+        self.note.set_label((work[0] or _("You can keep using your PC.")) if work else " · ".join(filter(None, (report.note, age(report.checked_at) if report.checked_at else ""))))
         self.note.set_visible(bool(self.note.get_label()))
-        self.wheel.show_progress(now, window.share)
+        self.wheel.show_work(work)
         self.action.set_visible(bool(step))
         if step:
             self.action.set_label(step[0])
@@ -102,14 +102,14 @@ class TaskPage(Page):
         super().__init__(window, task.icon, task.colour, lambda: window.do(window.next_step(task, inside=True)))
         self.task, self.shown, self.order, self.search, self.space_row = task, None, 0, "", None
 
-    def update(self, report, now):
-        self.show_top(report, now, self.window.next_step(self.task, inside=True))
+    def update(self, report, work):
+        self.show_top(report, work, self.window.next_step(self.task, inside=True))
         if report is not self.shown:
             self.shown = report
             self._fill(report)
         if self.space_row:
             row, space = self.space_row
-            title, note = self._space_texts(space, now and self.window.share is not None)
+            title, note = self._space_texts(space, bool(work) and work[1] is not None)
             row.set_title(title)
             row.set_subtitle(note)
 

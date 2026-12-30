@@ -98,6 +98,7 @@ class Task:
     in_run_all = True
     card = True  # Shown on the overview, and counted there.
     alone = False  # Checked only when it is asked for by name.
+    lane = ""  # Checks in different lanes run at the same time. Those in one lane share something, and wait for each other.
     own_name = ""  # Chosen by the person, and the same in every language.
 
     def title(self):

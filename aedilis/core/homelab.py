@@ -50,6 +50,7 @@ class HomelabTask(Task):
     id = "homelab"
     icon = "network-server-symbolic"
     colour = "teal"
+    lane = "server"
     in_run_all = False  # It wants the password of the server, which is never kept.
 
     def __init__(self, look=address, reach=answers, aim=far):

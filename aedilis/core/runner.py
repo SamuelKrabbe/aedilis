@@ -1,11 +1,12 @@
-"""Checks and runs tasks one at a time. One failure never stops the others."""
+"""Checks and runs tasks. One failure never stops the others."""
 import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
 from .i18n import _
 from .model import Cancelled, Context, NoPermission, Report, Status, TaskError
-from .proc import Log
+from .proc import Log, Part
 from .root import SNAPSHOT
 
 ACTIONABLE = (Status.TODO, Status.NEEDS_YOU)
@@ -75,51 +76,80 @@ class Runner:
         return self._go([task_id], on_event, only_check=True, first=action)
 
     def _go(self, ids, on_event, only_check, first=None):
-        reports = {}
-        with self.store.lock():
-            self.cancelled.clear()
-            log = Log(self.store.new_log())
-            now = [None]
-            ctx = self.context(log, lambda text, fraction=None: on_event("progress", now[0], (text, fraction)))
+        reports, saving = {}, threading.Lock()
+
+        def work(chosen, log, written=lambda: None):
+            """Goes through these tasks, one after the other."""
+            now = None
+            ctx = self.context(log, lambda text, fraction=None: on_event("progress", now, (text, fraction)))
 
             def begin(task_id):
-                now[0] = task_id
+                nonlocal now
+                if now and now != task_id:
+                    on_event("rest", now, None)  # Checked, and waits for its turn to run.
+                now = task_id
                 log.write(f"== {task_id}")
                 on_event("start", task_id, None)
 
             def finish(task_id, report):
-                report.checked_at = time.time()
-                reports[task_id] = report
-                self.store.save_report(task_id, report)
+                nonlocal now
+                now, report.checked_at = None, time.time()
+                with saving:
+                    reports[task_id] = report
+                    self.store.save_report(task_id, report)
+                written()
                 on_event("report", task_id, report)
 
             try:
-                chosen = [self.tasks[i] for i in ids]
-                for task in chosen:
-                    # If the power goes now, no old "Good" may survive.
-                    self.store.save_report(task.id, None)
                 if only_check:
                     for task in chosen:
+                        ctx.stop_if_cancelled()
                         begin(task.id)
-                        denied = ""
-                        try:
-                            failed = self._first(first, ctx) if first else None
-                        except NoPermission as error:
-                            failed, denied = None, str(error)
-                        report = self._check(task, ctx)
-                        report.note = denied or report.note
-                        if failed:
-                            # What failed comes first, but the rest of the page stays useful.
-                            report.status, report.headline, report.note = failed.status, failed.headline, failed.note
-                        finish(task.id, report)
+                        finish(task.id, self._look(task, ctx, first))
                 else:
                     self._run_all(chosen, ctx, begin, finish)
             except Cancelled:
                 log.write("stopped")
             finally:
+                written()
+
+        with self.store.lock():
+            self.cancelled.clear()
+            log = Log(self.store.new_log())
+            try:
+                chosen = [self.tasks[i] for i in ids]
+                for task in chosen:
+                    # If the power goes now, no old "Good" may survive.
+                    self.store.save_report(task.id, None)
+                lanes = {}
+                for task in chosen:
+                    lanes.setdefault(task.lane, []).append(task)
+                # A run changes things, so there only one task works at a time. A task that is checked alone may use the others.
+                if not only_check or len(lanes) < 2 or any(task.alone for task in chosen):
+                    work(chosen, log)
+                else:
+                    with ThreadPoolExecutor(len(lanes)) as pool:
+                        parts = [Part(log) for _lane in lanes]
+                        for lane in [pool.submit(work, tasks, part, part.pass_on) for tasks, part in zip(lanes.values(), parts)]:
+                            lane.result()
+            finally:
                 log.close()
+        reports = {i: reports[i] for i in ids if i in reports}
         on_event("done", None, reports)
         return reports
+
+    def _look(self, task, ctx, first):
+        denied = ""
+        try:
+            failed = self._first(first, ctx) if first else None
+        except NoPermission as error:
+            failed, denied = None, str(error)
+        report = self._check(task, ctx)
+        report.note = denied or report.note
+        if failed:
+            # What failed comes first, but the rest of the page stays useful.
+            report.status, report.headline, report.note = failed.status, failed.headline, failed.note
+        return report
 
     def _run_all(self, chosen, ctx, begin, finish):
         before, sections, denied, unsure = {}, {}, "", ""

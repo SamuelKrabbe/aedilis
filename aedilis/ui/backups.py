@@ -36,20 +36,20 @@ class BackupPage(Page):
         self.places[task.id] = row, state, wheel, eject
         return row
 
-    def update(self, report, running):
+    def update(self, report, work):
         window = self.window
-        self.show_top(report, running in self.places, (_("Back up now"), None) if window.used else None)
+        self.show_top(report, work, (_("Back up now"), None) if window.used else None)
         here = window.backup_drive()
         for task_id, (row, state, wheel, eject) in self.places.items():
-            one, now = window.report(task_id), task_id == running
-            wheel.show_progress(now, window.share)
+            one, now = window.report(task_id), window.running.get(task_id)
+            wheel.show_work(now)
             if task_id not in window.used:
                 text = {"backup": _("Google Drive, Dropbox, Nextcloud and others"), "disk": _("Any USB drive or stick"), "server": _("Another Linux computer that you reach with SSH")}[task_id]
             else:
                 text = " · ".join(filter(None, (one.headline, one.note)))
                 state.show_status(one.status)
             state.set_visible(not now and task_id in window.used and not away(one))
-            row.set_subtitle(esc(window.progress or _("Working on it")) if now else esc(text))
+            row.set_subtitle(esc(now[0] or _("Working on it")) if now else esc(text))
             eject.set_visible(task_id == "disk" and bool(here))
         rules = window.settings["backup"]
         wanted = (rules["folders"], rules["skip"], rules["encrypt"], window.vault.ready())

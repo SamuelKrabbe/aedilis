@@ -32,14 +32,28 @@ class Log:
         # Readable only by the owner: file names alone can be private.
         self._file = open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a", errors="backslashreplace")
 
-    def write(self, text):
+    def write(self, text, moment=""):
         with self._lock:
-            self._file.write(f"{time.strftime('%H:%M:%S')} {redact(text)}\n")
+            self._file.write(f"{moment or time.strftime('%H:%M:%S')} {redact(text)}\n")
             self._file.flush()
 
     def close(self):
         with self._lock:
             self._file.close()
+
+
+class Part:
+    """Lines for a log that go there together, because other tasks write at the same time."""
+    def __init__(self, log):
+        self.log, self.lines = log, []
+
+    def write(self, text):
+        self.lines.append((text, time.strftime("%H:%M:%S")))
+
+    def pass_on(self):
+        lines, self.lines = self.lines, []
+        for text, moment in lines:
+            self.log.write(text, moment)
 
 
 @dataclass

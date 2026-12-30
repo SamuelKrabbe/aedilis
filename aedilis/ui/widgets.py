@@ -94,11 +94,12 @@ class Wheel(Gtk.Stack):
         self.add_child(self.spinner)
         self.add_child(self.dial)
 
-    def show_progress(self, now, value):
-        self.value = value if now else None
-        self.set_visible(now)
-        self.spinner.set_spinning(now and value is None)
-        self.set_visible_child(self.spinner if value is None else self.dial)
+    def show_work(self, work):
+        """work is (text, how far it is) or None."""
+        self.value = work[1] if work else None
+        self.set_visible(bool(work))
+        self.spinner.set_spinning(bool(work) and self.value is None)
+        self.set_visible_child(self.spinner if self.value is None else self.dial)
         self.dial.queue_draw()
 
     def _draw(self, area, cr, width, height):
