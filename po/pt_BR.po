@@ -101,6 +101,9 @@ msgstr "manter PCs sincronizados: olhar, começar a primeira sincronização ou 
 msgid "list or remove old versions in a backup"
 msgstr "listar ou remover versões antigas em um backup"
 
+msgid "bring a few random files back from a backup and compare them, or send damaged ones again"
+msgstr "traz de volta alguns arquivos aleatórios de um backup e compara, ou envia de novo os danificados"
+
 msgid "take files out of a backup that are gone from this PC"
 msgstr "tirar do backup arquivos que não estão mais neste PC"
 
@@ -2263,6 +2266,57 @@ msgstr "{name} ficou vazio no outro PC, então o cheio fica aqui."
 msgid "other PC"
 msgstr "outro PC"
 
+msgid "There is no file to test yet."
+msgstr "Ainda não há arquivo para testar."
+
+msgid "Testing"
+msgstr "Testando"
+
+msgid "It could not be unlocked"
+msgstr "Não foi possível destrancar"
+
+msgid "It is not the same as the one on this PC"
+msgstr "Não é igual ao que está neste PC"
+
+msgid "Not done yet"
+msgstr "Ainda não foi feito"
+
+#, python-brace-format
+msgid "{n} file did not come back as it was"
+msgid_plural "{n} files did not come back as they were"
+msgstr[0] "{n} arquivo não voltou como era"
+msgstr[1] "{n} arquivos não voltaram como eram"
+
+#, python-brace-format
+msgid "{n} file came back and is the same"
+msgid_plural "{n} files came back and are the same"
+msgstr[0] "{n} arquivo voltou e é igual"
+msgstr[1] "{n} arquivos voltaram e são iguais"
+
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "há {n} dia"
+msgstr[1] "há {n} dias"
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Restore test"
+msgstr "Teste de restauração"
+
+msgid "Your key, locked with the password"
+msgstr "Sua chave, trancada com a senha"
+
+msgid "Brings a few random files back and compares them with those on this PC. This also happens by itself, once a month after a backup."
+msgstr "Traz de volta alguns arquivos aleatórios e compara com os deste PC. Isso também acontece sozinho, uma vez por mês, depois de um backup."
+
+msgid "Does the backup work?"
+msgstr "O backup funciona?"
+
+msgid "Some files in the backup are damaged"
+msgstr "Alguns arquivos no backup estão danificados"
+
 #, python-brace-format
 msgid "{n} update"
 msgid_plural "{n} updates"
@@ -2708,6 +2762,9 @@ msgstr[1] "Mostrar mais {n}"
 
 msgid "Review"
 msgstr "Revisar"
+
+msgid "Test now"
+msgstr "Testar agora"
 
 msgid "Technical details"
 msgstr "Detalhes técnicos"
@@ -3298,6 +3355,9 @@ msgstr "Decidir"
 
 msgid "Choose a password"
 msgstr "Escolher uma senha"
+
+msgid "Send again"
+msgstr "Enviar de novo"
 
 msgid "Review old versions"
 msgstr "Revisar versões antigas"

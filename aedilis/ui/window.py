@@ -6,7 +6,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
-from ..core import agents, cloud, computers, itself, keys, reminder, setup, snapshots, stick
+from ..core import agents, cloud, computers, itself, keys, reminder, setup, snapshots, stick, trial
 from ..core.backup import size_text, sizes
 from ..core.disk import choose
 from ..core.hop import is_here, proof
@@ -397,6 +397,8 @@ class Window(Adw.ApplicationWindow):
                 return _("Decide"), self.decide_deleted
             if report.status == Status.NEEDS_YOU and report.extra.get("waiting"):
                 return _("Choose a password"), self.password_dialog
+            if report.extra.get("damaged"):
+                return _("Send again"), lambda: self.send_again(task.id)
             if report.status == Status.TODO and not self._can_run(task):
                 return _("Review old versions"), lambda: self.review_versions(task.id)
         if report.extra.get("setup") in ("drive", "server"):
@@ -903,6 +905,13 @@ class Window(Adw.ApplicationWindow):
     def _delete_versions(self, task_id, stamps):
         task = self.runner.tasks[task_id]
         self.start("check", [task_id], action=lambda ctx: task.delete_versions(ctx, stamps))
+
+    def test_backup(self, task_id):
+        self.start("check", [task_id], action=lambda ctx: trial.now(self.runner.tasks[task_id], ctx))
+
+    def send_again(self, task_id):
+        """Damaged files make room, and the backup after that sends them from this PC."""
+        self.start("check", [task_id], action=lambda ctx: trial.send_again(self.runner.tasks[task_id], ctx), after=lambda: self.start("run", [task_id]))
 
     def _gone_note(self, task_id):
         if self.settings["backup"]["keep_versions"] != 0:

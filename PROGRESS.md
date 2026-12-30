@@ -11,6 +11,7 @@
 - [x] External drive, with the app and its settings on it, and a check when the drive is plugged in
 - [x] Steps that need a password, in one question per run (`core/root.py`)
 - [x] Replaced versions in Drive: kept or not, listed and removed by hand
+- [x] Restore test: a few random files come back from each backup and are compared (`core/trial.py`)
 - [x] Cleanup, Health, Rewind, Apps
 - [x] Aedilis updates itself from its git folder
 - [x] Use of each app, apps installed by hand, warnings before an uninstall

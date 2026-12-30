@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.helpers import make_context, make_store
-from aedilis.core import sync
+from aedilis.core import sync, trial
 from aedilis.core.backup import KIT, BackupTask, Layout, first_sync_due
 from aedilis.core.model import Status as S
 from aedilis.core.model import TaskError
@@ -126,6 +126,25 @@ class SyncTest(unittest.TestCase):
         for pc in (self.a, self.b):
             with mock.patch.object(pc.task, "_copy", side_effect=AssertionError("nothing to copy")):
                 self.assertEqual(pc.check().status, S.GOOD)
+
+    def test_a_damaged_file_goes_again_and_no_pc_loses_it(self):
+        self.a.write("a.txt", "one")
+        self.a.write("b.txt", "two")
+        self.both()
+        path = self.drive / FILES / "Documents/a.txt"
+        damaged = lambda: trial.last(self.a.task, self.a.store)["bad"]
+        real = self.a.task._transfer
+
+        def bent(ctx, source, stage, names, *rest):
+            real(ctx, source, stage, names, *rest)
+            (Path(stage) / "Documents/a.txt").write_text("eno")
+        with mock.patch.object(self.a.task, "_transfer", bent):
+            report = Runner(self.a.store, [self.a.task]).act("backup", lambda ctx: trial.now(self.a.task, ctx))["backup"]
+        self.assertEqual((report.status, damaged()), (S.NEEDS_YOU, {"Documents/a.txt": trial.OTHER}))
+        report = Runner(self.a.store, [self.a.task]).act("backup", lambda ctx: trial.send_again(self.a.task, ctx))["backup"]
+        self.assertEqual((report.status, path.exists()), (S.TODO, False))
+        self.both()
+        self.assertEqual((self.b.files(), path.read_text(), damaged()), ({"a.txt": "one", "b.txt": "two"}, "one", {}))
 
     def test_a_cloud_with_another_checksum(self):
         for pc in (self.a, self.b):

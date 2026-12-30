@@ -159,6 +159,8 @@ class TaskPage(Page):
             row.add_prefix(mark(item.state))
         if item.key == "versions" and self.window.report(self.task.id).extra.get("versions"):
             row.add_suffix(button(_("Review"), lambda: self.window.review_versions(self.task.id)))
+        if item.key == "trial":
+            row.add_suffix(button(_("Test now"), lambda: self.window.test_backup(self.task.id)))
         if self.task.id == "cleanup" and item.key:
             row.add_suffix(button(_("Remove") if item.key == "logs" else _("Review"), getattr(self.window, f"clean_{item.key}")))
         return row

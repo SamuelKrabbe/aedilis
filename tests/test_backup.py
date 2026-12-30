@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.helpers import make_context, make_store
-from aedilis.core import backup, proc
+from aedilis.core import backup, proc, trial
 from aedilis.core.backup import EARLIER, KIT, PLACE, BackupTask, valid_place
 from aedilis.core.model import Status as S
 from aedilis.core.model import Cancelled, TaskError
@@ -94,6 +94,43 @@ class BackupTest(unittest.TestCase):
         self.task.bring_back(ctx, ["Documents", "Elsewhere"])
         self.assertEqual([(self.docs / n).read_text() for n in ("a.txt", "trip/b.txt", "same.txt")], ["made in the meantime", "two", "changed here"])
         self.assertFalse((self.docs / "x.env").exists())
+
+    def test_a_damaged_file_is_found_and_sent_again(self):
+        self.write("x.env", "secret")
+        self.write("empty.txt", "")
+        Vault(self.store).set_password(PASSWORD)
+        report = self.run_task()
+        self.assertEqual((report.status, self.trial(report)), (S.GOOD, {"Restore test": "2 files came back and are the same · Today"}))
+        self.assertEqual(trial.last(self.task, self.store)["bad"], {})
+        for name in ("a.txt", "x.env.age"):
+            self.damage(self.drive / self.files / "Documents" / name)
+        (key,) = (self.drive / KEYS).glob("*.age")
+        self.damage(key)
+        self.assertEqual(self.check().status, S.GOOD, "size and time are as before")
+        report = self.press(trial.now)
+        self.assertEqual((report.status, "damaged" in report.extra, self.trial(report)), (S.NEEDS_YOU, True, {
+            "Restore test": "3 files did not come back as they were", "Documents/a.txt": "It is not the same as the one on this PC",
+            "Documents/x.env": "It could not be unlocked", "Your key, locked with the password": "It is not the same as the one on this PC"}))
+        report = self.press(trial.send_again)
+        self.assertEqual((report.status, "damaged" in report.extra), (S.TODO, False))
+        report = self.run_task()
+        self.assertEqual((report.status, self.trial(report)), (S.GOOD, {"Restore test": "2 files came back and are the same · Today"}))
+        self.assertEqual(self.there()["Documents/a.txt"], b"one")
+        self.assertEqual(len(self.there(VERSIONS)), 2)
+        self.assertFalse((self.store.cache / "trial").exists())
+
+    def damage(self, path):
+        info, data = path.stat(), path.read_bytes()
+        path.chmod(0o600)
+        path.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+
+    def press(self, action):
+        return Runner(self.store, [self.task]).act(self.task.id, lambda ctx: action(self.task, ctx))[self.task.id]
+
+    def trial(self, report):
+        (group,) = [g for g in report.groups if any(i.key == "trial" for i in g.items)]
+        return {item.name: item.note for item in group.items}
 
     def test_none_come_back_from_an_empty_place(self):
         ctx = make_context(self.store)
@@ -275,6 +312,7 @@ class BackupTest(unittest.TestCase):
     def moves(self, task=None):
         """Every rclone command that moves or copies, without its options."""
         real, seen = self.task._rclone, []
+        self.enterContext(mock.patch("aedilis.core.trial.due", return_value=False))
 
         def rclone(ctx, *argv, **options):
             if argv[0] in ("move", "moveto", "copy"):

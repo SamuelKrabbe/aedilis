@@ -14,7 +14,7 @@ from unittest import mock
 
 from tests.helpers import make_store
 from tests.test_stick import node, usb
-from aedilis.core import computers, i18n, isos, keys, proc, server
+from aedilis.core import computers, i18n, isos, keys, proc, server, trial
 from aedilis.core.backup import BackupTask, Changes, Version
 from aedilis.core.disk import Disk, DiskTask
 from aedilis.core.distro import Package
@@ -534,6 +534,24 @@ class WindowTest(WindowCase):
         self.assertTrue(window.busy)
         self.wait(lambda: not window.busy)
         self.assertNotEqual(window.report("repos").status, S.UNKNOWN)
+
+    def test_a_damaged_backup_is_sent_again(self):
+        window = self.open()
+        task = window.runner.tasks["disk"]
+        window.reports["disk"] = Report(S.NEEDS_YOU, "Some files in the backup are damaged", "", [], time.time(), {"damaged": "Everything is backed up"})
+        self.assertEqual(window.next_step(task)[0], "Send again")
+        with mock.patch.object(window, "start") as start:
+            window.do(window.next_step(task))
+            ((action, ids), options) = start.call_args
+            self.assertEqual((action, ids), ("check", ["disk"]))
+            options["after"]()
+            self.assertEqual(start.call_args.args, ("run", ["disk"]))
+            window.test_backup("disk")
+        with mock.patch.object(trial, "now") as now, mock.patch.object(trial, "send_again") as again:
+            start.call_args.kwargs["action"]("context")
+            options["action"]("context")
+        now.assert_called_once_with(task, "context")
+        again.assert_called_once_with(task, "context")
 
     def test_old_versions_dialog_only_after_a_good_read(self):
         (self.store.config / "rclone.conf").write_text("[aedilis-drive]\ntype = drive\ntoken = x\n")

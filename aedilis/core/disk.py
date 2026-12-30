@@ -211,6 +211,20 @@ class DiskTask(BackupTask):
         if not flushed.ok:
             raise TaskError(flushed.reason())
 
+    def uncached(self, ctx, names):
+        for name in names:
+            path = Path(self.disk.mount, self.layout.files, name)
+            if not path.is_file():
+                continue  # Its name has a character that this format cannot store.
+            try:
+                handle = os.open(path, os.O_RDONLY)
+                try:
+                    os.posix_fadvise(handle, 0, 0, os.POSIX_FADV_DONTNEED)
+                finally:
+                    os.close(handle)
+            except OSError as error:  # Reading it back tells the same.
+                ctx.log and ctx.log.write(f"{name}: {error.strerror}")
+
     # ---- the app itself, so a new system needs nothing but this drive
     def _kit(self, ctx):
         """{place in the kit: content} of everything that is not on the drive in this form yet."""

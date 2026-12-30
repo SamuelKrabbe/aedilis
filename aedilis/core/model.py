@@ -125,3 +125,7 @@ class Task:
 
     def run(self, ctx):
         raise NotImplementedError
+
+    def after_run(self, ctx, report):
+        """The last word on a run that worked. report is the check that followed it."""
+        return report

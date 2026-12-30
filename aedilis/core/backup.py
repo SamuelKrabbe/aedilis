@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from . import cloud, proc
+from . import cloud, proc, trial
 from .i18n import _, joined, ngettext
 from .model import Cancelled, Group, Item, Report, Status, Step, Task, TaskError
 from .store import write_atomic
@@ -866,7 +866,7 @@ class BackupTask(Task):
         if space := self._space(ctx):
             local = {**found.files, **found.secrets}
             report.extra["space"] = {**space, "place": self.place(), "need": sum(local[w].size for w in self._pending(ctx))}
-        return report
+        return trial.show(self, ctx, report)
 
     @staticmethod
     def _too_old(ctx, versions):
@@ -1163,6 +1163,36 @@ class BackupTask(Task):
             write_atomic(self._manifest_path(ctx.store), json.dumps({**manifest, **fresh}), 0o600)
         finally:
             shutil.rmtree(stage, ignore_errors=True)
+
+    # ---- whether it works
+    def after_run(self, ctx, report):
+        if self.goal or report.extra.get("setup") or report.extra.get("first") or not self.connected(ctx.store):
+            return report
+        trial.after_run(self, ctx)
+        return trial.show(self, ctx, report)
+
+    def matching(self):
+        """{path: (name in the backup, the file here)} of what the last check found to be the same."""
+        changes = self.changes
+        apart = {*changes.upload, *changes.moved, *changes.emptied, *changes.never, *(path for path, _reason in self.found.errors)}
+        return {w: (w + ".age" * locked, local) for locked, files in enumerate((self.found.files, self.found.secrets)) for w, local in files.items() if w not in apart}
+
+    def uncached(self, ctx, names):
+        """Before these files are read back, so that they really come from the backup."""
+
+    def replace(self, ctx, files, key):
+        """Moves these files, {path: name in the backup}, to the old versions. key says whether the locked key has to go again too."""
+        if files:
+            listing = ctx.store.cache / "again.list"
+            write_atomic(listing, "".join(f"{name}\n" for name in files.values()), 0o600)
+            result = self._rclone(ctx, "move", self._at(self.layout.files), self._at(self.layout.versions, time.strftime(STAMP)), "--files-from-raw", listing, limit=COPY_LIMIT)
+            listing.unlink(missing_ok=True)
+            if not result.ok:
+                raise TaskError(self._explain(result))
+        if key:
+            result = self._rclone(ctx, "deletefile", self._at(self.layout.keys, Vault(ctx.store).copy_name()))
+            if not result.ok:
+                raise TaskError(self._explain(result))
 
     # ---- the key, locked with the password
     def _key_names(self, ctx):

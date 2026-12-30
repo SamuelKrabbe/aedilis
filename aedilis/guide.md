@@ -45,6 +45,7 @@ A task has a `status`: `good`, `todo` (`aedilis run TASK` does it), `needs_you` 
 | `aedilis cleanup [empty FOLDER…\|unused\|logs]` | What can be deleted |
 | `aedilis sync [start\|remove\|restore [FILE…]]` | Several PCs with the same files. Without an action it only looks. `start` is the first sync of this PC. `remove` and `restore` answer about files that were deleted on one PC; without names they mean all. After the first sync, `aedilis run backup` syncs |
 | `aedilis versions backup\|disk\|server [remove VERSION…]` | Files that a backup replaced |
+| `aedilis test backup\|disk\|server [send-again]` | Brings at most 10 files and 50 MB back from a backup to a temporary folder and compares them with this PC. This also happens by itself, once a month after a backup. `send-again` moves damaged files to the old versions, and `aedilis run` then sends them from this PC |
 | `aedilis tidy backup\|disk\|server` | Files in a backup that are gone from this PC |
 | `aedilis rewind [make\|setup\|back NUMBER]` | Snapshots of the system. `back` is for a person |
 | `aedilis hop [list\|show NAME\|get NAME]` | Linux distros: what is good and bad about each, and the download of one, checked. Nothing gets installed. Writing it to a USB stick erases the stick, so a person does that in the window |

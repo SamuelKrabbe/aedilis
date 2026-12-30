@@ -17,6 +17,7 @@ from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
 
+from . import trial
 from .backup import COPY_LIMIT, KIT, NEVER, OUTSIDE, SAME_TIME, STAMP, SYNCED, BackupTask, Changes, Local, Scan, _hash, _holds_key, _matches, drive_path, listed, outermost, scan, size_text
 from .i18n import _, joined, ngettext
 from .model import Report, Status, Step, TaskError
@@ -261,7 +262,7 @@ class SyncTask(BackupTask):
         report = self.report(ctx, self.folders, versions)
         if space := self._space(ctx):
             report.extra["space"] = {**space, "place": self.place(), "need": sum(self._size_here(w) for w in self.todo.of(Do.SEND, Do.BOTH))}
-        return report
+        return trial.show(self, ctx, report)
 
     def _judge(self, ctx, where, local, ready, manifest):
         there, known, plan = self.there.get(where), self.known.get(where), self.todo
@@ -421,6 +422,24 @@ class SyncTask(BackupTask):
             steps += [Step(f"rclone purge {self._at(self.layout.versions, v.stamp)}") for v in self.expired]
             steps.insert(0, Step(f"rclone copyto syncing.json {self._at(STATE)}/…"))
         return steps
+
+    # ---- whether it works
+    def matching(self):
+        if not self.on:
+            return super().matching()
+        here = {**self.found.files, **self.found.secrets}
+        apart = {*self.todo.todo, *self.todo.moved_there, *self.todo.moved_here, *self.todo.emptied, *self.todo.never, *self.todo.waiting, *self.todo.trouble}
+        return {w: (self.there[w].path, here[w]) for w in self.known if w in here and w in self.there and w not in apart}
+
+    def replace(self, ctx, files, key):
+        if not self.on:
+            return super().replace(ctx, files, key)
+        with self._turn(ctx):
+            super().replace(ctx, files, key)
+            # Otherwise they would count as deleted on another PC.
+            for where in files:
+                self.known.pop(where, None)
+            self._save(ctx)
 
     # ---- only one PC at a time
     @contextmanager

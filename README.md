@@ -25,7 +25,7 @@ It needs Python 3.11, GTK 4 and libadwaita 1.7 or newer, for example Fedora 42, 
 
 | | |
 |---|---|
-| **Backup** | Your folders on Google Drive, Dropbox, OneDrive, Nextcloud or any other cloud that rclone knows, on a USB drive, and on your own server. Files with secrets are locked first. |
+| **Backup** | Your folders on Google Drive, Dropbox, OneDrive, Nextcloud or any other cloud that rclone knows, on a USB drive, and on your own server. Files with secrets are locked first, and once a month a few files come back as a test. |
 | **Sync** | The same files on several PCs, with your cloud in the middle. If a file changed on two of them, both contents stay. |
 | **Updates** | System, Flatpak apps, firmware, AUR and Aedilis itself, with one password question. |
 | **Rewind** | A snapshot before every update, install and uninstall, and a way back to it. Needs Btrfs. |

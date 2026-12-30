@@ -381,6 +381,24 @@ class BackupCommandsTest(CommandCase):
         self.store.save_settings(settings)
         self.tasks = [BackupTask(f"{self.drive}/", self.home)]
 
+    def test_restore_test(self):
+        code, data = self.data("test", "backup", tasks=self.tasks)
+        self.assertEqual((code, "no file to test" in json.dumps(data)), (2, True))
+        self.data("run", "backup", tasks=self.tasks)
+        code, data = self.data("test", "backup", tasks=self.tasks)
+        self.assertEqual((code, data["files"], data["damaged"]), (0, 1, {}))
+        there = self.drive / "pc-backup/Documents/a"
+        info = there.stat()
+        there.write_text("e")
+        os.utime(there, ns=(info.st_atime_ns, info.st_mtime_ns))
+        code, data = self.data("test", "backup", tasks=self.tasks)
+        self.assertEqual((code, data["damaged"]), (1, {"Documents/a": "other"}))
+        self.assertIn("Documents/a: It is not the same", self.call("test", "backup", tasks=self.tasks)[1])
+        code, data = self.data("test", "backup", "send-again", tasks=self.tasks)
+        self.assertEqual((code, data["next"], there.exists()), (0, "aedilis run backup", False))
+        self.data("run", "backup", tasks=self.tasks)
+        self.assertEqual((there.read_text(), self.data("test", "backup", tasks=self.tasks)[0]), ("a", 0))
+
     def test_versions(self):
         stamp = "2026-01-02T03-04-05"
         code, data = self.data("versions", "backup", tasks=self.tasks)

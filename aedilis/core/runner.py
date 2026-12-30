@@ -181,6 +181,8 @@ class Runner:
                     raise TaskError(unsure)
                 task.run(ctx)
                 report = self._check(task, ctx)
+                if report.status != Status.FAILED:
+                    report = task.after_run(ctx, report)
                 if denied and task.id in sections:
                     report.note = denied
             except Cancelled:

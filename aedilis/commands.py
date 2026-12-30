@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
-from .core import cloud, computers, github, keys, options, setup, snapshots
+from .core import cloud, computers, github, keys, options, setup, snapshots, trial
 from .core.apps import key
 from .core.backup import size_text
 from .core.disk import choose, connected_disks
@@ -580,6 +580,18 @@ class Session:
         if report.status == Status.FAILED:
             raise TaskError(report.headline)
         return Answer(GOOD, {"versions": [dataclasses.asdict(v) for v in found]}, [f"{r.text}  {size_text(r.size)}" for r in rows(found)] or [_("There are no old versions.")])
+
+    def test(self):
+        place, again = self.chosen.place, self.chosen.action
+        task = self.tasks[place]
+        before = trial.last(task, self.store).get("when")
+        report = self._act(place, lambda ctx: (trial.send_again if again else trial.now)(task, ctx))
+        data = trial.last(task, self.store)
+        if report.status == Status.FAILED if again else data.get("when") == before:
+            raise TaskError(report.headline)
+        if again:
+            return Answer(GOOD, {"done": True, "next": f"aedilis run {place}"}, [_("To go on, run: {command}").format(command=f"aedilis run {place}")])
+        return Answer(TODO if data["bad"] else GOOD, {"files": data["files"], "damaged": data["bad"]}, [f"{item.name}: {item.note}" for item in trial.rows(data)])
 
     def tidy(self):
         """Files in the backup that are gone from this PC."""
