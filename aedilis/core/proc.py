@@ -32,9 +32,14 @@ class Log:
         # Readable only by the owner: file names alone can be private.
         self._file = open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a", errors="backslashreplace")
 
-    def write(self, text, moment=""):
+    def write(self, text):
+        self.write_all([(text, time.strftime("%H:%M:%S"))])
+
+    def write_all(self, lines):
+        """Each line is (text, moment). Nothing of another task gets between them."""
         with self._lock:
-            self._file.write(f"{moment or time.strftime('%H:%M:%S')} {redact(text)}\n")
+            for text, moment in lines:
+                self._file.write(f"{moment} {redact(text)}\n")
             self._file.flush()
 
     def close(self):
@@ -52,8 +57,7 @@ class Part:
 
     def pass_on(self):
         lines, self.lines = self.lines, []
-        for text, moment in lines:
-            self.log.write(text, moment)
+        self.log.write_all(lines)
 
 
 @dataclass

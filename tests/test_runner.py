@@ -1,8 +1,11 @@
 import threading
+import time
 import unittest
+from unittest import mock
 
 from tests.helpers import FakeTask, make_store
 from aedilis.core.model import NoPermission, Report, Status as S, TaskError
+from aedilis.core.proc import Log, Part
 from aedilis.core.runner import Runner
 
 
@@ -95,6 +98,26 @@ class RunnerTest(unittest.TestCase):
         for name in tasks:
             start = lines.index(f"== {name}")
             self.assertEqual(lines[start:start + 3], [f"== {name}", f"{name} one", f"{name} two"], "the log of each task stays together")
+
+    def test_the_log_of_a_task_is_not_cut_by_another(self):
+        log = Log(self.store.new_log())
+        self.addCleanup(log.close)
+        parts, both = {name: Part(log) for name in "ab"}, threading.Barrier(2, timeout=10)
+
+        def finish(part):
+            both.wait()
+            part.pass_on()
+        for name, part in parts.items():
+            for _line in range(20):
+                part.write(name)
+        with mock.patch("aedilis.core.proc.redact", side_effect=lambda text: time.sleep(.001) or text):  # Slow enough for the other one to get in.
+            threads = [threading.Thread(target=finish, args=(part,)) for part in parts.values()]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        order = [line[-1] for line in log.path.read_text().splitlines()]
+        self.assertIn(order, (["a"] * 20 + ["b"] * 20, ["b"] * 20 + ["a"] * 20))
 
     def test_stop_reaches_every_check(self):
         first, second = FakeTask("health", [S.GOOD]), FakeTask("backup", [S.GOOD])
