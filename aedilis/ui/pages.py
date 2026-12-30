@@ -12,7 +12,7 @@ from ..core.model import Item
 from ..core.purpose import purposes
 from ..core.seen import age
 from . import dialogs
-from .widgets import Wheel, beside, box, button, chip, clamp, esc, label, mark, say
+from .widgets import Wheel, beside, box, button, chip, clamp, esc, label, mark, say, together
 
 FEW = 5  # Rows of a long list that show at first.
 URGENT = ("fail", "warn", "todo", "info", "ok")
@@ -334,8 +334,7 @@ class TaskPage(Page):
     @staticmethod
     def _before(title, note, forget, bring_back):
         group, row = Adw.PreferencesGroup(title=_("From before")), Adw.ActionRow(title=title, subtitle=note)
-        row.add_suffix(button(_("Forget"), forget, "flat"))
-        row.add_suffix(button(_("Bring back"), bring_back))
+        row.add_suffix(together(button(_("Forget"), forget, "flat"), button(_("Bring back"), bring_back), align=1, margin_top=6, margin_bottom=6))
         group.add(row)
         return group
 
@@ -521,8 +520,8 @@ class TaskPage(Page):
             # The button is what helps next, and the menu has the rest.
             first = {"": "test", "ok": "connect", "denied": "send", "new": "trust", "changed": "trust", "away": "change"}[state]
             text = {"connect": _("Connect"), "change": _("Change")}.get(first, does[first][0])
-            row.add_suffix(button(text, does[first][1]))
-            row.add_suffix(dialogs.more(_("What to do with {name}").format(name=name), [does[key] for key in does if key != first and (key != "trust" or state in ("new", "changed"))]))
+            rest = dialogs.more(_("What to do with {name}").format(name=name), [does[key] for key in does if key != first and (key != "trust" or state in ("new", "changed"))])
+            row.add_suffix(together(button(text, does[first][1]), rest, align=1))
             group.add(row)
         if github is not False:  # Not everyone uses it.
             group.add(self._github(github))

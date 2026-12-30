@@ -135,7 +135,7 @@ class Window(Adw.ApplicationWindow):
         self.back = Gtk.Button(child=self.back_face, visible=False)
         self.back.connect("clicked", self.go_back)
         bar.pack_start(self.back)
-        # In the top bar while something runs, so it is in reach on every page.
+        # In the top bar while something runs, so it is in reach on every page. The overview has its own.
         self.halt = dialogs.button(_("Stop"), self.stop, visible=False, tooltip_text=_("Stop what is running now"))
         bar.pack_end(self.halt)
 
@@ -296,11 +296,15 @@ class Window(Adw.ApplicationWindow):
         self.stack.set_visible_child_name(self.target)
         self.page.set_title(self.titles[self.target])
         self._show_back()
+        self._show_stop()
         self.show_choice()
         if self.target == OVERVIEW:
             return page.get_child()
         page.arrived()
         return page.scroller.get_child()
+
+    def _show_stop(self):
+        self.halt.set_visible(self.busy and self.target != OVERVIEW)
 
     def _show_back(self):
         # A narrow window has a back button of its own, which leads to the sidebar. A page inside a page needs ours.
@@ -325,7 +329,7 @@ class Window(Adw.ApplicationWindow):
             self.marks[name].set_visible(self.marks[name].wanted and not work)
             self._turn(name, work)
         self.show_choice()
-        self.halt.set_visible(self.busy)
+        self._show_stop()
         self.halt.set_sensitive(not self.stopping)
         self.options.set_sensitive(not self.busy)
 

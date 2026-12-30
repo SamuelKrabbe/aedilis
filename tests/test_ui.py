@@ -712,10 +712,32 @@ class WindowTest(WindowCase):
             looks = window.overview.look.get_visible, window.pages["health"].look.get_sensitive
             self.assertEqual((window.halt.get_visible(), *(look() for look in looks)), (True, False, False))
             window._check_key()  # Nothing starts twice.
+            for name, there in (("overview", False), ("updates", True)):
+                window.go(name)
+                self.wait(lambda name=name: window.stack.get_visible_child_name() == name and not window.leaving)
+                window.refresh()
+                self.assertEqual((window.halt.get_visible(), window.overview.run.get_label()), (there, "Stop"), "one is enough")
             window.halt.emit("clicked")
             self.assertFalse(window.halt.get_sensitive())
             self.wait(lambda: not window.busy)
         self.assertEqual((window.halt.get_visible(), *(look() for look in looks)), (False, True, True))
+
+    def test_large_text_fits_a_narrow_window(self):
+        look = Gtk.Settings.get_default()
+        self.addCleanup(look.set_property, "gtk-xft-dpi", look.get_property("gtk-xft-dpi"))
+        wide = {}
+        for language in i18n.LANGUAGES:
+            self.store.save_settings({**self.store.load_settings(), "language": language})
+            window = self.open(example())
+            window.set_default_size(360, 700)
+            look.set_property("gtk-xft-dpi", 144 * 1024)  # 150 %
+            self.wait(lambda: window.split.get_collapsed())
+            for name in (*window.names, "backup", "disk", "server"):
+                window.go(name)
+                self.wait(lambda name=name: window.stack.get_visible_child_name() == name and not window.leaving)
+                if (width := window.stack.get_child_by_name(name).measure(Gtk.Orientation.HORIZONTAL, -1)[0]) > 360:
+                    wide[language, name] = width
+        self.assertEqual(wide, {})
 
     def test_check_beside_the_main_button(self):
         window = self.open(example())

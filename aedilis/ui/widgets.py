@@ -45,12 +45,18 @@ def button(text, action, *css, **properties):
     return result
 
 
+def together(*parts, gap=6, **properties):
+    """Side by side, or below each other when large text or a narrow window leaves no room."""
+    group = Adw.WrapBox(child_spacing=gap, line_spacing=gap, valign=Gtk.Align.CENTER, **properties)
+    for part in parts:
+        group.append(part)
+    return group
+
+
 def beside(window, action, *css):
-    """(Check, Check with the main button of the page). In a narrow window they go below each other when they have to."""
-    look, both = button(_("Check"), window.check, "pill", *css, tooltip_text=_("Only look, and change nothing") + " (F5)"), Adw.WrapBox(child_spacing=10, line_spacing=10, valign=Gtk.Align.CENTER)
-    both.append(look)
-    both.append(action)
-    return look, both
+    """(Check, Check with the main button of the page)"""
+    look = button(_("Check"), window.check, "pill", *css, tooltip_text=_("Only look, and change nothing") + " (F5)")
+    return look, together(look, action, gap=10)
 
 
 def clamp(child):
