@@ -3,8 +3,7 @@
 - Design: `docs/superpowers/specs/2026-12-28-aedilis-design.md`
 - The window, the Server page and the USB writer: `docs/superpowers/specs/2026-12-29-redesign-design.md`
 - Next design, approved on 2026-12-28: `docs/superpowers/specs/2026-12-28-sync-and-agents-design.md`
-- After a power cut: look for empty or half-written files first (`find . -type f -size 0`), compare with the newest copy in `~/backups/aedilis-snapshots`, run the tests, then continue at the first unticked task.
-- `tools/savepoint.sh NAME` runs the tests, forces files to disk and keeps a copy there.
+- After a power cut: look for empty or half-written files first (`find . -type f -size 0`), compare with the last commit, run the tests, then continue at the first unticked task.
 
 ## Done
 
